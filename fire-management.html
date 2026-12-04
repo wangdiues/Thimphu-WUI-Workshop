@@ -60,7 +60,8 @@ workshop_use(workshop_run)
 source(&quot;R/workshop_single_run.R&quot;)
 workshop_run &lt;- workshop_start(5)
 workshop_use(workshop_run)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&quot;Ready. Official results: outputs/05-fire-mgmt&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk" id="practical-5-b02" data-step="practical-5-b02" data-pos="2" data-total="9"><header class="blk-head"><h4>Block 02. Load terrain, fuel, WUI and exclusion inputs</h4><label class="done"><input type="checkbox" data-done="practical-5-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/15_firelines_rxburn.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Load terrain, fuel, WUI and exclusion inputs ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Ready. Official results: outputs/05-fire-mgmt
+Spherical geometry (s2) switched off</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&quot;Ready. Official results: outputs/05-fire-mgmt&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk" id="practical-5-b02" data-step="practical-5-b02" data-pos="2" data-total="9"><header class="blk-head"><h4>Block 02. Load terrain, fuel, WUI and exclusion inputs</h4><label class="done"><input type="checkbox" data-done="practical-5-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/15_firelines_rxburn.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Load terrain, fuel, WUI and exclusion inputs ----
 # What this does: loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.
 # Code: scripts/15_firelines_rxburn.R, from the start
 # What you should see: progress messages.
@@ -256,7 +257,7 @@ wgs &lt;- function(x) round(st_coordinates(st_transform(x, 4326)), 6)
 # =====================================================================================================================
 # A. FIRE LINES
 # =====================================================================================================================
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Every rule in the funnels uses one of these layers.</p></div></li></ol></article><article class="blk" id="practical-5-b03" data-step="practical-5-b03" data-pos="3" data-total="9"><header class="blk-head"><h4>Block 03. Generate and screen candidate fire-line pieces</h4><label class="done"><input type="checkbox" data-done="practical-5-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;A.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Generate and screen candidate fire-line pieces ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Outputs: ./outputs/05-fire-mgmt</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Every rule in the funnels uses one of these layers.</p></div></li></ol></article><article class="blk" id="practical-5-b03" data-step="practical-5-b03" data-pos="3" data-total="9"><header class="blk-head"><h4>Block 03. Generate and screen candidate fire-line pieces</h4><label class="done"><input type="checkbox" data-done="practical-5-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;A.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Generate and screen candidate fire-line pieces ----
 # What this does: builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.
 # Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A.&quot;
 # What you should see: &#x27;A. developed footprint and candidate edge&#x27; and progress messages.
@@ -594,7 +595,75 @@ run_segmented &lt;- function(score) {
   sel &lt;- dp_segments(seg_runs, v, NP, Lmin, Lmax, G, S1$segment_penalty, S1$anchor_bonus, isTRUE(FL$require_anchor_both_ends))
   lapply(sel, function(ix) seg_runs$pid[ix])
 }
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;A. developed footprint and candidate edge&#x27; and progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Each rule removes the pieces that fail it; the funnel records what is left.</p></div></li></ol></article><article class="blk" id="practical-5-b04" data-step="practical-5-b04" data-pos="4" data-total="9"><header class="blk-head"><h4>Block 04. Rank and select fire-line segments</h4><label class="done"><input type="checkbox" data-done="practical-5-b04"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block joins buildable pieces into segments and selects the shortlist by score.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;A1.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 04: Rank and select fire-line segments ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">                                                cumulative_pieces cumulative_km
+Candidate edge outside the developed footprint               4842         484.7
+State land only (no private land)                            4842         484.7
+&gt;= 10 WUI buildings within 200 m                             2696         269.6
+30-100 m from nearest building                               2236         223.6
+Fuel index &gt;= 0.33                                           1238         123.8
+&gt;= 60% through vegetation &gt;= 50% cover                       1234         123.4
+Slope &lt;= 30 deg                                              1134         113.4
+&gt;= 15 m from roads (national, OSM motor/track)                705          70.5
+&gt;= 15 m from streams, &gt;= 30 m from rivers                     607          60.7
+&gt;= 10 m from drinking-water sources                           607          60.7
+Outside JDWNP                                                 602          60.2
+Outside existing plantations and reserved sites               602          60.2
+  feasible pieces: 602 of 4842 (60 km)</pre><details><summary>Show the full Console output</summary><pre style="overflow-x:auto">A. developed footprint and candidate edge
+  172 edge rings, 488 km
+  4842 pieces of ~100 m
+                                                                                           rule
+Candidate edge outside the developed footprint   Candidate edge outside the developed footprint
+State land only (no private land)                             State land only (no private land)
+&gt;= 10 WUI buildings within 200 m                               &gt;= 10 WUI buildings within 200 m
+30-100 m from nearest building                                   30-100 m from nearest building
+Fuel index &gt;= 0.33                                                           Fuel index &gt;= 0.33
+&gt;= 60% through vegetation &gt;= 50% cover                   &gt;= 60% through vegetation &gt;= 50% cover
+Slope &lt;= 30 deg                                                                 Slope &lt;= 30 deg
+&gt;= 15 m from roads (national, OSM motor/track)   &gt;= 15 m from roads (national, OSM motor/track)
+&gt;= 15 m from streams, &gt;= 30 m from rivers             &gt;= 15 m from streams, &gt;= 30 m from rivers
+&gt;= 10 m from drinking-water sources                         &gt;= 10 m from drinking-water sources
+Outside JDWNP                                                                     Outside JDWNP
+Outside existing plantations and reserved sites Outside existing plantations and reserved sites
+                                                pieces_passing_rule
+Candidate edge outside the developed footprint                 4842
+State land only (no private land)                              4842
+&gt;= 10 WUI buildings within 200 m                               2696
+30-100 m from nearest building                                 3114
+Fuel index &gt;= 0.33                                             2807
+&gt;= 60% through vegetation &gt;= 50% cover                         4793
+Slope &lt;= 30 deg                                                4380
+&gt;= 15 m from roads (national, OSM motor/track)                 3328
+&gt;= 15 m from streams, &gt;= 30 m from rivers                      4124
+&gt;= 10 m from drinking-water sources                            4839
+Outside JDWNP                                                  4482
+Outside existing plantations and reserved sites                4830
+                                                km_passing_rule
+Candidate edge outside the developed footprint            484.7
+State land only (no private land)                         484.7
+&gt;= 10 WUI buildings within 200 m                          269.6
+30-100 m from nearest building                            311.9
+Fuel index &gt;= 0.33                                        280.9
+&gt;= 60% through vegetation &gt;= 50% cover                    479.8
+Slope &lt;= 30 deg                                           438.5
+&gt;= 15 m from roads (national, OSM motor/track)            333.1
+&gt;= 15 m from streams, &gt;= 30 m from rivers                 412.8
+&gt;= 10 m from drinking-water sources                       484.4
+Outside JDWNP                                             448.5
+Outside existing plantations and reserved sites           483.5
+                                                cumulative_pieces cumulative_km
+Candidate edge outside the developed footprint               4842         484.7
+State land only (no private land)                            4842         484.7
+&gt;= 10 WUI buildings within 200 m                             2696         269.6
+30-100 m from nearest building                               2236         223.6
+Fuel index &gt;= 0.33                                           1238         123.8
+&gt;= 60% through vegetation &gt;= 50% cover                       1234         123.4
+Slope &lt;= 30 deg                                              1134         113.4
+&gt;= 15 m from roads (national, OSM motor/track)                705          70.5
+&gt;= 15 m from streams, &gt;= 30 m from rivers                     607          60.7
+&gt;= 10 m from drinking-water sources                           607          60.7
+Outside JDWNP                                                 602          60.2
+Outside existing plantations and reserved sites               602          60.2
+  feasible pieces: 602 of 4842 (60 km)</pre></details></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;A. developed footprint and candidate edge&#x27; and progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Each rule removes the pieces that fail it; the funnel records what is left.</p></div></li></ol></article><article class="blk" id="practical-5-b04" data-step="practical-5-b04" data-pos="4" data-total="9"><header class="blk-head"><h4>Block 04. Rank and select fire-line segments</h4><label class="done"><input type="checkbox" data-done="practical-5-b04"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block joins buildable pieces into segments and selects the shortlist by score.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;A1.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 04: Rank and select fire-line segments ----
 # What this does: joins buildable pieces into segments and selects the shortlist by score.
 # Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A1.&quot;
 # What you should see: &#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.
@@ -744,7 +813,10 @@ message(sprintf(&quot;  segmented: %d segments, %d m; continuous: %s&quot;, nrow
 # =====================================================================================================================
 # B. PRESCRIBED-BURN SITES
 # =====================================================================================================================
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Only pieces that pass every rule can be ranked.</p></div></li></ol></article><article class="blk" id="practical-5-b05" data-step="practical-5-b05" data-pos="5" data-total="9"><header class="blk-head"><h4>Block 05. Filter, score and select prescribed-burn sites</h4><label class="done"><input type="checkbox" data-done="practical-5-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;B.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Filter, score and select prescribed-burn sites ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">A1. segmented option (dynamic programming)
+A2. continuous option
+  continuous 5 km option feasible: FALSE (longest compliant continuous run 1200 m)
+  segmented: 7 segments, 5017 m; continuous: none feasible</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Only pieces that pass every rule can be ranked.</p></div></li></ol></article><article class="blk" id="practical-5-b05" data-step="practical-5-b05" data-pos="5" data-total="9"><header class="blk-head"><h4>Block 05. Filter, score and select prescribed-burn sites</h4><label class="done"><input type="checkbox" data-done="practical-5-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;B.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Filter, score and select prescribed-burn sites ----
 # What this does: applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.
 # Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;B.&quot;
 # What you should see: &#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.
@@ -1078,7 +1150,93 @@ message(sprintf(&quot;  %d sites, %.2f ha&quot;, nrow(RXS), sum(RXS$area_ha)))
 # =====================================================================================================================
 # C. SENSITIVITY TO WEIGHTS
 # =====================================================================================================================
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Eligibility comes first; the score only orders the eligible sites.</p></div></li></ol></article><article class="blk" id="practical-5-b06" data-step="practical-5-b06" data-pos="6" data-total="9"><header class="blk-head"><h4>Block 06. Test sensitivity to alternative weights</h4><label class="done"><input type="checkbox" data-done="practical-5-b06"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;C.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 06: Test sensitivity to alternative weights ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Bare/sparse ground &lt;= 20%                                                      692.25
+Soil suitable for planting                                                     692.25
+&gt;= 150 m from any building                                                     260.25
+0.1-0.75 km from a WUI building                                                189.75
+&lt;= 0.5 h walk from a road                                                      132.25
+Not private land                                                               122.50
+&gt;= 30 m from streams                                                           115.25
+&gt;= 100 m from water sources                                                    115.25
+&gt;= 50 m from existing plantations and reserved sites                           113.25
+1                                                                              112.25
+B1. candidate burn units
+  43 candidate units from 22 seeds
+B2. integer programme
+  7 sites, 25.00 ha</pre><details><summary>Show the full Console output</summary><pre style="overflow-x:auto">B. prescribed-burn eligibility
+  eligible: 113 ha
+                                                                                                                                           rule
+Thimphu dzongkhag                                                                                                             Thimphu dzongkhag
+Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%) Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%)
+Not fir, hemlock, spruce, broadleaf or alpine scrub                                         Not fir, hemlock, spruce, broadleaf or alpine scrub
+Fuel index &gt;= 0.40                                                                                                           Fuel index &gt;= 0.40
+Elevation 2000-3300 m                                                                                                     Elevation 2000-3300 m
+Slope &lt;= 25 deg                                                                                                                 Slope &lt;= 25 deg
+Bare/sparse ground &lt;= 20%                                                                                             Bare/sparse ground &lt;= 20%
+Soil suitable for planting                                                                                           Soil suitable for planting
+&gt;= 150 m from any building                                                                                           &gt;= 150 m from any building
+0.1-0.75 km from a WUI building                                                                                 0.1-0.75 km from a WUI building
+&lt;= 0.5 h walk from a road                                                                                             &lt;= 0.5 h walk from a road
+Not private land                                                                                                               Not private land
+&gt;= 30 m from streams                                                                                                       &gt;= 30 m from streams
+&gt;= 100 m from water sources                                                                                         &gt;= 100 m from water sources
+&gt;= 50 m from existing plantations and reserved sites                                       &gt;= 50 m from existing plantations and reserved sites
+1                                                                              &gt;= 150 m from any building (exact cell-edge check on footprints)
+                                                                        cells_passing_rule
+Thimphu dzongkhag                                                                   718649
+Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%)             258186
+Not fir, hemlock, spruce, broadleaf or alpine scrub                                 434089
+Fuel index &gt;= 0.40                                                                  264517
+Elevation 2000-3300 m                                                               192451
+Slope &lt;= 25 deg                                                                     314348
+Bare/sparse ground &lt;= 20%                                                           594442
+Soil suitable for planting                                                          718649
+&gt;= 150 m from any building                                                          662305
+0.1-0.75 km from a WUI building                                                      69417
+&lt;= 0.5 h walk from a road                                                           124578
+Not private land                                                                    689560
+&gt;= 30 m from streams                                                                691678
+&gt;= 100 m from water sources                                                         717430
+&gt;= 50 m from existing plantations and reserved sites                                718166
+1                                                                                       NA
+                                                                        cumulative_cells
+Thimphu dzongkhag                                                                 718649
+Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%)           258186
+Not fir, hemlock, spruce, broadleaf or alpine scrub                               222026
+Fuel index &gt;= 0.40                                                                 11888
+Elevation 2000-3300 m                                                               4618
+Slope &lt;= 25 deg                                                                     2806
+Bare/sparse ground &lt;= 20%                                                           2769
+Soil suitable for planting                                                          2769
+&gt;= 150 m from any building                                                          1041
+0.1-0.75 km from a WUI building                                                      759
+&lt;= 0.5 h walk from a road                                                            529
+Not private land                                                                     490
+&gt;= 30 m from streams                                                                 461
+&gt;= 100 m from water sources                                                          461
+&gt;= 50 m from existing plantations and reserved sites                                 453
+1                                                                                    449
+                                                                        cumulative_ha
+Thimphu dzongkhag                                                           179662.25
+Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%)      64546.50
+Not fir, hemlock, spruce, broadleaf or alpine scrub                          55506.50
+Fuel index &gt;= 0.40                                                            2972.00
+Elevation 2000-3300 m                                                         1154.50
+Slope &lt;= 25 deg                                                                701.50
+Bare/sparse ground &lt;= 20%                                                      692.25
+Soil suitable for planting                                                     692.25
+&gt;= 150 m from any building                                                     260.25
+0.1-0.75 km from a WUI building                                                189.75
+&lt;= 0.5 h walk from a road                                                      132.25
+Not private land                                                               122.50
+&gt;= 30 m from streams                                                           115.25
+&gt;= 100 m from water sources                                                    115.25
+&gt;= 50 m from existing plantations and reserved sites                           113.25
+1                                                                              112.25
+B1. candidate burn units
+  43 candidate units from 22 seeds
+B2. integer programme
+  7 sites, 25.00 ha</pre></details></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Eligibility comes first; the score only orders the eligible sites.</p></div></li></ol></article><article class="blk" id="practical-5-b06" data-step="practical-5-b06" data-pos="6" data-total="9"><header class="blk-head"><h4>Block 06. Test sensitivity to alternative weights</h4><label class="done"><input type="checkbox" data-done="practical-5-b06"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code>message(&quot;C.</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 06: Test sensitivity to alternative weights ----
 # What this does: reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.
 # Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;C.&quot;
 # What you should see: &#x27;C.&#x27; progress messages.
@@ -1128,7 +1286,56 @@ SENS_RX &lt;- do.call(rbind, lapply(names(alt(RX$weights)), function(nm) { w &lt
 print(SENS_FL); print(SENS_RX)
 
 # =====================================================================================================================
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;C.&#x27; progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>A Jaccard close to 1 means the same places are chosen under the new weights.</p></div></li></ol></article></details><details class="p1-stage"><summary>Save</summary><article class="blk" id="practical-5-b07" data-step="practical-5-b07" data-pos="7" data-total="9"><header class="blk-head"><h4>Block 07. Save the screening results and spatial layers</h4><label class="done"><input type="checkbox" data-done="practical-5-b07"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block saves the fire-line segments, burn sites, funnels and sensitivity tables.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code># OUTPUT FILES</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 07: Save the screening results and spatial layers ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">10                 NA
+11                 NA
+                scenario rx_cell_jaccard rx_sites_within_500m
+1          Equal weights       0.8518519                    6
+2            Double fuel       0.8518519                    6
+3        Double exposure       1.0000000                    7
+4  Double susceptibility       0.8518519                    6
+5            Double fire       1.0000000                    7
+6          Double access       1.0000000                    7
+7              Drop fuel       1.0000000                    7
+8          Drop exposure       0.8518519                    6
+9    Drop susceptibility       1.0000000                    7
+10             Drop fire       1.0000000                    7
+11           Drop access       1.0000000                    7</pre><details><summary>Show the full Console output</summary><pre style="overflow-x:auto">C. weight sensitivity
+                scenario segmented_jaccard segments_retained_300m
+1          Equal weights         0.6393443              0.7142857
+2        Double exposure         0.9607843              1.0000000
+3            Double fuel         0.8181818              0.8571429
+4            Double fire         1.0000000              1.0000000
+5  Double susceptibility         0.6393443              0.7142857
+6      Double topography         0.6393443              0.7142857
+7          Drop exposure         0.2345679              0.2857143
+8              Drop fuel         0.6393443              0.7142857
+9              Drop fire         0.6393443              0.7142857
+10   Drop susceptibility         1.0000000              1.0000000
+11       Drop topography         0.7857143              0.8571429
+   continuous_jaccard
+1                  NA
+2                  NA
+3                  NA
+4                  NA
+5                  NA
+6                  NA
+7                  NA
+8                  NA
+9                  NA
+10                 NA
+11                 NA
+                scenario rx_cell_jaccard rx_sites_within_500m
+1          Equal weights       0.8518519                    6
+2            Double fuel       0.8518519                    6
+3        Double exposure       1.0000000                    7
+4  Double susceptibility       0.8518519                    6
+5            Double fire       1.0000000                    7
+6          Double access       1.0000000                    7
+7              Drop fuel       1.0000000                    7
+8          Drop exposure       0.8518519                    6
+9    Drop susceptibility       1.0000000                    7
+10             Drop fire       1.0000000                    7
+11           Drop access       1.0000000                    7</pre></details></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&#x27;C.&#x27; progress messages.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>A Jaccard close to 1 means the same places are chosen under the new weights.</p></div></li></ol></article></details><details class="p1-stage"><summary>Save</summary><article class="blk" id="practical-5-b07" data-step="practical-5-b07" data-pos="7" data-total="9"><header class="blk-head"><h4>Block 07. Save the screening results and spatial layers</h4><label class="done"><input type="checkbox" data-done="practical-5-b07"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block saves the fire-line segments, burn sites, funnels and sensitivity tables.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/15_firelines_rxburn.R</code> that starts at <code># OUTPUT FILES</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 07: Save the screening results and spatial layers ----
 # What this does: saves the fire-line segments, burn sites, funnels and sensitivity tables.
 # Code: scripts/15_firelines_rxburn.R, from &quot;# OUTPUT FILES&quot;
 # What you should see: messages for each saved file.
@@ -1432,7 +1639,8 @@ write.csv(SENS_RX, file.path(OUTD, &quot;sensitivity_rx_sites.csv&quot;), row.na
 saveRDS(list(pieces = pieces, LS = LS, LC = LC, RXS = RXS, SEL = SEL, CU = CU, funnel = funnel, SENS_FL = SENS_FL, SENS_RX = SENS_RX,
              E = E[, c(&quot;cell&quot;, &quot;score&quot;, &quot;gewog&quot;)], RC = RC, SUIT = SUIT, funnel_fl = funnel_fl, COMPARE = COMPARE, exclusion_summary = exclusion_summary, qs = qs, cand_cells = lapply(SEL$cid, function(i) cand[[i]]$cells), segA = segA, conA = conA, CONT_OK = CONT_OK, CONT_MAX_M = CONT_MAX_M), file.path(OUTD, &quot;run_state.rds&quot;))
 message(&quot;Spatial outputs: &quot;, OUTD)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved file.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Block 08 draws the maps and tables from these files.</p></div></li></ol></article><article class="blk" id="practical-5-b08" data-step="practical-5-b08" data-pos="8" data-total="9"><header class="blk-head"><h4>Block 08. Draw and save the official maps, tables and report</h4><label class="done"><input type="checkbox" data-done="practical-5-b08"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/16_fire_mgmt_figures.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 08: Draw and save the official maps, tables and report ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">D. exclusion layers
+Spatial outputs: ./outputs/05-fire-mgmt/data</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved file.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Block 08 draws the maps and tables from these files.</p></div></li></ol></article><article class="blk" id="practical-5-b08" data-step="practical-5-b08" data-pos="8" data-total="9"><header class="blk-head"><h4>Block 08. Draw and save the official maps, tables and report</h4><label class="done"><input type="checkbox" data-done="practical-5-b08"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/16_fire_mgmt_figures.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 08: Draw and save the official maps, tables and report ----
 # What this does: draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.
 # Code: scripts/16_fire_mgmt_figures.R, from the start
 # What you should see: messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.
@@ -2064,7 +2272,8 @@ build_report(run, intro = c(
   sprintf(&quot;Mandatory exclusions (including the DoFPS no-go areas: %s) were applied before scoring; selections were optimised for total length/area, spacing and anchoring.&quot;, paste(nogo$name, collapse = &quot;; &quot;)),
   &quot;All lines and sites are desk-selected candidates on 50-100 m data and must be verified in the field (field validation protocol) before clearing or burning.&quot;))
 message(&quot;Figures and report: &quot;, run$dir)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>The reviewed figures use satellite imagery; your maps show the same places on hillshade.</p></div></li></ol></article></details><details class="p1-stage"><summary>Verify</summary><article class="blk" id="practical-5-b09" data-step="practical-5-b09" data-pos="9" data-total="9"><header class="blk-head"><h4>Block 09. Verify the official outputs</h4><label class="done"><input type="checkbox" data-done="practical-5-b09"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reopens the files written in this session and compares the key values with the reviewed benchmarks in data/benchmarks/wui_benchmarks.csv.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block uses the shared workshop helpers in <code>R/workshop_single_run.R</code>.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 09: Verify the official outputs ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Outputs: ./outputs/05-fire-mgmt
+Figures and report: ./outputs/05-fire-mgmt</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>The reviewed figures use satellite imagery; your maps show the same places on hillshade.</p></div></li></ol></article></details><details class="p1-stage"><summary>Verify</summary><article class="blk" id="practical-5-b09" data-step="practical-5-b09" data-pos="9" data-total="9"><header class="blk-head"><h4>Block 09. Verify the official outputs</h4><label class="done"><input type="checkbox" data-done="practical-5-b09"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reopens the files written in this session and compares the key values with the reviewed benchmarks in data/benchmarks/wui_benchmarks.csv.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block uses the shared workshop helpers in <code>R/workshop_single_run.R</code>.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 09: Verify the official outputs ----
 # What this does: reopens the files written in this session and compares the key values with the reviewed
 #   benchmarks in data/benchmarks/wui_benchmarks.csv.
 # What you should see: one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.
@@ -2076,7 +2285,10 @@ workshop_verify(workshop_run)
 # What you should see: one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.
 # If a row FAILs: rerun the practical from Block 01 in a new R session.
 workshop_verify(workshop_run)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.</p><p>rerun the practical from Block 01 in a new R session.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details></section>
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">                                                            check  value status
+      Candidate fire-line edge left at the end of the line funnel   60.2   PASS
+ Eligible prescribed-burn land left at the end of the area funnel 112.25   PASS
+All reviewed benchmarks and 44 official files PASS.</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.</p><p>rerun the practical from Block 01 in a new R session.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details></section>
 <section id="practical-5-generate" class="stage stage-4" data-section="practical-5-generate"><h2>Find the official outputs</h2><p>Open <code>outputs/05-fire-mgmt/</code> after the save blocks. The verification block reopens the results from this run and checks the reviewed benchmarks.</p></section>
 <section id="practical-5-interpret" class="stage stage-6" data-section="practical-5-interpret">
 <div class="stage-head"><p class="stage-no" aria-hidden="true">05</p><div><h2><span class="sr">05. </span>INTERPRET — What the results mean</h2><p>Pair each finding with its figure and values.</p></div></div>

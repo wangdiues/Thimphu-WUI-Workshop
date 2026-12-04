@@ -59,7 +59,8 @@ workshop_use(workshop_run)
 source(&quot;R/workshop_single_run.R&quot;)
 workshop_run &lt;- workshop_start(2)
 workshop_use(workshop_run)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&quot;Ready. Official results: outputs/02-calibration&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk" id="practical-2-b02" data-step="practical-2-b02" data-pos="2" data-total="9"><header class="blk-head"><h4>Block 02. Read the grid and building records</h4><label class="done"><input type="checkbox" data-done="practical-2-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reads the grid, gewogs and buildings (confidence &gt;= 0.70) and the settings for calibration.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/03_fire_calibration.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Read the grid and building records ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Ready. Official results: outputs/02-calibration
+Spherical geometry (s2) switched off</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>&quot;Ready. Official results: outputs/02-calibration&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk" id="practical-2-b02" data-step="practical-2-b02" data-pos="2" data-total="9"><header class="blk-head"><h4>Block 02. Read the grid and building records</h4><label class="done"><input type="checkbox" data-done="practical-2-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block reads the grid, gewogs and buildings (confidence &gt;= 0.70) and the settings for calibration.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the opening section of <code>scripts/03_fire_calibration.R</code>: its description, settings and inputs.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Read the grid and building records ----
 # What this does: reads the grid, gewogs and buildings (confidence &gt;= 0.70) and the settings for calibration.
 # Code: scripts/03_fire_calibration.R, from the start
 # What you should see: nothing printed.
@@ -135,7 +136,7 @@ bcell &lt;- cellFromXY(g, st_coordinates(ob)); keep &lt;- !is.na(bcell) &amp; zo
 ob &lt;- ob[keep, ]; bcell &lt;- bcell[keep]; bidx &lt;- match(bcell, inside); bunit &lt;- unit_of_cell[bcell]
 bunit[is.na(bunit)] &lt;- CFG$study_area$unassigned_unit
 nb &lt;- nrow(ob)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>nothing printed.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Each building is assigned to its 50 m cell and gewog; these are the units the rules are scored on.</p></div></li></ol></article><article class="blk" id="practical-2-b03" data-step="practical-2-b03" data-pos="3" data-total="9"><header class="blk-head"><h4>Block 03. Measure distance to historical fire evidence</h4><label class="done"><input type="checkbox" data-done="practical-2-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block rasterises each set of historical fire evidence and measures the distance from every building to the nearest evidence.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/03_fire_calibration.R</code> that starts at <code># ---- fire evidence</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Measure distance to historical fire evidence ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Outputs: ./outputs/02-calibration</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>nothing printed.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Each building is assigned to its 50 m cell and gewog; these are the units the rules are scored on.</p></div></li></ol></article><article class="blk" id="practical-2-b03" data-step="practical-2-b03" data-pos="3" data-total="9"><header class="blk-head"><h4>Block 03. Measure distance to historical fire evidence</h4><label class="done"><input type="checkbox" data-done="practical-2-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block rasterises each set of historical fire evidence and measures the distance from every building to the nearest evidence.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/03_fire_calibration.R</code> that starts at <code># ---- fire evidence</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Measure distance to historical fire evidence ----
 # What this does: rasterises each set of historical fire evidence and measures the distance from every building to the nearest evidence.
 # Code: scripts/03_fire_calibration.R, from &quot;# ---- fire evidence&quot;
 # What you should see: nothing printed; the distance tables appear in the Environment.
@@ -235,7 +236,7 @@ SEL &lt;- SC[ord[1], ]; BASE_ROW &lt;- SC[which(nchg == 0), ]
 SC$rank &lt;- NA; SC$rank[ord] &lt;- seq_along(ord)
 message(sprintf(&quot;Selected: D %.2f V %d P %d R %d A %g veg %s | J %.3f (baseline %.3f) | WUI %.0f km2, %.0f%% of buildings&quot;,
                 SEL$D, SEL$V, SEL$P, SEL$R, SEL$A, SEL$veg, SEL[[key]], BASE_ROW[[key]], SEL$wui_km2, 100 * SEL$building_share))
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>progress for the 2,160 rules; this step takes about 3 minutes.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>J = sensitivity + specificity - 1. A higher J separates fire-exposed from other buildings better.</p></div></li></ol></article><article class="blk" id="practical-2-b05" data-step="practical-2-b05" data-pos="5" data-total="9"><header class="blk-head"><h4>Block 05. Test held-out gewogs</h4><label class="done"><input type="checkbox" data-done="practical-2-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block repeats the rule choice with one gewog held out at a time and scores the held-out gewog.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/03_fire_calibration.R</code> that starts at <code># ---- honest skill</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Test held-out gewogs ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">Selected: D 20.00 V 50 P 100 R 1000 A 5 veg wc_woody_grass | J 0.230 (baseline 0.053) | WUI 194 km2, 91% of buildings</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>progress for the 2,160 rules; this step takes about 3 minutes.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>J = sensitivity + specificity - 1. A higher J separates fire-exposed from other buildings better.</p></div></li></ol></article><article class="blk" id="practical-2-b05" data-step="practical-2-b05" data-pos="5" data-total="9"><header class="blk-head"><h4>Block 05. Test held-out gewogs</h4><label class="done"><input type="checkbox" data-done="practical-2-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block repeats the rule choice with one gewog held out at a time and scores the held-out gewog.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/03_fire_calibration.R</code> that starts at <code># ---- honest skill</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Test held-out gewogs ----
 # What this does: repeats the rule choice with one gewog held out at a time and scores the held-out gewog.
 # Code: scripts/03_fire_calibration.R, from &quot;# ---- honest skill&quot;
 # What you should see: nothing printed; cv_J holds the held-out skill.
@@ -589,7 +590,69 @@ build_report(run, intro = c(
           100 * BASE_ROW$building_share, format(nrow(SC), big.mark = &quot;,&quot;), SEL$D, SEL$V, VEG_LABEL[[SEL$veg]], SEL$P, SEL$R, SEL$A),
   sprintf(&quot;Youden J rises from %.2f to %.2f (cross-validated %.2f); the calibrated WUI covers %.0f km2 and %.0f%% of buildings.&quot;, BASE_ROW[[key]], SEL[[key]], cv_J, SEL$wui_km2, 100 * SEL$building_share)))
 print(top[1:5, ]); print(rob)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved figure and the report; files appear in outputs/02-calibration/.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Practicals 03-05 read the calibrated map, buildings and selected rule saved in its data/ folder.</p></div></li></ol></article></details><details class="p1-stage"><summary>Verify</summary><article class="blk" id="practical-2-b08" data-step="practical-2-b08" data-pos="8" data-total="9"><header class="blk-head"><h4>Block 08. Check the calibration with the scientific audit</h4><label class="done"><input type="checkbox" data-done="practical-2-b08"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block runs the fire-evidence part of the scientific audit: record linkage, metrics recomputed from the confusion counts, and gewog bootstrap intervals.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/08_scientific_revision.R</code> that starts at <code># Source record inventory</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 08: Check the calibration with the scientific audit ----
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">5      0.8699621 Records (DoFPS + patches)
+6      0.8699621 Records (DoFPS + patches)
+7      0.2528608                     FIRMS
+8      0.2528608                     FIRMS
+9      0.5808584                     FIRMS
+10     0.5808584                     FIRMS
+11     0.8640558                     FIRMS
+12     0.8640558                     FIRMS
+13     0.4881036              All evidence
+14     0.4881036              All evidence
+15     0.7904292              All evidence
+16     0.7904292              All evidence
+17     0.9354341              All evidence
+18     0.9354341              All evidence</pre><details><summary>Show the full Console output</summary><pre style="overflow-x:auto">      D  V   P    R   A            veg  wui_km2 building_share J_all@1000
+2112 20 50 100 1000 5.0 wc_woody_grass 194.1325      0.9126481  0.2300312
+1572 20 50 100 1000 0.5 wc_woody_grass 194.1325      0.9126481  0.2300312
+1752 20 50 100 1000 1.0 wc_woody_grass 194.1325      0.9126481  0.2300312
+1932 20 50 100 1000 2.0 wc_woody_grass 194.1325      0.9126481  0.2300312
+2124 20 50 250 1000 5.0 wc_woody_grass 194.4675      0.9246283  0.2012272
+     J_records@1000 J_firms@1000
+2112     0.10642365    0.1706393
+1572     0.10642365    0.1706393
+1752     0.10642365    0.1706393
+1932     0.10642365    0.1706393
+2124     0.09622346    0.1456402
+       set distance_m                   rule          J percentile_of_selected
+1  records        500  Selected (calibrated) 0.10132836              0.8870370
+2  records        500 Baseline (US criteria) 0.01877430              0.8870370
+3  records       1000  Selected (calibrated) 0.10642365              0.9703704
+4  records       1000 Baseline (US criteria) 0.03096840              0.9703704
+5  records       2000  Selected (calibrated) 0.10130550              0.8236111
+6  records       2000 Baseline (US criteria) 0.09255876              0.8236111
+7    firms        500  Selected (calibrated) 0.09453387              0.9703704
+8    firms        500 Baseline (US criteria) 0.01334379              0.9703704
+9    firms       1000  Selected (calibrated) 0.17063926              1.0000000
+10   firms       1000 Baseline (US criteria) 0.02504458              1.0000000
+11   firms       2000  Selected (calibrated) 0.05574891              0.8078704
+12   firms       2000 Baseline (US criteria) 0.05734093              0.8078704
+13     all        500  Selected (calibrated) 0.13303732              1.0000000
+14     all        500 Baseline (US criteria) 0.02220615              1.0000000
+15     all       1000  Selected (calibrated) 0.23003125              1.0000000
+16     all       1000 Baseline (US criteria) 0.05304620              1.0000000
+17     all       2000  Selected (calibrated) 0.15220507              0.9296296
+18     all       2000 Baseline (US criteria) 0.12262096              0.9296296
+   exposed_share                 set_label
+1      0.3316554 Records (DoFPS + patches)
+2      0.3316554 Records (DoFPS + patches)
+3      0.5969999 Records (DoFPS + patches)
+4      0.5969999 Records (DoFPS + patches)
+5      0.8699621 Records (DoFPS + patches)
+6      0.8699621 Records (DoFPS + patches)
+7      0.2528608                     FIRMS
+8      0.2528608                     FIRMS
+9      0.5808584                     FIRMS
+10     0.5808584                     FIRMS
+11     0.8640558                     FIRMS
+12     0.8640558                     FIRMS
+13     0.4881036              All evidence
+14     0.4881036              All evidence
+15     0.7904292              All evidence
+16     0.7904292              All evidence
+17     0.9354341              All evidence
+18     0.9354341              All evidence</pre></details></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>messages for each saved figure and the report; files appear in outputs/02-calibration/.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Practicals 03-05 read the calibrated map, buildings and selected rule saved in its data/ folder.</p></div></li></ol></article></details><details class="p1-stage"><summary>Verify</summary><article class="blk" id="practical-2-b08" data-step="practical-2-b08" data-pos="8" data-total="9"><header class="blk-head"><h4>Block 08. Check the calibration with the scientific audit</h4><label class="done"><input type="checkbox" data-done="practical-2-b08"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Understand</p><div><p>This block runs the fire-evidence part of the scientific audit: record linkage, metrics recomputed from the confusion counts, and gewog bootstrap intervals.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Learn</p><div><p>This block is the section of <code>scripts/08_scientific_revision.R</code> that starts at <code># Source record inventory</code>. It runs here unchanged, except that its results are saved in this practical's folder.</p></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Execute</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 08: Check the calibration with the scientific audit ----
 # What this does: runs the fire-evidence part of the scientific audit: record linkage, metrics recomputed from the confusion counts, and gewog bootstrap intervals.
 # Code: scripts/08_scientific_revision.R, from &quot;# Source record inventory&quot;
 # What you should see: nothing printed; review_*.csv files appear in outputs/02-calibration/data/.
@@ -761,7 +824,19 @@ workshop_verify(workshop_run)
 # What you should see: one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.
 # If a row FAILs: rerun the practical from Block 01 in a new R session.
 workshop_verify(workshop_run)
-</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p>This block prints nothing. Its objects appear in the Environment pane.</p></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.</p><p>rerun the practical from Block 01 in a new R session.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details></section>
+</code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Generate</p><div><p class="p1-evidence-label">Recorded Console output from the verified run</p><pre class="console p1-console" style="overflow-x:auto">                                                    check              value
+                                   Candidate rules scored               2160
+                      Youden J of the structural baseline 0.0530461968283975
+              Youden J of the fire-selected rule (fitted)  0.230031245850888
+                               Youden J held out by gewog  0.108181754710043
+ Fitted J recalculated from the combined confusion counts  0.230031245850888
+ status
+   PASS
+   PASS
+   PASS
+   PASS
+   PASS
+All reviewed benchmarks and 33 official files PASS.</pre></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Verify</p><div><p>one PASS or FAIL row per check, then &quot;All reviewed benchmarks and ... official files PASS&quot;.</p><p>rerun the practical from Block 01 in a new R session.</p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>Interpret</p><div><p>Use the results with the worked examples on this page.</p></div></li></ol></article></details></section>
 <section id="practical-2-generate" class="stage stage-4" data-section="practical-2-generate"><h2>Find the official outputs</h2><p>Open <code>outputs/02-calibration/</code> after the save blocks. The verification block reopens the results from this run and checks the reviewed benchmarks.</p></section>
 <section id="practical-2-interpret" class="stage stage-6" data-section="practical-2-interpret">
 <div class="stage-head"><p class="stage-no" aria-hidden="true">05</p><div><h2><span class="sr">05. </span>INTERPRET — What the results mean</h2><p>Pair each finding with its figure and values.</p></div></div>
