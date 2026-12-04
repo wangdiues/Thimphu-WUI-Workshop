@@ -34,13 +34,13 @@
 <p>The workshop ZIP contains prepared data and R scripts. Every result is produced on your laptop in the five practicals, in order: each practical uses the outputs of the ones before it.</p></div></header>
 <section id="get" class="setup-guide" data-section="get">
 <h2>Getting started: five steps</h2>
+<p class="aside" id="get-zip"><b>Before you start, get the workshop ZIP.</b> Ask the organizer for <code>thimphu_WUI_workshop.zip</code> (about 67 MB), or sign in to GitHub with an account that has access to the private repository to <a href="https://github.com/wangdiues/thimphu-WUI-source/releases/download/workshop-v2.0/thimphu_WUI_workshop.zip">download the workshop ZIP</a>. If GitHub shows “Page not found,” check that you’re signed in with the right account or ask the organizer for a copy.</p>
 <p>Do these steps once on each laptop. Installing packages needs internet; everything after that works offline.</p>
 <ol class="getting setup-steps" role="list"><li class="setup-step"><div><h3>Install R and RStudio</h3>
 <ul><li>Install <a href="https://cran.r-project.org/bin/windows/base/">R for Windows</a> first. The workshop results were verified with <b>R 4.4.0</b>; any R 4.4 or later release works.</li>
 <li>Then install <a href="https://docs.posit.co/ide/user/download.html">RStudio Desktop</a>: click <b>Download installer</b>, run the file and accept the default options.</li></ul>
-<p class="aside">Computer needed: Windows with at least 8 GB of memory, and at least 2 GB free on C: (R keeps its temporary files there) as well as on the drive you extract to. The longest block takes about 7 minutes on the test laptop, and longer on a slower one; close browsers and other programs before running them. Too little memory or disk space is the usual reason a block stops.</p></div><figure class="fig"><a href="assets/img/setup_rstudio_download.png" class="zoom"><img src="assets/img/setup_rstudio_download.png" alt="RStudio download page with the Download installer button highlighted" loading="lazy"></a><figcaption>The RStudio download page. Click <b>Download installer</b> (highlighted), then run the downloaded file. Install R before RStudio.</figcaption></figure></li><li class="setup-step"><div><h3>Download and extract the WUI ZIP</h3>
-<ul><li>Ask the workshop organizer for <code>thimphu_WUI_workshop.zip</code> (about 67 MB). If the organizer has granted you access to the private GitHub repository, sign in and <a href="https://github.com/wangdiues/thimphu-WUI-source/releases/download/workshop-v2.0/thimphu_WUI_workshop.zip">download the workshop ZIP</a> there.</li>
-<li>Right-click the ZIP and choose <b>Extract All…</b>. Use a short destination such as <code>D:\WUI</code>, and keep <b>Show extracted files when complete</b> ticked.</li></ul>
+<p class="aside">Use a Windows computer with at least 8 GB of memory and at least 2 GB free on both C: and the drive you extract to. The growth and fire-management practicals each took more than 10 minutes in the Windows test. See their Run sections for what to expect during long blocks.</p></div><figure class="fig"><a href="assets/img/setup_rstudio_download.png" class="zoom"><img src="assets/img/setup_rstudio_download.png" alt="RStudio download page with the Download installer button highlighted" loading="lazy"></a><figcaption>The RStudio download page. Click <b>Download installer</b> (highlighted), then run the downloaded file. Install R before RStudio.</figcaption></figure></li><li class="setup-step"><div><h3>Extract the WUI ZIP</h3>
+<p>Right-click the ZIP and choose <b>Extract All…</b>. Use a short destination such as <code>D:\WUI</code>, and keep <b>Show extracted files when complete</b> ticked. <a href="#get-zip">See how to get the ZIP</a> if you need a copy.</p>
 <div class="dialog" role="img" aria-label="Windows Extract All dialog with the destination D:\WUI"><p class="dialog-title">Extract Compressed (Zipped) Folders</p><p>Select a Destination and Extract Files</p><p>Files will be extracted to this folder:</p><p class="dialog-field">D:\WUI</p><p class="dialog-check">☑ Show extracted files when complete</p></div>
 <p class="aside">The extracted folder looks like this. The ZIP has one top folder, <code>thimphu_WUI</code>, so the folder you need is <code>D:\WUI\thimphu_WUI</code>. If Windows adds another wrapper folder, open folders until you see <code>Thimphu_WUI.Rproj</code>.</p>
 <pre class="tree" aria-label="Folder tree of the extracted ZIP">D:\WUI\
@@ -87,7 +87,7 @@ All 16 workshop packages are installed. Newer versions than 'verified_with' are 
 <pre class="tree">OK  working folder: D:/WUI/thimphu_WUI
 OK  all 16 packages load
 OK  32 prepared data files
-OK  11 workshop scripts
+OK  17 workshop scripts
 Ready for Practical 01</pre>
 <p class="aside">If R is in the wrong folder, the message names the folder to choose. If a file is missing, extract the ZIP again with <b>Extract All</b>.</p>
 <p class="aside">The five practical scripts are already in the extracted project. Start by opening <code>r_studio_run/practical-01-sensitivity.R</code> in RStudio.</p>
