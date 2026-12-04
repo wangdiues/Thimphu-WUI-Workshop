@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Setup · Thimphu WUI workshop</title>
+<script>try{var t=localStorage.getItem("wui-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/participant.css">
+<link rel="stylesheet" href="assets/wui.css?v=dd5141cb">
+</head>
+<body class="pg"><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav aria-label="Workshop pages">
+<span class="brand">Thimphu WUI workshop</span>
+<span class="bar-sub">Wildland–urban interface, Thimphu</span>
+<span class="bar-tools"><button class="theme-btn" type="button" data-theme-toggle>Theme: auto</button><button class="present" type="button" data-present aria-pressed="false">Presenter view</button></span>
+</nav></header>
+<div class="shell">
+<nav class="rail" aria-label="Contents">
+<details class="rail-box" open>
+<summary><span class="rail-now" data-now>1. Setup</span><span class="rail-count" data-count></span></summary>
+<ol class="rail-list">
+<li class="is-here"><a href="index.html" aria-current="page"><span class="rail-n">1</span>Setup<small>Install, extract and check readiness</small></a></li><li class=""><a href="sensitivity.html"><span class="rail-n">2</span>Sensitivity<small>Practical 01 · Structural WUI and sensitivity</small></a></li><li class=""><a href="calibration.html"><span class="rail-n">3</span>Calibration<small>Practical 02 · Historical fire association</small></a></li><li class=""><a href="growth.html"><span class="rail-n">4</span>Growth<small>Practical 03 · Settlement-proxy change</small></a></li><li class=""><a href="exposure.html"><span class="rail-n">5</span>Exposure<small>Practical 04 · Exposure and field validation</small></a></li><li class=""><a href="fire-management.html"><span class="rail-n">6</span>Fire management<small>Practical 05 · Fire-management screening</small></a></li><li class=""><a href="data.html"><span class="rail-n">7</span>Data manifest<small>Sources and how to get them</small></a></li>
+</ol>
+</details>
+</nav>
+<main id="main" class="doc">
+<p class="aside">Offline guide. Open the workshop folder in RStudio as described on the Setup page; the ZIP and this guide can be in different places.</p>
+<header class="intro"><div class="setup-hero"><div class="setup-hero-content">
+<p class="p-kicker">Page 1 of 7 · Thimphu dzongkhag · Bhutan</p>
+<h1>Wildland–urban interface in RStudio</h1></div></div>
+<div class="setup-overview"><p>Map where Thimphu's buildings meet wildland vegetation, test the map against historical fire, track settlement change, compare exposure between gewogs, and screen sites for fire lines and prescribed burning.</p>
+<p>The workshop ZIP contains prepared data and R scripts. Every result is produced on your laptop in the five practicals, in order: each practical uses the outputs of the ones before it.</p></div></header>
+<section id="get" class="setup-guide" data-section="get">
+<h2>Getting started: five steps</h2>
+<p>Do these steps once on each laptop. Installing packages needs internet; everything after that works offline.</p>
+<ol class="getting setup-steps" role="list"><li class="setup-step"><div><h3>Install R and RStudio</h3>
+<ul><li>Install <a href="https://cran.r-project.org/bin/windows/base/">R for Windows</a> first. The workshop results were verified with <b>R 4.4.0</b>; any R 4.4 or later release works.</li>
+<li>Then install <a href="https://docs.posit.co/ide/user/download.html">RStudio Desktop</a>: click <b>Download installer</b>, run the file and accept the default options.</li></ul>
+<p class="aside">Computer needed: Windows with at least 8 GB of memory, and at least 2 GB free on C: (R keeps its temporary files there) as well as on the drive you extract to. The longest block takes about 7 minutes on the test laptop, and longer on a slower one; close browsers and other programs before running them. Too little memory or disk space is the usual reason a block stops.</p></div><figure class="fig"><a href="assets/img/setup_rstudio_download.png" class="zoom"><img src="assets/img/setup_rstudio_download.png" alt="RStudio download page with the Download installer button highlighted" loading="lazy"></a><figcaption>The RStudio download page. Click <b>Download installer</b> (highlighted), then run the downloaded file. Install R before RStudio.</figcaption></figure></li><li class="setup-step"><div><h3>Download and extract the WUI ZIP</h3>
+<ul><li>Ask the workshop organizer for <code>thimphu_WUI_workshop.zip</code> (about 67 MB). If the organizer has granted you access to the private GitHub repository, sign in and <a href="https://github.com/wangdiues/thimphu-WUI-source/releases/download/workshop-v2.0/thimphu_WUI_workshop.zip">download the workshop ZIP</a> there.</li>
+<li>Right-click the ZIP and choose <b>Extract All…</b>. Use a short destination such as <code>D:\WUI</code>, and keep <b>Show extracted files when complete</b> ticked.</li></ul>
+<div class="dialog" role="img" aria-label="Windows Extract All dialog with the destination D:\WUI"><p class="dialog-title">Extract Compressed (Zipped) Folders</p><p>Select a Destination and Extract Files</p><p>Files will be extracted to this folder:</p><p class="dialog-field">D:\WUI</p><p class="dialog-check">☑ Show extracted files when complete</p></div>
+<p class="aside">The extracted folder looks like this. The ZIP has one top folder, <code>thimphu_WUI</code>, so the folder you need is <code>D:\WUI\thimphu_WUI</code>. If Windows adds another wrapper folder, open folders until you see <code>Thimphu_WUI.Rproj</code>.</p>
+<pre class="tree" aria-label="Folder tree of the extracted ZIP">D:\WUI\
+└─ thimphu_WUI\
+   ├─ <b>START_HERE.R</b>     ← this folder is the working folder
+   ├─ R\               helper functions
+   ├─ config\          analysis settings
+   ├─ data\            prepared inputs and benchmarks
+   ├─ r_studio_run\    setup script and the five practicals
+   ├─ scripts\         scientific stage scripts
+   └─ Thimphu_WUI.Rproj
+
+   r_studio_run\ contains: 00_workshop_setup.R and practical-01 to practical-05</pre>
+<p class="aside">The ZIP holds the RStudio project file, the data, the setup script, the five practical scripts in <code>r_studio_run/</code> and the official stage scripts their blocks come from. Each practical page shows the same blocks, each with a Copy button.</p></div></li><li class="setup-step"><div><h3>Open the workshop project</h3>
+<ul><li>In the extracted folder, double-click <code>Thimphu_WUI.Rproj</code>. RStudio opens with the workshop folder as its working folder. In RStudio you can also choose <b>File → Open Project…</b> and pick the same file.</li>
+<li>Type <code>getwd()</code> in the Console and press Enter. It should return that folder:</li></ul>
+<pre class="tree">&gt; getwd()
+[1] "D:/WUI/thimphu_WUI"</pre>
+<p class="aside">Your drive and folder may differ; the path must end in <code>thimphu_WUI</code>. Open the project the same way each time you start the workshop.</p></div></li><li class="setup-step"><div><h3>Install the workshop packages</h3>
+<ul><li>In the Files pane, open <code>r_studio_run/00_workshop_setup.R</code>.</li>
+<li>Select all lines of <b>Block 01</b> in the Source pane and press <b>Ctrl+Enter</b>. This needs internet the first time.</li>
+<li>Read the Console. The table lists each package, the version installed and the version the workshop was verified with:</li></ul>
+<pre class="tree">     package installed verified_with
+       terra    1.8.93        1.8.93
+          sf    1.0.24        1.0.24
+    jsonlite     2.0.0         2.0.0
+     ggplot2     4.0.3         4.0.3
+   patchwork     1.3.1         1.3.1
+   ggspatial    1.1.10        1.1.10
+    openxlsx   4.2.8.1       4.2.8.1
+        ragg     1.4.0         1.4.0
+         png     0.1.8         0.1.8
+ systemfonts     1.3.2         1.3.2
+      scales     1.4.0         1.4.0
+     lpSolve    5.6.23        5.6.23
+      lwgeom    0.2.14        0.2.14
+  ggnewscale     0.5.2         0.5.2
+     ggrepel     0.9.6         0.9.6
+     stringr     1.5.1         1.5.1
+All 16 workshop packages are installed. Newer versions than 'verified_with' are normally fine.</pre>
+<p class="aside">If a package fails, the Console shows its name in red after <code>Error</code> or in the final message. Check the internet connection and run Block 01 again. Newer versions than <code>verified_with</code> are normally fine.</p></div></li><li class="setup-step"><div><h3>Check readiness</h3>
+<ul><li>In the same script, select <b>Block 02</b> and press <b>Ctrl+Enter</b>. It checks the working folder, loads every package and confirms the prepared data and scripts are present. It needs no internet.</li>
+<li>The Console ends like this (actual output, your path will differ):</li></ul>
+<pre class="tree">OK  working folder: D:/WUI/thimphu_WUI
+OK  all 16 packages load
+OK  32 prepared data files
+OK  11 workshop scripts
+Ready for Practical 01</pre>
+<p class="aside">If R is in the wrong folder, the message names the folder to choose. If a file is missing, extract the ZIP again with <b>Extract All</b>.</p>
+<p class="aside">The five practical scripts are already in the extracted project. Start by opening <code>r_studio_run/practical-01-sensitivity.R</code> in RStudio.</p>
+<p class="ready"><a href="sensitivity.html">Ready for Practical 01 →</a></p></div></li></ol>
+<h2>The five practicals</h2>
+<p>Each practical answers one question and runs one part of the analysis on your laptop.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Practical</th><th scope="col">The question it answers</th><th scope="col">Runs</th><th scope="col">Needs first</th></tr></thead><tbody><tr><td><a href="sensitivity.html">01 Structural WUI and sensitivity</a></td><td>Where in Thimphu do buildings sit close enough to wildland vegetation to count as wildland–urban interface (WUI), and how much does that answer depend on the thresholds we choose?</td><td>stage 02</td><td>setup only</td></tr><tr><td><a href="calibration.html">02 Historical fire association</a></td><td>Which WUI rule best separates buildings with recorded fire nearby from buildings without it, and how well does that choice transfer to a gewog that was not used to choose it?</td><td>stages 03 → 05 → 08</td><td>Practical 01</td></tr><tr><td><a href="growth.html">03 Settlement-proxy change</a></td><td>How did the area meeting the calibrated WUI rule change between 2017 and 2025, and how confident can we be in that change?</td><td>stage 04</td><td>Practicals 01 and 02</td></tr><tr><td><a href="exposure.html">04 Exposure and field validation</a></td><td>Which gewogs have the most people and buildings in the WUI, how do historical fire, susceptibility and access differ between them, and how should we check the map in the field?</td><td>stage 05</td><td>Practical 02</td></tr><tr><td><a href="fire-management.html">05 Fire-management screening</a></td><td>Where in Thimphu could fire lines and prescribed burns be placed under the agreed criteria, and which criteria limit the options most?</td><td>stages 15 → 16</td><td>Practical 02</td></tr></tbody></table></div>
+<h2 id="area">The study area</h2>
+<div class="setup-area"><div>
+<p>Thimphu dzongkhag covers about <b>1,797 km²</b> in eight gewogs, from the alpine north (Lingzhi, Soe and Naro) to
+the valleys of the south (Genye and Dagala). Thimphu city lies in Chang, Kawang and Mewang.</p>
+<ul><li><b>29,799</b> buildings mapped from Open Buildings footprints (confidence ≥ 0.70)</li>
+<li>a <b>50 m grid</b> in DRUKREF 03 / Bhutan National Grid (EPSG:5266): 718,649 cells inside the dzongkhag</li>
+<li>a <b>5 km buffer</b> around the boundary, so neighbourhoods near the edge are complete; results are reported only inside Thimphu</li>
+<li>fire evidence from <b>2012–2025</b>: incident reports, satellite fire detections and mapped burned areas</li></ul>
+<p class="see">Where each dataset comes from: <a href="data.html">Data manifest</a>.</p></div>
+<figure class="fig"><a href="assets/img/wui-thimphu_gewogs_map.jpg" class="zoom"><img src="assets/img/wui-thimphu_gewogs_map.jpg" alt="Map of Thimphu dzongkhag divided into eight gewogs: Lingzhi, Soe, Naro, Kawang, Chang, Mewang, Genye and Dagala, with gewog offices marked." loading="lazy"></a><figcaption>The eight gewogs of Thimphu dzongkhag, from Lingzhi and Soe in the north to Genye and Dagala in the south. Thimphu city lies in Chang, Kawang and Mewang. The analysis uses gewog outlines dissolved from the forest-type map, which are close to but not exactly these boundaries. <span class="src">Illustrative photograph</span></figcaption></figure></div>
+<p>Start a fresh R session for each practical (<b>Session → Restart R</b>). With the project open, R stays in the workshop folder; <code>getwd()</code> should still end in <code>thimphu_WUI</code>. Then open its script in <code>r_studio_run/</code> and run its blocks in order.</p>
+</section>
+<nav class="pager" aria-label="Previous and next page"><span></span><a class="pg-next" href="sensitivity.html"><span>Next</span>2. Sensitivity</a></nav>
+</main>
+</div>
+<footer class="foot"><p>Thimphu WUI workshop · Thimphu dzongkhag · RStudio practicals v2.0</p></footer>
+<script type="application/json" id="glossary-data">[{"id": "g-wui", "term": "WUI", "def": "Wildland–urban interface: where buildings meet or mix with wildland vegetation.", "match": ["wildland–urban interface", "WUI"]}, {"id": "g-intermix", "term": "Intermix", "def": "Enough buildings and at least V% wildland vegetation in the same neighbourhood.", "match": ["intermix"]}, {"id": "g-interface", "term": "Interface", "def": "Enough buildings, less vegetation, but within P m of a large vegetation patch.", "match": ["interface"]}, {"id": "g-youden", "term": "Youden's J", "def": "Sensitivity + specificity − 1. 0 is no better than chance; 1 is perfect separation.", "match": ["Youden's J", "Youden J"]}, {"id": "g-sen", "term": "Sen slope", "def": "The median of the slopes between every pair of years; robust to one unusual year.", "match": ["Sen slope", "median pairwise slope"]}, {"id": "g-gewog", "term": "Gewog", "def": "A local administrative unit (block) within a dzongkhag.", "match": ["gewogs", "gewog"]}, {"id": "g-funnel", "term": "Exclusion funnel", "def": "The remaining length or area after each rule is added in turn.", "match": ["exclusion funnel", "funnel"]}]</script>
+<dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<script src="assets/theme.js"></script>
+<script src="assets/participant.js"></script>
+<script src="assets/wui.js?v=bf9fa7e5"></script>
+</body>
+</html>

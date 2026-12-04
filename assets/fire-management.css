@@ -1,0 +1,20 @@
+#practical-5-understand > .p35 { margin-top: 1.6rem; padding-top: 1.3rem; }
+#practical-5-understand > .p35 > h3 { margin-top: 0; }
+.p5-gallery, .p5-workflow { display: grid; gap: .7rem; max-width: 46rem; margin: .9rem 0; }
+.p5-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p5-indicators { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr)); }
+.p5-gallery figure { margin: 0; min-width: 0; }
+.p5-gallery a, .p5-gallery img { display: block; width: 100%; border-radius: 8px; }
+.p5-gallery img { height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.p5-gallery img[src$="/F8.jpeg"] { object-fit: contain; background: var(--panel); }
+.p5-gallery figcaption { color: var(--dim); margin-top: .35rem; font-size: .9rem; }
+.p5-map { max-width: 46rem; margin: 1rem 0; }
+.p5-map a, .p5-map img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.p5-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.p5-workflow li { list-style-position: inside; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .85rem; }
+.p5-workflow li span { display: block; margin-top: .25rem; }
+@media (max-width: 580px) {
+  .p5-pair, .p5-workflow { grid-template-columns: 1fr; }
+  #practical-5-understand .p35-funnel .p35-bar { grid-template-columns: minmax(0, 1fr) max-content; }
+  #practical-5-understand .p35-funnel .p35-bar > span { grid-column: 1 / -1; }
+}

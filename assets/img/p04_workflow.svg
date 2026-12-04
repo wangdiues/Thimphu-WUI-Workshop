@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif"><title id="t">Workflow of Practical 04</title><desc id="d">Inputs, the steps of stage 05 and the files it writes.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="10" y="10" width="290" height="302" rx="10" fill="#E8F1EE" stroke="#176451" stroke-width="2"/>
+<text x="155.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#176451">Inputs</text>
+<text x="24" y="69" font-size="15" fill="#222">Population</text>
+<text x="24" y="99.4" font-size="15" fill="#222">Susceptibility and walking time</text>
+<text x="24" y="129.8" font-size="15" fill="#222">Calibrated WUI and buildings</text>
+<line x1="306" y1="161.0" x2="349" y2="161.0" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
+<rect x="355" y="10" width="290" height="302" rx="10" fill="#FFF4E5" stroke="#B35C00" stroke-width="2"/>
+<text x="500.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#B35C00">Stage 05</text>
+<text x="369" y="69" font-size="15" fill="#222">1. Sum modeled people and count</text>
+<text x="379" y="88" font-size="15" fill="#222">buildings in WUI cells by gewog.</text>
+<text x="369" y="118.4" font-size="15" fill="#222">2. Count WUI buildings near fire,</text>
+<text x="379" y="137.4" font-size="15" fill="#222">in high susceptibility and beyond</text>
+<text x="379" y="156.4" font-size="15" fill="#222">the walking threshold; rank</text>
+<text x="379" y="175.4" font-size="15" fill="#222">gewogs.</text>
+<text x="369" y="205.8" font-size="15" fill="#222">3. Draw a stratified set of</text>
+<text x="379" y="224.8" font-size="15" fill="#222">reconnaissance points and write a</text>
+<text x="379" y="243.8" font-size="15" fill="#222">blind layer and a separate answer</text>
+<text x="379" y="262.8" font-size="15" fill="#222">key.</text>
+<line x1="651" y1="161.0" x2="694" y2="161.0" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
+<rect x="700" y="10" width="290" height="302" rx="10" fill="#EEF0F7" stroke="#3B4A8C" stroke-width="2"/>
+<text x="845.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#3B4A8C">Outputs</text>
+<text x="714" y="69" font-size="15" fill="#222">exposure_​by_​gewog.csv</text>
+<text x="714" y="99.4" font-size="15" fill="#222">results_​exposure.json</text>
+<text x="714" y="129.8" font-size="15" fill="#222">wui_​priority_​50m.tif</text>
+<text x="714" y="160.20000000000002" font-size="15" fill="#222">field_​kit/wui_​validation_​points</text>
+<text x="724" y="179.20000000000002" font-size="15" fill="#222">_​blind.gpkg</text>
+</svg>

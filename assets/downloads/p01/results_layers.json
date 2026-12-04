@@ -1,0 +1,29 @@
+{
+  "buildings_thimphu": 29799,
+  "baseline_wui_km2": 191.795,
+  "baseline_building_share": 0.986845196147522,
+  "share_above_D": 0.991476224034364,
+  "agency_buildings_thimphu": 11254,
+  "oat_range_building_share": {
+    "A": 0.00429544615591126,
+    "D": 0.00775193798449614,
+    "P": 0.677841538306655,
+    "R": 0.00436256250209743,
+    "V": 0.000134232692372227,
+    "veg": 0.00466458605993481
+  },
+  "veg_agreement": [
+    {
+      "comparison": "Forest-type map vs WorldCover tree + shrub",
+      "wui_agreement": 0.999710568024168,
+      "kappa_5class": 0.91626574450037
+    },
+    {
+      "comparison": "Forest-type map vs WorldCover tree + shrub + grass",
+      "wui_agreement": 0.995938211839159,
+      "kappa_5class": 0.473035090549083
+    }
+  ],
+  "wui_buildings_ob": 29407,
+  "wui_buildings_agency": 11109
+}

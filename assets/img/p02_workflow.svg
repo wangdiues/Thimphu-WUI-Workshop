@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif"><title id="t">Workflow of Practical 02</title><desc id="d">Inputs, the steps of stage 03 → 05 → 08 and the files it writes.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="10" y="10" width="290" height="340" rx="10" fill="#E8F1EE" stroke="#176451" stroke-width="2"/>
+<text x="155.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#176451">Inputs</text>
+<text x="24" y="69" font-size="15" fill="#222">Fire evidence</text>
+<text x="24" y="99.4" font-size="15" fill="#222">Neighbourhood layers</text>
+<text x="24" y="129.8" font-size="15" fill="#222">Population, roads, walking time,</text>
+<text x="34" y="148.8" font-size="15" fill="#222">susceptibility</text>
+<line x1="306" y1="180.0" x2="349" y2="180.0" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
+<rect x="355" y="10" width="290" height="340" rx="10" fill="#FFF4E5" stroke="#B35C00" stroke-width="2"/>
+<text x="500.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#B35C00">Stage 03 → 05 → 08</text>
+<text x="369" y="69" font-size="15" fill="#222">1. Stage 03: classify buildings</text>
+<text x="379" y="88" font-size="15" fill="#222">under every candidate rule and</text>
+<text x="379" y="107" font-size="15" fill="#222">score each one against fire within</text>
+<text x="379" y="126" font-size="15" fill="#222">1 km.</text>
+<text x="369" y="156.4" font-size="15" fill="#222">2. Stage 03: select the rule with</text>
+<text x="379" y="175.4" font-size="15" fill="#222">the highest J, then repeat the</text>
+<text x="379" y="194.4" font-size="15" fill="#222">selection leaving out one gewog at</text>
+<text x="379" y="213.4" font-size="15" fill="#222">a time.</text>
+<text x="369" y="243.8" font-size="15" fill="#222">3. Stage 05: refresh exposure with</text>
+<text x="379" y="262.8" font-size="15" fill="#222">the selected rule. Stage 08: audit</text>
+<text x="379" y="281.8" font-size="15" fill="#222">confusion counts and resample</text>
+<text x="379" y="300.8" font-size="15" fill="#222">gewogs.</text>
+<line x1="651" y1="180.0" x2="694" y2="180.0" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
+<rect x="700" y="10" width="290" height="340" rx="10" fill="#EEF0F7" stroke="#3B4A8C" stroke-width="2"/>
+<text x="845.0" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#3B4A8C">Outputs</text>
+<text x="714" y="69" font-size="15" fill="#222">calibration_​all_​rules.csv</text>
+<text x="714" y="99.4" font-size="15" fill="#222">results_​calibration.json</text>
+<text x="714" y="129.8" font-size="15" fill="#222">wui_​class_​calibrated_​50m.tif</text>
+<text x="714" y="160.20000000000002" font-size="15" fill="#222">review_​classification_​metrics.cs</text>
+<text x="724" y="179.20000000000002" font-size="15" fill="#222">v</text>
+<text x="714" y="209.60000000000002" font-size="15" fill="#222">review_​metric_​intervals.csv</text>
+</svg>

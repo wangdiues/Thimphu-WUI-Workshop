@@ -1,0 +1,54 @@
+/* FIRE–BHUTAN design tokens: one palette and type scale for every page of the site and the offline guide.
+   Forest teal = act / WUI, rust = fire / burn severity. Light and dark follow the system unless the reader picks one
+   (data-theme on <html>, set by assets/theme.js). */
+:root {
+  color-scheme: light;
+  --paper: #f7f6ef;
+  --panel: #eceee4;
+  --ink: #172d27;
+  --dim: #4b6158;
+  --teal: #176451;
+  --teal-ink: #ffffff;
+  --rust: #9c4622;
+  --line: #cad5c9;
+  --bar: #132e27;
+  --bar-ink: #ffffff;
+  --bar-dim: #b9cfc6;
+  --tint-teal: color-mix(in srgb, var(--teal) 9%, var(--paper));
+  --tint-rust: color-mix(in srgb, var(--rust) 9%, var(--paper));
+  --ok: #176451;
+  --bad: #a3321b;
+  --code-bg: #182f29;
+  --code-ink: #eef2e2;
+  --code-c: #9db8a9;
+  --code-s: #f2c98a;
+  --code-k: #8fd3bd;
+  --code-f: #b9d9ff;
+  --code-n: #f5a97f;
+  --console-bg: #fbfbf6;
+  --focus: #c47a1f;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 8px;
+  --shadow: 0 10px 30px -18px rgb(10 30 24 / .45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111916; --panel: #18231f; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #66c2a0; --teal-ink: #0c1512;
+    --rust: #e39a6e; --line: #2b3a34; --bar: #0b1411; --bar-dim: #9fb7ad; --ok: #66c2a0; --bad: #f08a6c;
+    --code-bg: #0b1310; --console-bg: #151f1b; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111916; --panel: #18231f; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #66c2a0; --teal-ink: #0c1512;
+  --rust: #e39a6e; --line: #2b3a34; --bar: #0b1411; --bar-dim: #9fb7ad; --ok: #66c2a0; --bad: #f08a6c;
+  --code-bg: #0b1310; --console-bg: #151f1b; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
+}
+
+/* The theme switch looks the same in both page bars. */
+.theme-btn { font: 600 .85rem var(--sans); color: var(--bar-ink); background: transparent; border: 1px solid #6f9486; border-radius: 99px; padding: .3rem .75rem; cursor: pointer; white-space: nowrap; }
+.theme-btn:hover { border-color: var(--bar-ink); }
+@media print { .theme-btn { display: none !important; } }
