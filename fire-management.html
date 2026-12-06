@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/participant.css">
 <link rel="stylesheet" href="assets/wui.css?v=dd5141cb">
 <link rel="stylesheet" href="assets/fire-management.css?v=39e859749ca5">
+<link rel="stylesheet" href="assets/glass-geo.css?v=1">
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
@@ -100,7 +101,7 @@ List of 2
  $ site_ha       : int [1:5] 2 3 4 5 6
  $ min_building_m: int 150</pre></div></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The project is ready. The task: find <b>5 km of fire lines</b> in 100 m pieces, 30–100 m from the nearest building with at least 10 WUI buildings within 200 m, and prescribed-burn sites of <b>2–6 ha</b> at least 150 m from any building. These numbers come from the DoFPS criteria document.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&quot;Ready. Official results: outputs/05-fire-mgmt&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk teach" id="practical-5-b02" data-step="practical-5-b02" data-pos="2" data-total="9"><header class="blk-head"><h4>Block 02. Load terrain, fuel, WUI and exclusion inputs</h4><label class="done"><input type="checkbox" data-done="practical-5-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Two fire-management tools are screened on the map:</p><ul><li><b>Fire lines</b>: cleared strips 5–6 m wide just outside settlements, so a fire coming from the forest slows or stops before it reaches houses.</li><li><b>Prescribed burns</b>: planned, controlled fires in open shrub, grass or open pine, to remove fuel before the dry season.</li></ul><p>Every rule needs a layer, so this block loads them all: elevation, slope, aspect, fuel, forest type, susceptibility, walking time, private land, soil, buildings, roads, streams, water sources, protected areas, villages, fire evidence and DoFPS no-go areas.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>rast() / st_read()</code></dt><dd>read the rasters and vector layers.</dd><dt><code>classify(ft, ...)</code></dt><dd>turns each forest type into a flammability value (0–1).</dd><dt><code>shade()</code></dt><dd>makes a hillshade from slope and aspect for the maps.</dd><dt><code>ecdf()</code></dt><dd>turns fuel measurements into percentiles (0–1) among vegetated Thimphu cells.</dd><dt><code>st_buffer() + st_union()</code></dt><dd>builds the no-build zones around roads, streams, rivers and water sources.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Load terrain, fuel, WUI and exclusion inputs ----
 # What this does: loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.
-# Code: scripts/15_firelines_rxburn.R, from the start
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from the start
 # What you should see: progress messages.
 # How to read it: Every rule in the funnels uses one of these layers.
 # 15  Fire-line siting (5 km) and prescribed-burn site selection (7 sites, 24-26 ha) for the Thimphu WUI
@@ -124,7 +125,6 @@ List of 2
 # from a WUI building; &lt;= 0.5 h walk from a road; not private land; &gt;= 30 m from streams; &gt;= 100 m from water sources.
 # Burned-since-2023, JDWNP, RBP and biological corridors are flagged, not excluded. Compact 2-6 ha units grown from a
 # 200 m seed lattice; 7 units, 24-26 ha, &gt;= 500 m apart, chosen by integer programming (lpSolve).
-# Run: Rscript thimphu_WUI/scripts/15_firelines_rxburn.R   (after 14)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork); library(lpSolve); library(lwgeom) })
 terraOptions(memfrac = 0.5, progress = 0)
 set.seed(20261126)
@@ -196,9 +196,9 @@ wgs &lt;- function(x) round(st_coordinates(st_transform(x, 4326)), 6)
 # =====================================================================================================================
 # A. FIRE LINES
 # =====================================================================================================================
-">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (99 lines)</summary><pre class="code"><code># Block 02: Load terrain, fuel, WUI and exclusion inputs ----
+">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (98 lines)</summary><pre class="code"><code># Block 02: Load terrain, fuel, WUI and exclusion inputs ----
 # What this does: loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.
-# Code: scripts/15_firelines_rxburn.R, from the start
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from the start
 # What you should see: progress messages.
 # How to read it: Every rule in the funnels uses one of these layers.
 # 15  Fire-line siting (5 km) and prescribed-burn site selection (7 sites, 24-26 ha) for the Thimphu WUI
@@ -222,7 +222,6 @@ wgs &lt;- function(x) round(st_coordinates(st_transform(x, 4326)), 6)
 # from a WUI building; &lt;= 0.5 h walk from a road; not private land; &gt;= 30 m from streams; &gt;= 100 m from water sources.
 # Burned-since-2023, JDWNP, RBP and biological corridors are flagged, not excluded. Compact 2-6 ha units grown from a
 # 200 m seed lattice; 7 units, 24-26 ha, &gt;= 500 m apart, chosen by integer programming (lpSolve).
-# Run: Rscript thimphu_WUI/scripts/15_firelines_rxburn.R   (after 14)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork); library(lpSolve); library(lwgeom) })
 terraOptions(memfrac = 0.5, progress = 0)
 set.seed(20261126)
@@ -301,7 +300,7 @@ plot(flam, main = &quot;Flammability of the forest type (0-1)&quot;)
 </code></pre><p class="p1-evidence-label">What R prints</p><pre class="console p1-console" style="overflow-x:auto">  WUI_buildings_OB WUI_buildings_NCRP         road_lines            streams 
              27196               9951               3788               5575 </pre><div class="run-figs"><figure class="blk-fig"><a href="assets/img/p05-run/b02_1.png" target="_blank" rel="noopener"><img src="assets/img/p05-run/b02_1.png" alt="Plot drawn by the look command of Block 02" loading="lazy"></a><figcaption>Your plot (from the verified run)</figcaption></figure></div></div></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>All inputs are in memory. The flammability map shows which forest types burn most readily: blue pine scores 1.0, dry alpine and juniper–rhododendron scrub 0.8, broadleaf forests 0.5, and fir, hemlock and spruce 0.4. On the map, the yellow blue-pine belts (1.0) sit on the valley slopes around Thimphu, right where the settlements are; the large teal area in the north is non-forest alpine land (0.7). The buffers around roads and water become hard exclusions in the next block.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>progress messages.</p></div></li></ol></article><article class="blk teach" id="practical-5-b03" data-step="practical-5-b03" data-pos="3" data-total="9"><header class="blk-head"><h4>Block 03. Generate and screen candidate fire-line pieces</h4><label class="done"><input type="checkbox" data-done="practical-5-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Where could a fire line go? The <b>candidate edge</b> is a line 10 m outside the developed footprint (buildings plus private land), cut into <b>100 m pieces</b>. Each piece is then tested against the mandatory rules one after another. This is a <b>funnel</b>: each rule removes the pieces that fail it, and the cumulative column shows what is left.</p><p>Only pieces that pass every rule are <b>feasible</b>. Each feasible piece also gets a score from five components: exposure 0.30, fuel 0.20, topography 0.20, fire history 0.15, susceptibility 0.15.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>st_buffer() + st_union()</code></dt><dd>builds the developed footprint around buildings.</dd><dt><code>st_boundary() + st_cast()</code></dt><dd>turns the footprint edge into lines (rings).</dd><dt><code>st_linesubstring()</code></dt><dd>cuts each ring into 100 m pieces.</dd><dt><code>st_line_sample()</code></dt><dd>takes 5 sample points along each piece to read slope, fuel and vegetation.</dd><dt><code>st_is_within_distance()</code></dt><dd>counts WUI buildings within 200 m and fire evidence within 1 km.</dd><dt><code>Reduce(`&amp;`, ...)</code></dt><dd>combines the rules; a piece is feasible only if every rule is TRUE.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Generate and screen candidate fire-line pieces ----
 # What this does: builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A.&quot;
 # What you should see: &#x27;A. developed footprint and candidate edge&#x27; and progress messages.
 # How to read it: Each rule removes the pieces that fail it; the funnel records what is left.
 message(&quot;A. developed footprint and candidate edge&quot;)
@@ -470,7 +469,7 @@ run_segmented &lt;- function(score) {
 }
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (170 lines)</summary><pre class="code"><code># Block 03: Generate and screen candidate fire-line pieces ----
 # What this does: builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A.&quot;
 # What you should see: &#x27;A. developed footprint and candidate edge&#x27; and progress messages.
 # How to read it: Each rule removes the pieces that fail it; the funnel records what is left.
 message(&quot;A. developed footprint and candidate edge&quot;)
@@ -717,7 +716,7 @@ plot(st_geometry(pieces[pieces$feasible, ]), col = &quot;red&quot;, lwd = 2, add
 FALSE  TRUE 
  4240   602 </pre><div class="run-figs"><figure class="blk-fig"><a href="assets/img/p05-run/b03_1.png" target="_blank" rel="noopener"><img src="assets/img/p05-run/b03_1.png" alt="Plot drawn by the look command of Block 03" loading="lazy"></a><figcaption>Your plot (from the verified run)</figcaption></figure></div></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/05-fire-mgmt-fig_08_exclusion_funnels.jpg" target="_blank" rel="noopener"><img src="assets/img/05-fire-mgmt-fig_08_exclusion_funnels.jpg" alt="Official Figure 8. What remains after each rule: fire lines (a) and burn land (b)." loading="lazy"></a><figcaption>Official Figure 8. What remains after each rule: fire lines (a) and burn land (b).</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Fire-line funnel</caption><thead><tr><th scope="col">Rule (in order)</th><th scope="col">Pieces passing this rule alone</th><th scope="col">Pieces left</th><th scope="col">km left</th></tr></thead><tbody><tr><td>Candidate edge outside the developed footprint</td><td>4,842</td><td>4,842</td><td>484.7</td></tr><tr><td>State land only (no private land)</td><td>4,842</td><td>4,842</td><td>484.7</td></tr><tr><td>&gt;= 10 WUI buildings within 200 m</td><td>2,696</td><td>2,696</td><td>269.6</td></tr><tr><td>30-100 m from nearest building</td><td>3,114</td><td>2,236</td><td>223.6</td></tr><tr><td>Fuel index &gt;= 0.33</td><td>2,807</td><td>1,238</td><td>123.8</td></tr><tr><td>&gt;= 60% through vegetation &gt;= 50% cover</td><td>4,793</td><td>1,234</td><td>123.4</td></tr><tr><td>Slope &lt;= 30 deg</td><td>4,380</td><td>1,134</td><td>113.4</td></tr><tr><td>&gt;= 15 m from roads (national, OSM motor/track)</td><td>3,328</td><td>705</td><td>70.5</td></tr><tr><td>&gt;= 15 m from streams, &gt;= 30 m from rivers</td><td>4,124</td><td>607</td><td>60.7</td></tr><tr><td>&gt;= 10 m from drinking-water sources</td><td>4,839</td><td>607</td><td>60.7</td></tr><tr><td>Outside JDWNP</td><td>4,482</td><td>602</td><td>60.2</td></tr><tr><td>Outside existing plantations and reserved sites</td><td>4,830</td><td>602</td><td>60.2</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/04_fire_line_exclusion_funnel.xlsx"><code>04_fire_line_exclusion_funnel.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The edge is <b>485 km</b> long. After all rules, <b>60 km</b> remain (602 pieces). The biggest cut is <b>">= 10 WUI buildings within 200 m"</b>: much of the edge has too few houses nearby to be worth protecting with a fire line. The fuel rule (fuel index ≥ 0.33) is the next big cut: many edges face fields or thin vegetation where a fire line is not needed.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&#x27;A. developed footprint and candidate edge&#x27; and progress messages.</p></div></li></ol></article><article class="blk teach" id="practical-5-b04" data-step="practical-5-b04" data-pos="4" data-total="9"><header class="blk-head"><h4>Block 04. Rank and select fire-line segments</h4><label class="done"><input type="checkbox" data-done="practical-5-b04"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Feasible pieces are joined into <b>segments</b> of 500–1,500 m, at least 300 m apart, anchored at both ends on a road, path or stream, and adding up to exactly 5 km. Picking the best set by hand is hard, so <b>dynamic programming</b> tries every allowed combination efficiently and returns the set with the highest total score.</p><p>A second option, one <b>continuous</b> 5 km line, is also tried.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>dp_segments()</code></dt><dd>the exact dynamic-programming search for the best set of segments.</dd><dt><code>run_segmented() / run_continuous()</code></dt><dd>run the search for the two options.</dd><dt><code>make_lines()</code></dt><dd>joins the chosen pieces into lines and adds width, village, slope, anchors and score.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 04: Rank and select fire-line segments ----
 # What this does: joins buildable pieces into segments and selects the shortlist by score.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A1.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A1.&quot;
 # What you should see: &#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.
 # How to read it: Only pieces that pass every rule can be ranked.
 message(&quot;A1. segmented option (dynamic programming)&quot;)
@@ -792,7 +791,7 @@ message(sprintf(&quot;  segmented: %d segments, %d m; continuous: %s&quot;, nrow
 # =====================================================================================================================
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (76 lines)</summary><pre class="code"><code># Block 04: Rank and select fire-line segments ----
 # What this does: joins buildable pieces into segments and selects the shortlist by score.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A1.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A1.&quot;
 # What you should see: &#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.
 # How to read it: Only pieces that pass every rule can be ranked.
 message(&quot;A1. segmented option (dynamic programming)&quot;)
@@ -879,7 +878,7 @@ A2. continuous option
 6    S-06            894      0.548
 1    S-07            500      0.529</pre></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/05-fire-mgmt-fig_02_fire_line_segments.jpg" target="_blank" rel="noopener"><img src="assets/img/05-fire-mgmt-fig_02_fire_line_segments.jpg" alt="Official Figure 2. The seven fire-line segments by cleared width." loading="lazy"></a><figcaption>Official Figure 2. The seven fire-line segments by cleared width.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Selected fire-line segments</caption><thead><tr><th scope="col">Segment</th><th scope="col">Gewog</th><th scope="col">Nearest village</th><th scope="col">Length (m)</th><th scope="col">Width</th><th scope="col">Cleared (ha)</th><th scope="col">Slope (°)</th><th scope="col">WUI bldgs ≤ 200 m</th><th scope="col">Nearest bldg (m)</th><th scope="col">Score</th></tr></thead><tbody><tr><td>S-01</td><td>Chang</td><td>Between Hongtsho&amp;</td><td>799</td><td>5m:100%</td><td>0.40</td><td>10.1</td><td>177</td><td>38</td><td>0.619</td></tr><tr><td>S-02</td><td>Chang</td><td>Trashigang</td><td>1,127</td><td>5m:100%</td><td>0.56</td><td>20.8</td><td>84</td><td>35</td><td>0.598</td></tr><tr><td>S-03</td><td>Dagala</td><td>Upper Cha</td><td>497</td><td>5m:100%</td><td>0.25</td><td>14.0</td><td>150</td><td>36</td><td>0.592</td></tr><tr><td>S-04</td><td>Kawang</td><td>Wangditse</td><td>600</td><td>5m:100%</td><td>0.30</td><td>23.6</td><td>77</td><td>51</td><td>0.549</td></tr><tr><td>S-05</td><td>Chang</td><td>Changangkha</td><td>600</td><td>5m:100%</td><td>0.30</td><td>21.6</td><td>169</td><td>34</td><td>0.549</td></tr><tr><td>S-06</td><td>Dagala</td><td>Upper Cha</td><td>894</td><td>5m:100%</td><td>0.45</td><td>17.0</td><td>196</td><td>30</td><td>0.548</td></tr><tr><td>S-07</td><td>Kawang</td><td>Pangree Zampa</td><td>500</td><td>5m:100%</td><td>0.25</td><td>21.2</td><td>94</td><td>36</td><td>0.529</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/01_fire_lines_table.xlsx"><code>01_fire_lines_table.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The search picks <b>7 segments</b> with <b>5,017 m</b> of line in Chang, Dagala, Kawang. All are anchored at both ends and lie 30–51 m from the nearest building. A single continuous 5 km line is <b>not</b> possible: the longest stretch that meets every rule is 1,200 m.</p><p>Clearing all segments removes about <b>2.5 ha</b> of vegetation.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.</p></div></li></ol></article><article class="blk teach" id="practical-5-b05" data-step="practical-5-b05" data-pos="5" data-total="9"><header class="blk-head"><h4>Block 05. Filter, score and select prescribed-burn sites</h4><label class="done"><input type="checkbox" data-done="practical-5-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Prescribed burning uses <b>50 m cells</b>. A cell is eligible only if it passes 15 rules: the right vegetation (open shrub/grass or open blue pine), fuel index ≥ 0.40, 2,000–3,300 m elevation, slope ≤ 25°, ≥ 150 m from any building but within 750 m of WUI houses, ≤ 0.5 h walk from a road, not private land, away from streams and water sources.</p><p>Eligible cells are grown into compact <b>units of 2–6 ha</b>, scored (fuel 0.35, exposure 0.30, susceptibility 0.15, fire 0.15, access 0.05), and <b>integer programming</b> picks 7 units totalling 24–26 ha, at least 500 m apart.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>rules &lt;- list(...)</code></dt><dd>one TRUE/FALSE vector per rule over all cells.</dd><dt><code>Reduce(`&amp;`, rules)</code></dt><dd>eligible = passes every rule.</dd><dt><code>st_distance()</code></dt><dd>exact check of the 150 m distance from each cell edge to building footprints.</dd><dt><code>patches() + grow()</code></dt><dd>grows compact candidate units from seed cells.</dd><dt><code>lp() (lpSolve)</code></dt><dd>integer programming: the best set of units that meets size and spacing rules.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Filter, score and select prescribed-burn sites ----
 # What this does: applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;B.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;B.&quot;
 # What you should see: &#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.
 # How to read it: Eligibility comes first; the score only orders the eligible sites.
 message(&quot;B. prescribed-burn eligibility&quot;)
@@ -1046,7 +1045,7 @@ message(sprintf(&quot;  %d sites, %.2f ha&quot;, nrow(RXS), sum(RXS$area_ha)))
 # =====================================================================================================================
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (168 lines)</summary><pre class="code"><code># Block 05: Filter, score and select prescribed-burn sites ----
 # What this does: applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;B.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;B.&quot;
 # What you should see: &#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.
 # How to read it: Eligibility comes first; the score only orders the eligible sites.
 message(&quot;B. prescribed-burn eligibility&quot;)
@@ -1337,7 +1336,7 @@ plot(st_geometry(st_centroid(RXS)), col = &quot;blue&quot;, pch = 1, cex = 2, ad
 6 Blue Pine Forest 0.448
 7 Blue Pine Forest 0.370</pre></details><div class="run-figs"><figure class="blk-fig"><a href="assets/img/p05-run/b05_1.png" target="_blank" rel="noopener"><img src="assets/img/p05-run/b05_1.png" alt="Plot drawn by the look command of Block 05" loading="lazy"></a><figcaption>Your plot (from the verified run)</figcaption></figure></div></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/05-fire-mgmt-fig_03_rx_burn_sites.jpg" target="_blank" rel="noopener"><img src="assets/img/05-fire-mgmt-fig_03_rx_burn_sites.jpg" alt="Official Figure 3. The seven prescribed-burn sites." loading="lazy"></a><figcaption>Official Figure 3. The seven prescribed-burn sites.</figcaption></figure><figure class="blk-fig"><a href="assets/img/05-fire-mgmt-fig_04_rx_suitability.jpg" target="_blank" rel="noopener"><img src="assets/img/05-fire-mgmt-fig_04_rx_suitability.jpg" alt="Official Figure 4. Suitability of the eligible land for burning." loading="lazy"></a><figcaption>Official Figure 4. Suitability of the eligible land for burning.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Prescribed-burn funnel</caption><thead><tr><th scope="col">Rule (in order)</th><th scope="col">Cells left</th><th scope="col">Hectares left</th></tr></thead><tbody><tr><td>Thimphu dzongkhag</td><td>718,649</td><td>179,662.2</td></tr><tr><td>Open shrub/grass (&gt;= 20%) or open blue pine (canopy &lt; 30%, tree &lt;= 40%)</td><td>258,186</td><td>64,546.5</td></tr><tr><td>Not fir, hemlock, spruce, broadleaf or alpine scrub</td><td>222,026</td><td>55,506.5</td></tr><tr><td>Fuel index &gt;= 0.40</td><td>11,888</td><td>2,972.0</td></tr><tr><td>Elevation 2000-3300 m</td><td>4,618</td><td>1,154.5</td></tr><tr><td>Slope &lt;= 25 deg</td><td>2,806</td><td>701.5</td></tr><tr><td>Bare/sparse ground &lt;= 20%</td><td>2,769</td><td>692.2</td></tr><tr><td>Soil suitable for planting</td><td>2,769</td><td>692.2</td></tr><tr><td>&gt;= 150 m from any building</td><td>1,041</td><td>260.2</td></tr><tr><td>0.1-0.75 km from a WUI building</td><td>759</td><td>189.8</td></tr><tr><td>&lt;= 0.5 h walk from a road</td><td>529</td><td>132.2</td></tr><tr><td>Not private land</td><td>490</td><td>122.5</td></tr><tr><td>&gt;= 30 m from streams</td><td>461</td><td>115.2</td></tr><tr><td>&gt;= 100 m from water sources</td><td>461</td><td>115.2</td></tr><tr><td>&gt;= 50 m from existing plantations and reserved sites</td><td>453</td><td>113.2</td></tr><tr><td>&gt;= 150 m from any building (exact cell-edge check on footprints)</td><td>449</td><td>112.2</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/05_rx_eligibility_funnel.xlsx"><code>05_rx_eligibility_funnel.xlsx</code></a></p><div class="tb-wrap"><table class="tb"><caption>Selected burn sites</caption><thead><tr><th scope="col">Site</th><th scope="col">Gewog</th><th scope="col">Nearest village</th><th scope="col">Area (ha)</th><th scope="col">Elevation (m)</th><th scope="col">Slope (°)</th><th scope="col">Forest type</th><th scope="col">Nearest bldg (m)</th><th scope="col">Fuel index</th><th scope="col">Holding edge</th><th scope="col">Score</th></tr></thead><tbody><tr><td>RX-01</td><td>Mewang</td><td>Gidagom P</td><td>2</td><td>2,460</td><td>21.3</td><td>Blue Pine Forest</td><td>207</td><td>0.49</td><td>25.0%</td><td>0.749</td></tr><tr><td>RX-02</td><td>Mewang</td><td>Silidaphu labour</td><td>6</td><td>2,539</td><td>17.2</td><td>Blue Pine Forest</td><td>197</td><td>0.49</td><td>0.0%</td><td>0.679</td></tr><tr><td>RX-03</td><td>Mewang</td><td>Jangkhopang,Labou</td><td>3</td><td>2,485</td><td>13.6</td><td>Blue Pine Forest</td><td>194</td><td>0.50</td><td>60.0%</td><td>0.629</td></tr><tr><td>RX-04</td><td>Kawang</td><td>Khangkulo</td><td>6</td><td>2,525</td><td>22.3</td><td>Blue Pine Forest</td><td>219</td><td>0.56</td><td>30.0%</td><td>0.577</td></tr><tr><td>RX-05</td><td>Mewang</td><td>Pungzhi</td><td>2</td><td>2,332</td><td>22.1</td><td>Blue Pine Forest</td><td>337</td><td>0.55</td><td>0.0%</td><td>0.504</td></tr><tr><td>RX-06</td><td>Chang</td><td>Lakulo</td><td>3</td><td>2,697</td><td>19.3</td><td>Blue Pine Forest</td><td>286</td><td>0.45</td><td>0.0%</td><td>0.448</td></tr><tr><td>RX-07</td><td>Genye</td><td>Charkilo</td><td>3</td><td>2,484</td><td>21.0</td><td>Blue Pine Forest</td><td>174</td><td>0.52</td><td>0.0%</td><td>0.370</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/02_rx_burn_sites_table.xlsx"><code>02_rx_burn_sites_table.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>Of Thimphu's 179,662 ha, only <b>112 ha</b> is eligible. Vegetation type removes most land, and among the later rules "Fuel index >= 0.40" cuts most.</p><p>The <b>7 sites</b> cover <b>25 ha</b> in Chang, Genye, Kawang, Mewang, all in the blue-pine zone and mostly grass-covered (82–95% grass), 174–337 m from the nearest building. <b>6</b> sites have less than half of their edge on a road, path or stream, so crews must cut control lines before burning.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.</p></div></li></ol></article><article class="blk teach" id="practical-5-b06" data-step="practical-5-b06" data-pos="6" data-total="9"><header class="blk-head"><h4>Block 06. Test sensitivity to alternative weights</h4><label class="done"><input type="checkbox" data-done="practical-5-b06"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>The weights (exposure 0.30, fuel 0.20, ...) are expert choices. Would different weights pick different places? Both selections are rerun with equal weights, each weight doubled, and each component dropped: 11 scenarios each. Overlap is measured with the <b>Jaccard index</b> (shared pieces ÷ all pieces in either selection; 1 = identical) and by how many original segments (sites) still have a new one within 300 m (500 m).</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>alt()</code></dt><dd>builds the alternative weight sets.</dd><dt><code>score_with() / rx_score_with()</code></dt><dd>recompute the scores with new weights.</dd><dt><code>jac()</code></dt><dd>the Jaccard index.</dd><dt><code>st_is_within_distance(, 300)</code></dt><dd>is an alternative segment within 300 m of each original one?</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 06: Test sensitivity to alternative weights ----
 # What this does: reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;C.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;C.&quot;
 # What you should see: &#x27;C.&#x27; progress messages.
 # How to read it: A Jaccard close to 1 means the same places are chosen under the new weights.
 message(&quot;C. weight sensitivity&quot;)
@@ -1362,7 +1361,7 @@ print(SENS_FL); print(SENS_RX)
 # =====================================================================================================================
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (26 lines)</summary><pre class="code"><code># Block 06: Test sensitivity to alternative weights ----
 # What this does: reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;C.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;C.&quot;
 # What you should see: &#x27;C.&#x27; progress messages.
 # How to read it: A Jaccard close to 1 means the same places are chosen under the new weights.
 message(&quot;C. weight sensitivity&quot;)
@@ -1436,7 +1435,7 @@ print(SENS_FL); print(SENS_RX)
 10             Drop fire       1.0000000                    7
 11           Drop access       1.0000000                    7</pre></details></div></li><li class="st st-5"><p class="st-h"><span class="st-n" style="background:#2f6b45;color:#fff">E</span>Look at the result</p><div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/05-fire-mgmt-fig_07_weight_sensitivity.jpg" target="_blank" rel="noopener"><img src="assets/img/05-fire-mgmt-fig_07_weight_sensitivity.jpg" alt="Official Figure 7. Stability of the selections when the weights change." loading="lazy"></a><figcaption>Official Figure 7. Stability of the selections when the weights change.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Fire lines</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Jaccard</th><th scope="col">Segments kept (300 m)</th></tr></thead><tbody><tr><td>Equal weights</td><td>0.64</td><td>71.4%</td></tr><tr><td>Double exposure</td><td>0.96</td><td>100.0%</td></tr><tr><td>Double fuel</td><td>0.82</td><td>85.7%</td></tr><tr><td>Double fire</td><td>1.00</td><td>100.0%</td></tr><tr><td>Double susceptibility</td><td>0.64</td><td>71.4%</td></tr><tr><td>Double topography</td><td>0.64</td><td>71.4%</td></tr><tr><td>Drop exposure</td><td>0.23</td><td>28.6%</td></tr><tr><td>Drop fuel</td><td>0.64</td><td>71.4%</td></tr><tr><td>Drop fire</td><td>0.64</td><td>71.4%</td></tr><tr><td>Drop susceptibility</td><td>1.00</td><td>100.0%</td></tr><tr><td>Drop topography</td><td>0.79</td><td>85.7%</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/07_sensitivity_fire_lines.xlsx"><code>07_sensitivity_fire_lines.xlsx</code></a></p><div class="tb-wrap"><table class="tb"><caption>Burn sites</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Jaccard</th><th scope="col">Sites kept (500 m)</th></tr></thead><tbody><tr><td>Equal weights</td><td>0.85</td><td>6</td></tr><tr><td>Double fuel</td><td>0.85</td><td>6</td></tr><tr><td>Double exposure</td><td>1.00</td><td>7</td></tr><tr><td>Double susceptibility</td><td>0.85</td><td>6</td></tr><tr><td>Double fire</td><td>1.00</td><td>7</td></tr><tr><td>Double access</td><td>1.00</td><td>7</td></tr><tr><td>Drop fuel</td><td>1.00</td><td>7</td></tr><tr><td>Drop exposure</td><td>0.85</td><td>6</td></tr><tr><td>Drop susceptibility</td><td>1.00</td><td>7</td></tr><tr><td>Drop fire</td><td>1.00</td><td>7</td></tr><tr><td>Drop access</td><td>1.00</td><td>7</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/08_sensitivity_rx_sites.xlsx"><code>08_sensitivity_rx_sites.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p><b>Burn sites are stable</b>: at least 6 of 7 sites stay within 500 m under every scenario. <b>Fire lines are less stable</b>: a median of 71% of segments stay within 300 m, and "Drop exposure" keeps only 29%.</p><p><b>In simple terms:</b> treat the fire-line list as a ranked shortlist to check in the field, not as final locations.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&#x27;C.&#x27; progress messages.</p></div></li></ol></article></details><details class="p1-stage"><summary>Save</summary><article class="blk teach" id="practical-5-b07" data-step="practical-5-b07" data-pos="7" data-total="9"><header class="blk-head"><h4>Block 07. Save the screening results and spatial layers</h4><label class="done"><input type="checkbox" data-done="practical-5-b07"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>The screening results are saved for use in GIS and in the field: fire lines and burn sites as GeoPackage, shapefile and KML; tables with scores and rankings for every candidate; the exclusion zones as layers; and the burn-suitability surface.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>st_write()</code></dt><dd>writes GeoPackage layers, shapefiles and KML files.</dd><dt><code>write.csv()</code></dt><dd>writes the tables.</dd><dt><code>mask_poly()</code></dt><dd>turns a TRUE/FALSE exclusion grid into polygons.</dd><dt><code>writeRaster()</code></dt><dd>saves the burn-suitability raster.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 07: Save the screening results and spatial layers ----
 # What this does: saves the fire-line segments, burn sites, funnels and sensitivity tables.
-# Code: scripts/15_firelines_rxburn.R, from &quot;# OUTPUT FILES&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;# OUTPUT FILES&quot;
 # What you should see: messages for each saved file.
 # How to read it: Block 08 draws the maps and tables from these files.
 # OUTPUT FILES
@@ -1588,7 +1587,7 @@ saveRDS(list(pieces = pieces, LS = LS, LC = LC, RXS = RXS, SEL = SEL, CU = CU, f
 message(&quot;Spatial outputs: &quot;, OUTD)
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (153 lines)</summary><pre class="code"><code># Block 07: Save the screening results and spatial layers ----
 # What this does: saves the fire-line segments, burn sites, funnels and sensitivity tables.
-# Code: scripts/15_firelines_rxburn.R, from &quot;# OUTPUT FILES&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;# OUTPUT FILES&quot;
 # What you should see: messages for each saved file.
 # How to read it: Block 08 draws the maps and tables from these files.
 # OUTPUT FILES
@@ -1755,12 +1754,11 @@ Spatial outputs: ./outputs/05-fire-mgmt/data</pre></div></li><li class="st st-5"
 [23] &quot;sensitivity_rx_sites.csv&quot;       &quot;shp&quot;                           
 [25] &quot;thimphu_dzongkhag.kml&quot;          &quot;thimphu_gewogs.kml&quot;            </pre></div><p class="result-label">Official result in <code>outputs/</code></p><div class="tb-wrap"><table class="tb"><caption>Exclusion layers</caption><thead><tr><th scope="col">Group</th><th scope="col">Exclusion</th><th scope="col">Applies to</th><th scope="col">Area (ha)</th></tr></thead><tbody><tr><td>environmental</td><td>Stream buffer 15 m</td><td>fire lines</td><td>2,885.2</td></tr><tr><td>environmental</td><td>Major river buffer 30 m</td><td>fire lines</td><td>1,048.2</td></tr><tr><td>environmental</td><td>Drinking-water source buffer 10 m</td><td>fire lines</td><td>4.0</td></tr><tr><td>environmental</td><td>JDWNP (excluded)</td><td>fire lines</td><td>89,719.0</td></tr><tr><td>environmental</td><td>Stream and river buffer 30 m</td><td>prescribed burning</td><td>6,632.3</td></tr><tr><td>environmental</td><td>Water source buffer 100 m</td><td>prescribed burning</td><td>417.8</td></tr><tr><td>environmental</td><td>Biological corridor (flag, not excluded)</td><td>both</td><td>70.7</td></tr><tr><td>environmental</td><td>JDWNP / RBP (flag only for burning)</td><td>prescribed burning</td><td>90,635.3</td></tr><tr><td>infrastructure</td><td>Road buffer 15 m (national + OSM motor roads/tracks)</td><td>fire lines</td><td>2,773.0</td></tr><tr><td>infrastructure</td><td>Within 30 m of a building</td><td>fire lines</td><td>3,258.9</td></tr><tr><td>infrastructure</td><td>Within 150 m of a building</td><td>prescribed burning</td><td>11,401.8</td></tr><tr><td>land use</td><td>Existing plantation / reserved or proposed site</td><td>both</td><td>69.7</td></tr><tr><td>land use</td><td>Plantation / reserved site + 50 m margin</td><td>prescribed burning</td><td>99.9</td></tr><tr><td>land use</td><td>Registered private land</td><td>both</td><td>5,329.4</td></tr><tr><td>land use</td><td>Cropland or built-up &gt;= 20% of cell</td><td>prescribed burning</td><td>2,033.3</td></tr><tr><td>land use</td><td>Burned since 2023 (flag, not excluded)</td><td>prescribed burning</td><td>861.2</td></tr><tr><td>terrain</td><td>Slope &gt; 30 deg</td><td>fire lines</td><td>66,319.7</td></tr><tr><td>terrain</td><td>Slope &gt; 25 deg</td><td>prescribed burning</td><td>100,861.4</td></tr><tr><td>terrain</td><td>Outside 2000-3300 m</td><td>prescribed burning</td><td>131,369.7</td></tr><tr><td>vegetation</td><td>Bare or sparse &gt; 20%</td><td>prescribed burning</td><td>30,981.7</td></tr><tr><td>vegetation</td><td>Fir, hemlock, spruce, broadleaf or alpine scrub</td><td>prescribed burning</td><td>71,073.8</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p05/official/06_exclusion_layers_summary.xlsx"><code>06_exclusion_layers_summary.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>These files are what a field team would load into a GPS or QGIS. The exclusion layers show <i>why</i> land was excluded, which helps when discussing the plan with communities and landowners.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>messages for each saved file.</p></div></li></ol></article><article class="blk teach" id="practical-5-b08" data-step="practical-5-b08" data-pos="8" data-total="9"><header class="blk-head"><h4>Block 08. Draw and save the official maps, tables and report</h4><label class="done"><input type="checkbox" data-done="practical-5-b08"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>The final block draws the official maps and charts and writes the workbooks and the report. Your maps use an offline <b>hillshade</b> background; the reviewed figures shown on this page use satellite imagery. The places are the same.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>ggplot() + geom_sf()</code></dt><dd>draws lines, sites and boundaries on the hillshade.</dd><dt><code>geom_col()</code></dt><dd>the score-component and funnel charts.</dd><dt><code>save_fig()</code></dt><dd>saves a figure as PNG, JPG and PDF, with its data workbook and caption.</dd><dt><code>write_process()</code></dt><dd>saves a table as an Excel workbook in <code>process_data/</code>.</dd><dt><code>build_report()</code></dt><dd>assembles the figures and captions into <code>report.pdf</code>.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 08: Draw and save the official maps, tables and report ----
 # What this does: draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.
-# Code: scripts/16_fire_mgmt_figures.R, from the start
+# Code: scripts/16_fire_mgmt_figures.R (source project only; not in the ZIP), from the start
 # What you should see: messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.
 # How to read it: The reviewed figures use satellite imagery; your maps show the same places on hillshade.
 # 16  Maps, tables, data-health report and report.pdf for the fire-line and prescribed-burn analysis (after 15)
 # Criteria v3 (docs/Criteria for firelines and prescribed burning.docx); segmented fire lines only (no continuous option).
-# Run: Rscript thimphu_WUI/scripts/16_fire_mgmt_figures.R
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -1829,18 +1827,30 @@ bm_layers &lt;- function(bb, width_in, kind = FG$basemap) {
   list(geom_raster(data = hs_df(bb), aes(x, y, fill = hs), show.legend = FALSE),
        scale_fill_gradient(low = &quot;#9a9a9a&quot;, high = &quot;#ffffff&quot;, guide = &quot;none&quot;), ggnewscale::new_scale_fill())
 }
+# Context legend: one invisible point per key, so every map and every panel shows the same keys (and patchwork
+# collects them once), drawn as the layers look: lines for streams and roads, a dot for buildings, a box for no-go areas.
+CTX &lt;- c(`Stream / river` = FCOL$stream, `Road / track / footpath` = if (IMG) FCOL$road else &quot;#333333&quot;)
+if (!IMG) CTX &lt;- c(CTX, `Building (Open Buildings)` = &quot;#555555&quot;)
+NOGO_KEY &lt;- &quot;No-go area (plantation / reserved site)&quot;
+draw_key_context &lt;- function(data, params, size) {
+  if (isTRUE(data$shape == 16)) draw_key_point(data, params, size) else draw_key_path(data, params, size)
+}
 base_map &lt;- function(bb, width_in, bsize = 0.25, balpha = 1) {
   b &lt;- st_as_sfc(bb); rdx &lt;- suppressWarnings(st_intersection(roads, b)); stx &lt;- suppressWarnings(st_intersection(streams, b))
   ngx &lt;- suppressWarnings(st_intersection(nogo, b))
-  rcol &lt;- if (IMG) FCOL$road else &quot;#333333&quot;
+  keys &lt;- data.frame(x = mean(bb[c(&quot;xmin&quot;, &quot;xmax&quot;)]), y = mean(bb[c(&quot;ymin&quot;, &quot;ymax&quot;)]), key = factor(names(CTX), names(CTX)))
   ggplot() + bm_layers(bb, width_in) +
-    geom_sf(data = stx, aes(colour = &quot;Stream / river&quot;), linewidth = 0.3, key_glyph = &quot;path&quot;) +
-    geom_sf(data = rdx, aes(colour = &quot;Road / track / footpath&quot;), linewidth = 0.22, alpha = if (IMG) 0.55 else 1, key_glyph = &quot;path&quot;) +
-    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], aes(colour = &quot;Building (Open Buildings)&quot;), size = bsize, shape = 16, alpha = balpha) } +
-    scale_colour_manual(values = c(`Stream / river` = FCOL$stream, `Road / track / footpath` = rcol, `Building (Open Buildings)` = &quot;#555555&quot;), name = NULL,
-                        guide = guide_legend(order = 4, override.aes = list(linewidth = 0.8, alpha = 1))) + ggnewscale::new_scale_colour() +
-    geom_sf(data = ngx, aes(fill = &quot;No-go area (plantation / reserved site)&quot;), colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7) +
-    scale_fill_manual(values = c(`No-go area (plantation / reserved site)` = FCOL$no_go), name = NULL, guide = guide_legend(order = 3, override.aes = list(alpha = 0.4))) +
+    geom_sf(data = stx, colour = CTX[[&quot;Stream / river&quot;]], linewidth = 0.3, show.legend = FALSE) +
+    geom_sf(data = rdx, colour = CTX[[&quot;Road / track / footpath&quot;]], linewidth = 0.22, alpha = if (IMG) 0.55 else 1, show.legend = FALSE) +
+    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], colour = CTX[[&quot;Building (Open Buildings)&quot;]], size = bsize, shape = 16, alpha = balpha, show.legend = FALSE) } +
+    geom_sf(data = ngx, fill = FCOL$no_go, colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7, show.legend = FALSE) +
+    geom_point(data = keys, aes(x, y, colour = key), alpha = 0, key_glyph = draw_key_context) +
+    scale_colour_manual(values = CTX, name = NULL, guide = guide_legend(order = 4, override.aes = list(
+      colour = unname(CTX), alpha = 1, linewidth = 0.8, linetype = 1, size = 1.8, shape = ifelse(names(CTX) == &quot;Building (Open Buildings)&quot;, 16, NA)))) +
+    ggnewscale::new_scale_colour() +
+    geom_point(data = keys[1, ], aes(x, y, fill = NOGO_KEY), alpha = 0, key_glyph = draw_key_polygon) +
+    scale_fill_manual(values = setNames(FCOL$no_go, NOGO_KEY), name = NULL, guide = guide_legend(order = 3,
+      override.aes = list(alpha = 0.4, colour = FCOL$no_go, linewidth = 0.7))) +
     ggnewscale::new_scale_fill() + theme_sci_map()
 }
 fit &lt;- function(bb) coord_sf(xlim = c(bb[&quot;xmin&quot;], bb[&quot;xmax&quot;]), ylim = c(bb[&quot;ymin&quot;], bb[&quot;ymax&quot;]), expand = FALSE, datum = NA)
@@ -1914,7 +1924,7 @@ pk_sel$width &lt;- factor(paste(pk_sel$width_m, &quot;m&quot;), names(WCOL))
 seg_of &lt;- st_join(pk_sel, LS[, &quot;segment&quot;], join = st_is_within_distance, dist = 1, left = TRUE); seg_of &lt;- seg_of[!duplicated(seg_of$pid), ]
 panels &lt;- lapply(seq_len(nrow(LS)), function(i) { s &lt;- LS[i, ]; bb &lt;- pad_bb(s, 250, 350); pp &lt;- seg_of[seg_of$segment %in% s$segment, ]
   base_map(bb, 2.4) + geom_sf(data = pp, colour = &quot;white&quot;, linewidth = 2.8, lineend = &quot;round&quot;) +
-    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, show.legend = &quot;line&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
+    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, key_glyph = &quot;path&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
     annotate(&quot;label&quot;, x = bb[&quot;xmin&quot;] + 30, y = bb[&quot;ymax&quot;] - 30, hjust = 0, vjust = 1, family = SCI$font, size = 2.5, linewidth = 0.15,
              label = sprintf(&quot;%s  %s, %s\n%d m | %d WUI bldgs | %d m to house&quot;, s$segment, s$nearest_village, s$gewog, s$built_length_m, s$wui_buildings_200m, s$nearest_building_m)) +
     scale_bar(&quot;br&quot;, 0.6) + fit(bb) })
@@ -2069,14 +2079,13 @@ build_report(run, intro = c(
   sprintf(&quot;Mandatory exclusions (including the DoFPS no-go areas: %s) were applied before scoring; selections were optimised for total length/area, spacing and anchoring.&quot;, paste(nogo$name, collapse = &quot;; &quot;)),
   &quot;All lines and sites are desk-selected candidates on 50-100 m data and must be verified in the field (field validation protocol) before clearing or burning.&quot;))
 message(&quot;Figures and report: &quot;, run$dir)
-">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (317 lines)</summary><pre class="code"><code># Block 08: Draw and save the official maps, tables and report ----
+">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (328 lines)</summary><pre class="code"><code># Block 08: Draw and save the official maps, tables and report ----
 # What this does: draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.
-# Code: scripts/16_fire_mgmt_figures.R, from the start
+# Code: scripts/16_fire_mgmt_figures.R (source project only; not in the ZIP), from the start
 # What you should see: messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.
 # How to read it: The reviewed figures use satellite imagery; your maps show the same places on hillshade.
 # 16  Maps, tables, data-health report and report.pdf for the fire-line and prescribed-burn analysis (after 15)
 # Criteria v3 (docs/Criteria for firelines and prescribed burning.docx); segmented fire lines only (no continuous option).
-# Run: Rscript thimphu_WUI/scripts/16_fire_mgmt_figures.R
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -2145,18 +2154,30 @@ bm_layers &lt;- function(bb, width_in, kind = FG$basemap) {
   list(geom_raster(data = hs_df(bb), aes(x, y, fill = hs), show.legend = FALSE),
        scale_fill_gradient(low = &quot;#9a9a9a&quot;, high = &quot;#ffffff&quot;, guide = &quot;none&quot;), ggnewscale::new_scale_fill())
 }
+# Context legend: one invisible point per key, so every map and every panel shows the same keys (and patchwork
+# collects them once), drawn as the layers look: lines for streams and roads, a dot for buildings, a box for no-go areas.
+CTX &lt;- c(`Stream / river` = FCOL$stream, `Road / track / footpath` = if (IMG) FCOL$road else &quot;#333333&quot;)
+if (!IMG) CTX &lt;- c(CTX, `Building (Open Buildings)` = &quot;#555555&quot;)
+NOGO_KEY &lt;- &quot;No-go area (plantation / reserved site)&quot;
+draw_key_context &lt;- function(data, params, size) {
+  if (isTRUE(data$shape == 16)) draw_key_point(data, params, size) else draw_key_path(data, params, size)
+}
 base_map &lt;- function(bb, width_in, bsize = 0.25, balpha = 1) {
   b &lt;- st_as_sfc(bb); rdx &lt;- suppressWarnings(st_intersection(roads, b)); stx &lt;- suppressWarnings(st_intersection(streams, b))
   ngx &lt;- suppressWarnings(st_intersection(nogo, b))
-  rcol &lt;- if (IMG) FCOL$road else &quot;#333333&quot;
+  keys &lt;- data.frame(x = mean(bb[c(&quot;xmin&quot;, &quot;xmax&quot;)]), y = mean(bb[c(&quot;ymin&quot;, &quot;ymax&quot;)]), key = factor(names(CTX), names(CTX)))
   ggplot() + bm_layers(bb, width_in) +
-    geom_sf(data = stx, aes(colour = &quot;Stream / river&quot;), linewidth = 0.3, key_glyph = &quot;path&quot;) +
-    geom_sf(data = rdx, aes(colour = &quot;Road / track / footpath&quot;), linewidth = 0.22, alpha = if (IMG) 0.55 else 1, key_glyph = &quot;path&quot;) +
-    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], aes(colour = &quot;Building (Open Buildings)&quot;), size = bsize, shape = 16, alpha = balpha) } +
-    scale_colour_manual(values = c(`Stream / river` = FCOL$stream, `Road / track / footpath` = rcol, `Building (Open Buildings)` = &quot;#555555&quot;), name = NULL,
-                        guide = guide_legend(order = 4, override.aes = list(linewidth = 0.8, alpha = 1))) + ggnewscale::new_scale_colour() +
-    geom_sf(data = ngx, aes(fill = &quot;No-go area (plantation / reserved site)&quot;), colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7) +
-    scale_fill_manual(values = c(`No-go area (plantation / reserved site)` = FCOL$no_go), name = NULL, guide = guide_legend(order = 3, override.aes = list(alpha = 0.4))) +
+    geom_sf(data = stx, colour = CTX[[&quot;Stream / river&quot;]], linewidth = 0.3, show.legend = FALSE) +
+    geom_sf(data = rdx, colour = CTX[[&quot;Road / track / footpath&quot;]], linewidth = 0.22, alpha = if (IMG) 0.55 else 1, show.legend = FALSE) +
+    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], colour = CTX[[&quot;Building (Open Buildings)&quot;]], size = bsize, shape = 16, alpha = balpha, show.legend = FALSE) } +
+    geom_sf(data = ngx, fill = FCOL$no_go, colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7, show.legend = FALSE) +
+    geom_point(data = keys, aes(x, y, colour = key), alpha = 0, key_glyph = draw_key_context) +
+    scale_colour_manual(values = CTX, name = NULL, guide = guide_legend(order = 4, override.aes = list(
+      colour = unname(CTX), alpha = 1, linewidth = 0.8, linetype = 1, size = 1.8, shape = ifelse(names(CTX) == &quot;Building (Open Buildings)&quot;, 16, NA)))) +
+    ggnewscale::new_scale_colour() +
+    geom_point(data = keys[1, ], aes(x, y, fill = NOGO_KEY), alpha = 0, key_glyph = draw_key_polygon) +
+    scale_fill_manual(values = setNames(FCOL$no_go, NOGO_KEY), name = NULL, guide = guide_legend(order = 3,
+      override.aes = list(alpha = 0.4, colour = FCOL$no_go, linewidth = 0.7))) +
     ggnewscale::new_scale_fill() + theme_sci_map()
 }
 fit &lt;- function(bb) coord_sf(xlim = c(bb[&quot;xmin&quot;], bb[&quot;xmax&quot;]), ylim = c(bb[&quot;ymin&quot;], bb[&quot;ymax&quot;]), expand = FALSE, datum = NA)
@@ -2230,7 +2251,7 @@ pk_sel$width &lt;- factor(paste(pk_sel$width_m, &quot;m&quot;), names(WCOL))
 seg_of &lt;- st_join(pk_sel, LS[, &quot;segment&quot;], join = st_is_within_distance, dist = 1, left = TRUE); seg_of &lt;- seg_of[!duplicated(seg_of$pid), ]
 panels &lt;- lapply(seq_len(nrow(LS)), function(i) { s &lt;- LS[i, ]; bb &lt;- pad_bb(s, 250, 350); pp &lt;- seg_of[seg_of$segment %in% s$segment, ]
   base_map(bb, 2.4) + geom_sf(data = pp, colour = &quot;white&quot;, linewidth = 2.8, lineend = &quot;round&quot;) +
-    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, show.legend = &quot;line&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
+    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, key_glyph = &quot;path&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
     annotate(&quot;label&quot;, x = bb[&quot;xmin&quot;] + 30, y = bb[&quot;ymax&quot;] - 30, hjust = 0, vjust = 1, family = SCI$font, size = 2.5, linewidth = 0.15,
              label = sprintf(&quot;%s  %s, %s\n%d m | %d WUI bldgs | %d m to house&quot;, s$segment, s$nearest_village, s$gewog, s$built_length_m, s$wui_buildings_200m, s$nearest_building_m)) +
     scale_bar(&quot;br&quot;, 0.6) + fit(bb) })
@@ -2416,7 +2437,7 @@ All reviewed benchmarks and 44 official files PASS.</pre></div></li><li class="s
 <h2 class="step-h" id="practical-5-script">Complete R script</h2>
 <div class="script-bar"><div><p>The header and all 9 blocks of <code>r_studio_run/practical-05-fire-mgmt.R</code>, exactly as packaged in the ZIP. Open that file in RStudio; use this copy only if the file is missing or was changed.</p></div>
 <div class="script-actions"><button class="btn btn-ghost" type="button" data-copy="full-practical-5">Copy complete script</button><span class="copy-status" aria-live="polite"></span></div></div>
-<details class="full"><summary>Show the complete script (1029 lines)</summary>
+<details class="full"><summary>Show the complete script (1039 lines)</summary>
 <pre class="code"><code id="full-practical-5"># Practical 05 | Fire-management screening | one run, official results in outputs/05-fire-mgmt/
 # Open Thimphu_WUI.Rproj and run r_studio_run/00_workshop_setup.R first.
 # Run the blocks in order in ONE RStudio session: select a block and press Ctrl+Enter.
@@ -2433,7 +2454,7 @@ workshop_use(workshop_run)
 
 # Block 02: Load terrain, fuel, WUI and exclusion inputs ----
 # What this does: loads terrain, fuel, land, roads, water and the calibrated WUI, and prepares the screening rasters.
-# Code: scripts/15_firelines_rxburn.R, from the start
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from the start
 # What you should see: progress messages.
 # How to read it: Every rule in the funnels uses one of these layers.
 # 15  Fire-line siting (5 km) and prescribed-burn site selection (7 sites, 24-26 ha) for the Thimphu WUI
@@ -2457,7 +2478,6 @@ workshop_use(workshop_run)
 # from a WUI building; &lt;= 0.5 h walk from a road; not private land; &gt;= 30 m from streams; &gt;= 100 m from water sources.
 # Burned-since-2023, JDWNP, RBP and biological corridors are flagged, not excluded. Compact 2-6 ha units grown from a
 # 200 m seed lattice; 7 units, 24-26 ha, &gt;= 500 m apart, chosen by integer programming (lpSolve).
-# Run: Rscript thimphu_WUI/scripts/15_firelines_rxburn.R   (after 14)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork); library(lpSolve); library(lwgeom) })
 terraOptions(memfrac = 0.5, progress = 0)
 set.seed(20261126)
@@ -2532,7 +2552,7 @@ wgs &lt;- function(x) round(st_coordinates(st_transform(x, 4326)), 6)
 
 # Block 03: Generate and screen candidate fire-line pieces ----
 # What this does: builds candidate fire-line pieces along the WUI edge and applies each exclusion rule in turn.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A.&quot;
 # What you should see: &#x27;A. developed footprint and candidate edge&#x27; and progress messages.
 # How to read it: Each rule removes the pieces that fail it; the funnel records what is left.
 message(&quot;A. developed footprint and candidate edge&quot;)
@@ -2702,7 +2722,7 @@ run_segmented &lt;- function(score) {
 
 # Block 04: Rank and select fire-line segments ----
 # What this does: joins buildable pieces into segments and selects the shortlist by score.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;A1.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;A1.&quot;
 # What you should see: &#x27;A1. segmented option&#x27; and &#x27;A2. continuous option&#x27;.
 # How to read it: Only pieces that pass every rule can be ranked.
 message(&quot;A1. segmented option (dynamic programming)&quot;)
@@ -2778,7 +2798,7 @@ message(sprintf(&quot;  segmented: %d segments, %d m; continuous: %s&quot;, nrow
 
 # Block 05: Filter, score and select prescribed-burn sites ----
 # What this does: applies the prescribed-burn rules, grows compact candidate units and selects the burn sites.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;B.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;B.&quot;
 # What you should see: &#x27;B. prescribed-burn eligibility&#x27;, &#x27;B1.&#x27; and &#x27;B2.&#x27; messages; this step takes several minutes.
 # How to read it: Eligibility comes first; the score only orders the eligible sites.
 message(&quot;B. prescribed-burn eligibility&quot;)
@@ -2946,7 +2966,7 @@ message(sprintf(&quot;  %d sites, %.2f ha&quot;, nrow(RXS), sum(RXS$area_ha)))
 
 # Block 06: Test sensitivity to alternative weights ----
 # What this does: reruns both selections under alternative weights and measures overlap (Jaccard) and proximity.
-# Code: scripts/15_firelines_rxburn.R, from &quot;message(&quot;C.&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;message(&quot;C.&quot;
 # What you should see: &#x27;C.&#x27; progress messages.
 # How to read it: A Jaccard close to 1 means the same places are chosen under the new weights.
 message(&quot;C. weight sensitivity&quot;)
@@ -2972,7 +2992,7 @@ print(SENS_FL); print(SENS_RX)
 
 # Block 07: Save the screening results and spatial layers ----
 # What this does: saves the fire-line segments, burn sites, funnels and sensitivity tables.
-# Code: scripts/15_firelines_rxburn.R, from &quot;# OUTPUT FILES&quot;
+# Code: scripts/15_firelines_rxburn.R (source project only; not in the ZIP), from &quot;# OUTPUT FILES&quot;
 # What you should see: messages for each saved file.
 # How to read it: Block 08 draws the maps and tables from these files.
 # OUTPUT FILES
@@ -3125,12 +3145,11 @@ message(&quot;Spatial outputs: &quot;, OUTD)
 
 # Block 08: Draw and save the official maps, tables and report ----
 # What this does: draws the official maps on offline hillshade, writes the workbooks and report for Practical 05.
-# Code: scripts/16_fire_mgmt_figures.R, from the start
+# Code: scripts/16_fire_mgmt_figures.R (source project only; not in the ZIP), from the start
 # What you should see: messages for each saved figure and the report; files appear in outputs/05-fire-mgmt/.
 # How to read it: The reviewed figures use satellite imagery; your maps show the same places on hillshade.
 # 16  Maps, tables, data-health report and report.pdf for the fire-line and prescribed-burn analysis (after 15)
 # Criteria v3 (docs/Criteria for firelines and prescribed burning.docx); segmented fire lines only (no continuous option).
-# Run: Rscript thimphu_WUI/scripts/16_fire_mgmt_figures.R
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -3199,18 +3218,30 @@ bm_layers &lt;- function(bb, width_in, kind = FG$basemap) {
   list(geom_raster(data = hs_df(bb), aes(x, y, fill = hs), show.legend = FALSE),
        scale_fill_gradient(low = &quot;#9a9a9a&quot;, high = &quot;#ffffff&quot;, guide = &quot;none&quot;), ggnewscale::new_scale_fill())
 }
+# Context legend: one invisible point per key, so every map and every panel shows the same keys (and patchwork
+# collects them once), drawn as the layers look: lines for streams and roads, a dot for buildings, a box for no-go areas.
+CTX &lt;- c(`Stream / river` = FCOL$stream, `Road / track / footpath` = if (IMG) FCOL$road else &quot;#333333&quot;)
+if (!IMG) CTX &lt;- c(CTX, `Building (Open Buildings)` = &quot;#555555&quot;)
+NOGO_KEY &lt;- &quot;No-go area (plantation / reserved site)&quot;
+draw_key_context &lt;- function(data, params, size) {
+  if (isTRUE(data$shape == 16)) draw_key_point(data, params, size) else draw_key_path(data, params, size)
+}
 base_map &lt;- function(bb, width_in, bsize = 0.25, balpha = 1) {
   b &lt;- st_as_sfc(bb); rdx &lt;- suppressWarnings(st_intersection(roads, b)); stx &lt;- suppressWarnings(st_intersection(streams, b))
   ngx &lt;- suppressWarnings(st_intersection(nogo, b))
-  rcol &lt;- if (IMG) FCOL$road else &quot;#333333&quot;
+  keys &lt;- data.frame(x = mean(bb[c(&quot;xmin&quot;, &quot;xmax&quot;)]), y = mean(bb[c(&quot;ymin&quot;, &quot;ymax&quot;)]), key = factor(names(CTX), names(CTX)))
   ggplot() + bm_layers(bb, width_in) +
-    geom_sf(data = stx, aes(colour = &quot;Stream / river&quot;), linewidth = 0.3, key_glyph = &quot;path&quot;) +
-    geom_sf(data = rdx, aes(colour = &quot;Road / track / footpath&quot;), linewidth = 0.22, alpha = if (IMG) 0.55 else 1, key_glyph = &quot;path&quot;) +
-    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], aes(colour = &quot;Building (Open Buildings)&quot;), size = bsize, shape = 16, alpha = balpha) } +
-    scale_colour_manual(values = c(`Stream / river` = FCOL$stream, `Road / track / footpath` = rcol, `Building (Open Buildings)` = &quot;#555555&quot;), name = NULL,
-                        guide = guide_legend(order = 4, override.aes = list(linewidth = 0.8, alpha = 1))) + ggnewscale::new_scale_colour() +
-    geom_sf(data = ngx, aes(fill = &quot;No-go area (plantation / reserved site)&quot;), colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7) +
-    scale_fill_manual(values = c(`No-go area (plantation / reserved site)` = FCOL$no_go), name = NULL, guide = guide_legend(order = 3, override.aes = list(alpha = 0.4))) +
+    geom_sf(data = stx, colour = CTX[[&quot;Stream / river&quot;]], linewidth = 0.3, show.legend = FALSE) +
+    geom_sf(data = rdx, colour = CTX[[&quot;Road / track / footpath&quot;]], linewidth = 0.22, alpha = if (IMG) 0.55 else 1, show.legend = FALSE) +
+    { if (!IMG) geom_sf(data = ob[lengths(st_intersects(ob, b)) &gt; 0, ], colour = CTX[[&quot;Building (Open Buildings)&quot;]], size = bsize, shape = 16, alpha = balpha, show.legend = FALSE) } +
+    geom_sf(data = ngx, fill = FCOL$no_go, colour = FCOL$no_go, alpha = 0.3, linewidth = 0.7, show.legend = FALSE) +
+    geom_point(data = keys, aes(x, y, colour = key), alpha = 0, key_glyph = draw_key_context) +
+    scale_colour_manual(values = CTX, name = NULL, guide = guide_legend(order = 4, override.aes = list(
+      colour = unname(CTX), alpha = 1, linewidth = 0.8, linetype = 1, size = 1.8, shape = ifelse(names(CTX) == &quot;Building (Open Buildings)&quot;, 16, NA)))) +
+    ggnewscale::new_scale_colour() +
+    geom_point(data = keys[1, ], aes(x, y, fill = NOGO_KEY), alpha = 0, key_glyph = draw_key_polygon) +
+    scale_fill_manual(values = setNames(FCOL$no_go, NOGO_KEY), name = NULL, guide = guide_legend(order = 3,
+      override.aes = list(alpha = 0.4, colour = FCOL$no_go, linewidth = 0.7))) +
     ggnewscale::new_scale_fill() + theme_sci_map()
 }
 fit &lt;- function(bb) coord_sf(xlim = c(bb[&quot;xmin&quot;], bb[&quot;xmax&quot;]), ylim = c(bb[&quot;ymin&quot;], bb[&quot;ymax&quot;]), expand = FALSE, datum = NA)
@@ -3284,7 +3315,7 @@ pk_sel$width &lt;- factor(paste(pk_sel$width_m, &quot;m&quot;), names(WCOL))
 seg_of &lt;- st_join(pk_sel, LS[, &quot;segment&quot;], join = st_is_within_distance, dist = 1, left = TRUE); seg_of &lt;- seg_of[!duplicated(seg_of$pid), ]
 panels &lt;- lapply(seq_len(nrow(LS)), function(i) { s &lt;- LS[i, ]; bb &lt;- pad_bb(s, 250, 350); pp &lt;- seg_of[seg_of$segment %in% s$segment, ]
   base_map(bb, 2.4) + geom_sf(data = pp, colour = &quot;white&quot;, linewidth = 2.8, lineend = &quot;round&quot;) +
-    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, show.legend = &quot;line&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
+    geom_sf(data = pp, aes(colour = width), linewidth = 1.7, lineend = &quot;round&quot;, key_glyph = &quot;path&quot;) + scale_colour_manual(values = WCOL, name = &quot;Cleared width&quot;, drop = FALSE) +
     annotate(&quot;label&quot;, x = bb[&quot;xmin&quot;] + 30, y = bb[&quot;ymax&quot;] - 30, hjust = 0, vjust = 1, family = SCI$font, size = 2.5, linewidth = 0.15,
              label = sprintf(&quot;%s  %s, %s\n%d m | %d WUI bldgs | %d m to house&quot;, s$segment, s$nearest_village, s$gewog, s$built_length_m, s$wui_buildings_200m, s$nearest_building_m)) +
     scale_bar(&quot;br&quot;, 0.6) + fit(bb) })
@@ -3458,7 +3489,7 @@ workshop_verify(workshop_run)
 <script type="application/json" id="glossary-data">[{"id": "g-wui", "term": "WUI", "def": "Wildland–urban interface: where buildings meet or mix with wildland vegetation.", "match": ["wildland–urban interface", "WUI"]}, {"id": "g-intermix", "term": "Intermix", "def": "Enough buildings and at least V% wildland vegetation in the same neighbourhood.", "match": ["intermix"]}, {"id": "g-interface", "term": "Interface", "def": "Enough buildings, less vegetation, but within P m of a large vegetation patch.", "match": ["interface"]}, {"id": "g-youden", "term": "Youden's J", "def": "Sensitivity + specificity − 1. 0 is no better than chance; 1 is perfect separation.", "match": ["Youden's J", "Youden J"]}, {"id": "g-sen", "term": "Sen slope", "def": "The median of the slopes between every pair of years; robust to one unusual year.", "match": ["Sen slope", "median pairwise slope"]}, {"id": "g-gewog", "term": "Gewog", "def": "A local administrative unit (block) within a dzongkhag.", "match": ["gewogs", "gewog"]}, {"id": "g-funnel", "term": "Exclusion funnel", "def": "The remaining length or area after each rule is added in turn.", "match": ["exclusion funnel", "funnel"]}]</script>
 <dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="lb-close" type="submit">Close</button></form><img alt=""></dialog>
 <script src="assets/theme.js"></script>
-<script src="assets/participant.js"></script>
+<script src="assets/participant.js?v=5a7f472a"></script>
 <script src="assets/wui.js?v=bf9fa7e5"></script>
 </body>
 </html>

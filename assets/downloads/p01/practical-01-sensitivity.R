@@ -14,7 +14,7 @@ workshop_use(workshop_run)
 
 # Block 02: Read buildings, vegetation and the study grid ----
 # What this does: reads the 50 m grid, gewogs, Open Buildings (confidence >= 0.70), the agency buildings and the three vegetation definitions.
-# Code: scripts/02_wui_layers.R, from the start
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from the start
 # What you should see: nothing printed; ob, ag, VEG and bcount appear in the Environment pane.
 # How to read it: ob holds one point per mapped building inside the buffer; VEG holds the share of each cell that is wildland vegetation under each definition.
 # 02  WUI layers, baseline map, one-at-a-time sensitivity and source checks for Thimphu dzongkhag
@@ -26,7 +26,6 @@ workshop_use(workshop_run)
 #   non-WUI   = vegetated (density <= D, vegetation >= V) / developed (density > D, far from patches) / other
 # Three wildland-vegetation definitions are carried: forest-type-map forest + scrub (baseline), WorldCover tree +
 # shrub, WorldCover tree + shrub + grass. All neighbourhood layers are saved in data/derived/layers/ for scripts 03-05.
-# Run: Rscript thimphu_WUI/scripts/02_wui_layers.R   (after 01)
 source(tw("R/sci_figure.R")); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -57,7 +56,7 @@ VEG <- lapply(VEG, function(v) mask(v, vs[["ftm_forest_scrub"]]))   # same Bhuta
 
 # Block 03: Calculate building density and neighbourhood layers ----
 # What this does: calculates, for every cell, building density and vegetation cover within each tested radius, and the distance to large vegetated patches, and saves them as layers for Practicals 02 and 03.
-# Code: scripts/02_wui_layers.R, from "# ---- neighbourhood"
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from "# ---- neighbourhood"
 # What you should see: 'layers: ftm', 'layers: wc_woody', 'layers: wc_woody_grass'.
 # How to read it: These neighbourhood layers are the inputs to every WUI rule; Practical 02 reuses them for 2,160 rules.
 # ---- neighbourhood layers (saved for 03-05) ----------------------------------------------------------------------
@@ -82,7 +81,7 @@ writeRaster(bcount, file.path(LAY, "building_count_ob.tif"), overwrite = TRUE, g
 
 # Block 04: Classify the baseline WUI ----
 # What this does: defines the classification helpers and classifies every cell with the baseline rule.
-# Code: scripts/02_wui_layers.R, from "# ---- classification"
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from "# ---- classification"
 # What you should see: nothing printed; base_cl holds one class (1-5) per cell inside Thimphu.
 # How to read it: Classes 1 and 2 (intermix, interface) form the WUI.
 # ---- classification helpers ------------------------------------------------------------------------------------------
@@ -100,7 +99,7 @@ base_cl <- cls(base)
 
 # Block 05: Test one mapping setting at a time ----
 # What this does: changes one setting at a time around the baseline and records the WUI area and mapped building share for each run.
-# Code: scripts/02_wui_layers.R, from "# ---- one-at-a-time"
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from "# ---- one-at-a-time"
 # What you should see: nothing printed; the table oat has one row per tested value.
 # How to read it: A large change from one setting means the map is sensitive to that choice.
 # ---- one-at-a-time sensitivity around the baseline ---------------------------------------------------------------------
@@ -112,7 +111,7 @@ oat <- do.call(rbind, lapply(c("D", "V", "P", "R", "A", "veg"), function(par) do
 
 # Block 06: Compare building and vegetation sources ----
 # What this does: compares building sources, vegetation definitions and building-confidence thresholds, and summarises the baseline by gewog.
-# Code: scripts/02_wui_layers.R, from "# ---- source checks"
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from "# ---- source checks"
 # What you should see: nothing printed; src, agree_v, conf_tab and by_gewog appear in the Environment.
 # How to read it: Agreement between sources shows how much the map depends on the input data rather than on the rule.
 # ---- source checks: building source and vegetation definition ----------------------------------------------------------------
@@ -133,7 +132,7 @@ by_gewog <- do.call(rbind, lapply(sort(unique(GW[!is.na(GW)])), function(z) { s 
 
 # Block 07: Save maps, figures, tables and report ----
 # What this does: saves the baseline map, layers, figures, workbooks, captions, data-health note and report for Practical 01.
-# Code: scripts/02_wui_layers.R, from "# ---- outputs:"
+# Code: scripts/02_wui_layers.R (source project only; not in the ZIP), from "# ---- outputs:"
 # What you should see: messages for each saved figure and the report; files appear in outputs/01-sensitivity/.
 # How to read it: These are the official Practical 01 outputs. Practicals 02 and 03 read the files saved in its data/ folder.
 # ---- outputs: rasters ---------------------------------------------------------------------------------------------------------
@@ -162,13 +161,16 @@ write_health(run, notes = c(
 # FIGURES
 # ============================================================
 dz <- study_dz(); gw <- study_gewogs()
-mapdf <- function(r) { d <- as.data.frame(r, xy = TRUE, na.rm = TRUE); names(d)[3] <- "value"; d }
+# Keep every cell of the dzongkhag grid (empty cells stay NA and are drawn transparent): geom_raster needs a regular
+# grid, otherwise ggplot warns that it shifts pixels. Map labels skip the boundary slivers ("Outside gewog polygons").
+mapdf <- function(r) { v <- vect(dz); d <- as.data.frame(mask(crop(r, v), v), xy = TRUE, na.rm = FALSE); names(d)[3] <- "value"; d }
+gw_lab <- gw[gw$gewog != "Outside gewog polygons", ]
 # Fig 1 building density
-dd <- mapdf(mask(D_r[["r500"]], vect(dz))); dd <- dd[dd$value > 0, ]
+dd <- mapdf(D_r[["r500"]]); dd$value[dd$value <= 0] <- NA
 p1 <- ggplot() + geom_raster(data = dd, aes(x, y, fill = value)) +
-  scale_fill_viridis_c(trans = "log10", option = "magma", direction = -1, name = "Buildings per km2\n(500 m radius)", labels = scales::label_number(drop0trailing = TRUE)) +
+  scale_fill_viridis_c(trans = "log10", option = "magma", direction = -1, name = "Buildings per km2\n(500 m radius)", labels = scales::label_number(drop0trailing = TRUE), na.value = "transparent") +
   geom_sf(data = gw, fill = NA, colour = "#888888", linewidth = 0.25) + geom_sf(data = dz, fill = NA, colour = "black", linewidth = 0.5) +
-  geom_sf_text(data = gw, aes(label = gewog), family = SCI$font, size = 2.4, colour = "#333333") +
+  geom_sf_text(data = gw_lab, aes(label = gewog), family = SCI$font, size = 2.4, colour = "#333333") +
   ggspatial::annotation_scale(location = "bl", text_family = SCI$font, height = unit(0.15, "cm")) + theme_sci_map() + theme(legend.position = "right")
 q99 <- quantile(LD(500)[LD(500) > 0], 0.99); share_above <- sum(BC[LD(500) > B$D]) / nthim
 save_fig(run, p1, 1, "building_density", data.frame(statistic = c("median occupied", "p99", "share of buildings above D"), value = c(median(LD(500)[LD(500) > 0]), q99, share_above)), c(
@@ -178,9 +180,10 @@ save_fig(run, p1, 1, "building_density", data.frame(statistic = c("median occupi
   size = c(6.5, 6))
 
 # Fig 2 baseline WUI map
-bd <- mapdf(mask(base_r, vect(dz))); bd$value <- factor(bd$value, CLASSES)
+bd <- mapdf(base_r); bd$value <- factor(bd$value, CLASSES)
 bshare <- sum(BC[base_cl %in% 1:2]) / nthim; barea <- sum(base_cl %in% 1:2) * (RES / 1000)^2
-p2 <- ggplot() + geom_raster(data = bd, aes(x, y, fill = value)) + scale_fill_manual(values = WUI_COLS, name = NULL, drop = FALSE) +
+p2 <- ggplot() + geom_raster(data = bd, aes(x, y, fill = value)) +
+  scale_fill_manual(values = WUI_COLS, breaks = CLASSES, name = NULL, drop = FALSE, na.value = "transparent") +
   geom_sf(data = gw, fill = NA, colour = "#666666", linewidth = 0.25) + geom_sf(data = dz, fill = NA, colour = "black", linewidth = 0.5) +
   ggspatial::annotation_scale(location = "bl", text_family = SCI$font, height = unit(0.15, "cm")) + theme_sci_map() + theme(legend.position = "right")
 save_fig(run, p2, 2, "wui_baseline_map", src[src$source == "Open Buildings V3 (2023)", ], c(

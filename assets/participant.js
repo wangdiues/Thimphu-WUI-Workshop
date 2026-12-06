@@ -63,11 +63,27 @@
     const status = button.parentElement.querySelector(".copy-status");
     button.addEventListener("click", () => copy(code.textContent, status, code));
   }
+  // Each single-block button gets its own fallback box, placed just after the button and filled with the button's
+  // own text. (Before 2026-12-06 the fallback selected the block's first code, so a small "Look at the result"
+  // command could select the whole analysis block when the clipboard was blocked.)
+  const fallbackBox = (button) => {
+    const head = button.parentElement;
+    let box = head.nextElementSibling;
+    if (!(box instanceof HTMLTextAreaElement && box.hasAttribute("data-copy-fallback"))) {
+      box = document.createElement("textarea");
+      box.setAttribute("data-copy-fallback", "");
+      box.setAttribute("aria-label", "Code to copy");
+      box.readOnly = true;
+      box.hidden = true;
+      box.rows = Math.min(14, button.dataset.copyText.split("\n").length + 1);
+      box.style.cssText = "width:100%;margin:.3rem 0;font-family:var(--mono,monospace);font-size:.85rem";
+      head.after(box);
+    }
+    return box;
+  };
   for (const button of document.querySelectorAll("[data-copy-text]")) {
     const status = button.parentElement.querySelector(".copy-status");
-    const block = button.closest(".blk");
-    const fallback = block?.querySelector("[data-copy-fallback]") ?? block?.querySelector("pre.code code");
-    button.addEventListener("click", () => copy(button.dataset.copyText, status, fallback));
+    button.addEventListener("click", () => copy(button.dataset.copyText, status, fallbackBox(button)));
   }
 
   // Numbered markers: point at an explanation to light up its code line, and the other way round.

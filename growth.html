@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/participant.css">
 <link rel="stylesheet" href="assets/wui.css?v=c94e5286">
 <link rel="stylesheet" href="assets/growth.css?v=d8b5399ed314">
+<link rel="stylesheet" href="assets/glass-geo.css?v=1">
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
@@ -94,7 +95,7 @@ Spherical geometry (s2) switched off</pre></div></li><li class="st st-5"><p clas
  $ partial_years   : int [1:2] 2016 2026
  $ built_share_grid: num [1:7] 0.002 0.005 0.01 0.02 0.03 0.05 0.08</pre></div></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The project is ready. 2023 is the <b>calibration year</b> (the year of the building footprints). 2016 and 2026 are <b>partial years</b> (2016 starts in October, 2026 ends at the download date), so they are shown but left out of the trend.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&quot;Ready. Official results: outputs/03-growth&quot;.</p><p>read the message; it names the missing file and the practical that makes it.</p></div></li></ol></article></details><details class="p1-stage"><summary>Analyse</summary><article class="blk teach" id="practical-3-b02" data-step="practical-3-b02" data-pos="2" data-total="8"><header class="blk-head"><h4>Block 02. Read the annual grids and selected rule</h4><label class="done"><input type="checkbox" data-done="practical-3-b02"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Building footprints exist only for 2023, so they cannot show change. <b>Dynamic World</b> is a 10 m land-cover map made from every Sentinel-2 image; here it is summarised per year as the share of each 50 m cell that is built, trees, grass, shrub and so on.</p><p>The plan: use the Dynamic World <b>built share</b> as a stand-in (a <i>proxy</i>) for building density, and apply the <b>same calibrated rule</b> from Practical 02 to every year.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>read_json()</code></dt><dd>reads the rule selected in Practical 02 (<code>SELP</code>).</dd><dt><code>dw(y)</code></dt><dd>a small helper that opens the Dynamic World file for year <code>y</code>.</dd><dt><code>circle_w(g, SELP$R)</code></dt><dd>the circular window of the selected radius (1,000 m).</dd><dt><code>rast(..., &quot;vegshare_ftm.tif&quot;)</code></dt><dd>the Bhutan-only domain shared with Practicals 01–02.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 02: Read the annual grids and selected rule ----
 # What this does: reads the annual Dynamic World shares, the grid and gewogs, and the rule selected in Practical 02.
-# Code: scripts/04_wui_growth.R, from the start
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from the start
 # What you should see: nothing printed.
 # How to read it: The calibrated rule is applied unchanged to every year.
 # 04  WUI growth in Thimphu 2016-2026 from Dynamic World annual land cover
@@ -104,7 +105,6 @@ Spherical geometry (s2) switched off</pre></div></li><li class="st st-5"><p clas
 # (density &gt; D) in 2023 (Cohen&#x27;s kappa). The calibrated rule from script 03 (V, P, R, A, vegetation definition
 # mapped to DW classes) is then applied to every year. 2016 (from October) and 2026 (to download date) are partial
 # years: shown, but excluded from trends. Trend = Theil-Sen slope with Kendall&#x27;s tau test over 2017-2025.
-# Run: Rscript thimphu_WUI/scripts/04_wui_growth.R   (after 03)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -126,9 +126,9 @@ dom &lt;- rast(file.path(LAY, &quot;vegshare_ftm.tif&quot;))   # Bhutan-only dom
 w &lt;- circle_w(g, SELP$R); km2 &lt;- (RES / 1000)^2
 vegc &lt;- unname(c(`1` = &quot;trees&quot;, `2` = &quot;grass&quot;, `5` = &quot;shrub&quot;)[as.character(GR$dw_vegetation_classes[[SELP$veg]])])   # DW layer names
 dw &lt;- function(y) rast(file.path(DWDIR, sprintf(&quot;dw_%d_shares_50m.tif&quot;, y)))
-">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (35 lines)</summary><pre class="code"><code># Block 02: Read the annual grids and selected rule ----
+">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (34 lines)</summary><pre class="code"><code># Block 02: Read the annual grids and selected rule ----
 # What this does: reads the annual Dynamic World shares, the grid and gewogs, and the rule selected in Practical 02.
-# Code: scripts/04_wui_growth.R, from the start
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from the start
 # What you should see: nothing printed.
 # How to read it: The calibrated rule is applied unchanged to every year.
 # 04  WUI growth in Thimphu 2016-2026 from Dynamic World annual land cover
@@ -138,7 +138,6 @@ dw &lt;- function(y) rast(file.path(DWDIR, sprintf(&quot;dw_%d_shares_50m.tif&qu
 # (density &gt; D) in 2023 (Cohen&#x27;s kappa). The calibrated rule from script 03 (V, P, R, A, vegetation definition
 # mapped to DW classes) is then applied to every year. 2016 (from October) and 2026 (to download date) are partial
 # years: shown, but excluded from trends. Trend = Theil-Sen slope with Kendall&#x27;s tau test over 2017-2025.
-# Run: Rscript thimphu_WUI/scripts/04_wui_growth.R   (after 03)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -173,7 +172,7 @@ plot(dw(2023)[[&quot;built&quot;]], main = &quot;Dynamic World 2023: built share
 [1] &quot;trees&quot;     &quot;grass&quot;     &quot;crops&quot;     &quot;shrub&quot;     &quot;built&quot;     &quot;bare&quot;     
 [7] &quot;water&quot;     &quot;valid_obs&quot;</pre><div class="run-figs"><figure class="blk-fig"><a href="assets/img/p03-run/b02_1.png" target="_blank" rel="noopener"><img src="assets/img/p03-run/b02_1.png" alt="Plot drawn by the look command of Block 02" loading="lazy"></a><figcaption>Your plot (from the verified run)</figcaption></figure></div></div></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>Each annual file holds the share of every land-cover class per cell plus <code>valid_obs</code>, the number of cloud-free observations. The built-share map shows Thimphu city and the valley towns; the rest of the dzongkhag has almost no built land.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>nothing printed.</p></div></li></ol></article><article class="blk teach" id="practical-3-b03" data-step="practical-3-b03" data-pos="3" data-total="8"><header class="blk-head"><h4>Block 03. Calibrate the settlement proxy threshold</h4><label class="done"><input type="checkbox" data-done="practical-3-b03"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>How much built share in the neighbourhood means "settled"? We pick the threshold <b>B</b> that makes the Dynamic World settled map agree best with the 2023 footprint map (density &gt; 20 buildings/km²). Agreement is measured with <b>Cohen's kappa</b>, which discounts the agreement expected by chance (1 = perfect, 0 = chance).</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>focal(..., fun = &quot;mean&quot;)</code></dt><dd>average built share within 1,000 m of each cell.</dd><dt><code>lapply(GR$built_share_grid, ...)</code></dt><dd>tries each candidate threshold B.</dd><dt><code>md_kappa()</code></dt><dd>Cohen's kappa between the footprint map and the proxy map.</dd><dt><code>which.max(kap$kappa)</code></dt><dd>picks the threshold with the highest kappa (<code>BSTAR</code>).</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 03: Calibrate the settlement proxy threshold ----
 # What this does: chooses the built-share threshold that best matches 2023 footprint-based settlement (Cohen&#x27;s kappa).
-# Code: scripts/04_wui_growth.R, from &quot;# ---- calibrate&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- calibrate&quot;
 # What you should see: nothing printed; kap and BSTAR appear in the Environment.
 # How to read it: The threshold with the highest kappa becomes the settlement proxy for all years.
 # ---- calibrate the DW built-share threshold against 2023 footprints ------------------------------------------------
@@ -186,7 +185,7 @@ kap &lt;- do.call(rbind, lapply(GR$built_share_grid, function(b) { ok &lt;- !is.
 BSTAR &lt;- kap$built_share_threshold[which.max(kap$kappa)]
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (14 lines)</summary><pre class="code"><code># Block 03: Calibrate the settlement proxy threshold ----
 # What this does: chooses the built-share threshold that best matches 2023 footprint-based settlement (Cohen&#x27;s kappa).
-# Code: scripts/04_wui_growth.R, from &quot;# ---- calibrate&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- calibrate&quot;
 # What you should see: nothing printed; kap and BSTAR appear in the Environment.
 # How to read it: The threshold with the highest kappa becomes the settlement proxy for all years.
 # ---- calibrate the DW built-share threshold against 2023 footprints ------------------------------------------------
@@ -211,7 +210,7 @@ BSTAR
 7                 0.080 0.9440979 0.6941276       111.1050         195.61
 [1] 0.03</pre></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/03-growth-fig_01_built_threshold_calibration.jpg" target="_blank" rel="noopener"><img src="assets/img/03-growth-fig_01_built_threshold_calibration.jpg" alt="Official Figure 1. Kappa against the built-share threshold." loading="lazy"></a><figcaption>Official Figure 1. Kappa against the built-share threshold.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Threshold calibration</caption><thead><tr><th scope="col">Threshold B</th><th scope="col">Agreement</th><th scope="col">Kappa</th><th scope="col">DW settled (km²)</th><th scope="col">Footprint settled (km²)</th></tr></thead><tbody><tr><td>0.002</td><td>92.2%</td><td>0.723</td><td>314.0</td><td>195.6</td></tr><tr><td>0.005</td><td>94.3%</td><td>0.784</td><td>272.2</td><td>195.6</td></tr><tr><td>0.010</td><td>96.0%</td><td>0.839</td><td>241.7</td><td>195.6</td></tr><tr><td>0.020</td><td>97.2%</td><td>0.878</td><td>201.5</td><td>195.6</td></tr><tr><td>0.030</td><td>97.4%</td><td>0.880</td><td>176.6</td><td>195.6</td></tr><tr><td>0.050</td><td>96.1%</td><td>0.800</td><td>139.6</td><td>195.6</td></tr><tr><td>0.080</td><td>94.4%</td><td>0.694</td><td>111.1</td><td>195.6</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p03/official/01_built_threshold_calibration.xlsx"><code>01_built_threshold_calibration.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>Agreement is best at <b>B = 3%</b> (kappa <b>0.88</b>, 97.4% of cells agree). At that threshold Dynamic World marks 177 km² as settled against 196 km² from footprints. A lower B calls too much land settled; a higher B too little.</p><p><b>In simple terms:</b> a neighbourhood counts as settled when more than 3% of the land within 1 km is built.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>nothing printed; kap and BSTAR appear in the Environment.</p></div></li></ol></article><article class="blk teach" id="practical-3-b04" data-step="practical-3-b04" data-pos="4" data-total="8"><header class="blk-head"><h4>Block 04. Classify WUI year by year</h4><label class="done"><input type="checkbox" data-done="practical-3-b04"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Now the calibrated rule is applied to each year from 2016 to 2026: neighbourhood built share &gt; B instead of building density, Dynamic World trees + grass + shrub as vegetation, and new vegetation patches each year. The 2023 proxy map is compared with the footprint-based calibrated map to check that the proxy works.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>for (y in YEARS)</code></dt><dd>repeats the classification for every year (several minutes).</dd><dt><code>focal()</code></dt><dd>neighbourhood built share and vegetation cover.</dd><dt><code>patches() + distance()</code></dt><dd>large vegetation patches and the distance to them, recomputed each year.</dd><dt><code>ifelse()</code></dt><dd>the same intermix / interface / non-WUI questions as in Practical 01.</dd><dt><code>md_kappa()</code></dt><dd>agreement of the 2023 proxy map with the calibrated map (<code>val</code>).</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 04: Classify WUI year by year ----
 # What this does: classifies WUI for every year from 2016 to 2026 and compares the 2023 proxy map with the calibrated map.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- annual classification&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- annual classification&quot;
 # What you should see: &#x27;year 2016&#x27; to &#x27;year 2026&#x27;; this step takes several minutes.
 # How to read it: 2016 and 2026 are partial years: they are shown but not used for trends.
 # ---- annual classification ---------------------------------------------------------------------------------------------
@@ -240,7 +239,7 @@ ok &lt;- !is.na(cal) &amp; !is.na(cl23)
 val &lt;- c(md_kappa(cal[ok], cl23[ok], 1:5), wui_agreement = mean((cal[ok] %in% 1:2) == (cl23[ok] %in% 1:2)))
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (30 lines)</summary><pre class="code"><code># Block 04: Classify WUI year by year ----
 # What this does: classifies WUI for every year from 2016 to 2026 and compares the 2023 proxy map with the calibrated map.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- annual classification&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- annual classification&quot;
 # What you should see: &#x27;year 2016&#x27; to &#x27;year 2026&#x27;; this step takes several minutes.
 # How to read it: 2016 and 2026 are partial years: they are shown but not used for trends.
 # ---- annual classification ---------------------------------------------------------------------------------------------
@@ -300,7 +299,7 @@ plot(AN$year, AN$wui_km2, type = &quot;b&quot;, pch = ifelse(AN$partial, 1, 16),
         kappa wui_agreement 
         0.644         0.968 </pre><div class="run-figs"><figure class="blk-fig"><a href="assets/img/p03-run/b04_1.png" target="_blank" rel="noopener"><img src="assets/img/p03-run/b04_1.png" alt="Plot drawn by the look command of Block 04" loading="lazy"></a><figcaption>Your plot (from the verified run)</figcaption></figure></div></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/03-growth-fig_02_wui_time_series.jpg" target="_blank" rel="noopener"><img src="assets/img/03-growth-fig_02_wui_time_series.jpg" alt="Official Figure 2. Built-up and WUI area by year." loading="lazy"></a><figcaption>Official Figure 2. Built-up and WUI area by year.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Annual totals</caption><thead><tr><th scope="col">Year</th><th scope="col">Partial?</th><th scope="col">Built (km²)</th><th scope="col">WUI (km²)</th><th scope="col">Intermix (km²)</th><th scope="col">Interface (km²)</th><th scope="col">Mean valid obs.</th></tr></thead><tbody><tr><td>2,016</td><td>yes</td><td>21.8</td><td>130.2</td><td>126.3</td><td>3.9</td><td>2.7</td></tr><tr><td>2,017</td><td></td><td>25.6</td><td>131.8</td><td>127.5</td><td>4.3</td><td>3.3</td></tr><tr><td>2,018</td><td></td><td>26.9</td><td>139.1</td><td>134.8</td><td>4.3</td><td>3.9</td></tr><tr><td>2,019</td><td></td><td>28.0</td><td>148.1</td><td>143.2</td><td>4.9</td><td>4.8</td></tr><tr><td>2,020</td><td></td><td>28.7</td><td>151.8</td><td>147.2</td><td>4.6</td><td>5.3</td></tr><tr><td>2,021</td><td></td><td>29.2</td><td>151.6</td><td>147.5</td><td>4.1</td><td>5.1</td></tr><tr><td>2,022</td><td></td><td>30.9</td><td>161.3</td><td>156.4</td><td>4.9</td><td>9.5</td></tr><tr><td>2,023</td><td></td><td>31.7</td><td>165.9</td><td>161.0</td><td>4.9</td><td>9.6</td></tr><tr><td>2,024</td><td></td><td>31.9</td><td>166.3</td><td>161.2</td><td>5.1</td><td>6.6</td></tr><tr><td>2,025</td><td></td><td>30.0</td><td>154.4</td><td>150.0</td><td>4.4</td><td>11.6</td></tr><tr><td>2,026</td><td>yes</td><td>30.1</td><td>157.7</td><td>153.3</td><td>4.4</td><td>7.2</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p03/official/02_annual_totals.xlsx"><code>02_annual_totals.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The WUI proxy area rises from <b>132 km²</b> in 2017 to a peak of <b>166 km²</b> in 2024, then <b>154 km²</b> in 2025. Built-up land grows from 25.6 to 30.0 km².</p><p>Watch the <code>mean_valid_obs</code> column: Sentinel-2 had few cloud-free views in 2017 (3.3 per pixel) and many in 2025 (11.6). Labels can change with image supply, so year-to-year jumps are not all real change.</p><p>Does the proxy work? In 2023 the Dynamic World map and the footprint-based calibrated map agree on WUI versus non-WUI in <b>96.8%</b> of cells (kappa 0.64 over all five classes, from <code>val</code> in the recorded run).</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>&#x27;year 2016&#x27; to &#x27;year 2026&#x27;; this step takes several minutes.</p></div></li></ol></article><article class="blk teach" id="practical-3-b05" data-step="practical-3-b05" data-pos="5" data-total="8"><header class="blk-head"><h4>Block 05. Estimate trends in complete observation years</h4><label class="done"><input type="checkbox" data-done="practical-3-b05"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Is the WUI really growing, or is it noise? Two robust tools use only the complete years 2017–2025:</p><ul><li><b>Theil–Sen slope</b>: the median of the slopes between every pair of years, in km² per year. One odd year moves it little.</li><li><b>Kendall's tau</b>: how consistently later years are larger (+1 = always, 0 = no pattern), with a p-value.</li></ul></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>combn(length(x), 2)</code></dt><dd>every pair of years.</dd><dt><code>sen()</code></dt><dd>median of the pairwise slopes.</dd><dt><code>cor.test(method = &quot;kendall&quot;)</code></dt><dd>Kendall's tau and its p-value.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 05: Estimate trends in complete observation years ----
 # What this does: estimates the Theil-Sen slope and Kendall&#x27;s tau over the complete years 2017-2025.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- trends&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- trends&quot;
 # What you should see: nothing printed; TR holds one row per area variable.
 # How to read it: The Sen slope is the median of the year-pair slopes, so one unusual year moves it little.
 # ---- trends -------------------------------------------------------------------------------------------------------------
@@ -312,7 +311,7 @@ TR &lt;- do.call(rbind, lapply(c(&quot;built_km2&quot;, &quot;wui_km2&quot;, &qu
              first = full[[v]][1], last = tail(full[[v]], 1), change_pct = 100 * (tail(full[[v]], 1) / full[[v]][1] - 1)) }))
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more" open><summary>Show the code (13 lines)</summary><pre class="code"><code># Block 05: Estimate trends in complete observation years ----
 # What this does: estimates the Theil-Sen slope and Kendall&#x27;s tau over the complete years 2017-2025.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- trends&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- trends&quot;
 # What you should see: nothing printed; TR holds one row per area variable.
 # How to read it: The Sen slope is the median of the year-pair slopes, so one unusual year moves it little.
 # ---- trends -------------------------------------------------------------------------------------------------------------
@@ -330,7 +329,7 @@ TR &lt;- do.call(rbind, lapply(c(&quot;built_km2&quot;, &quot;wui_km2&quot;, &qu
 3  intermix_km2              4.4207292   0.8333333 0.001761702  17.608312
 4 interface_km2              0.0690625   0.3888889 0.144399792   3.051643</pre></div><p class="result-label">Official result in <code>outputs/</code></p><div class="tb-wrap"><table class="tb"><caption>Trend tests, 2017–2025</caption><thead><tr><th scope="col">Variable</th><th scope="col">Sen slope (km²/yr)</th><th scope="col">Kendall tau</th><th scope="col">p</th><th scope="col">2017</th><th scope="col">2025</th><th scope="col">Change (%)</th></tr></thead><tbody><tr><td>built_km2</td><td>0.87</td><td>0.83</td><td>0.0018</td><td>25.6</td><td>30.0</td><td>17.4</td></tr><tr><td>wui_km2</td><td>4.49</td><td>0.78</td><td>0.0035</td><td>131.8</td><td>154.4</td><td>17.1</td></tr><tr><td>intermix_km2</td><td>4.42</td><td>0.83</td><td>0.0018</td><td>127.5</td><td>150.0</td><td>17.6</td></tr><tr><td>interface_km2</td><td>0.07</td><td>0.39</td><td>0.1444</td><td>4.3</td><td>4.4</td><td>3.1</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p03/official/03_trend_tests.xlsx"><code>03_trend_tests.xlsx</code></a></p></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>The WUI grows by about <b>4.5 km² per year</b> (tau 0.78, p = 0.004), +17% from 2017 to 2025. Built-up land grows by 0.87 km² per year (p = 0.002). Both trends are clear, with p well below 0.05.</p><p>Nearly all the growth is <b>intermix</b>; interface barely changes (p = 0.14). New houses are going into vegetated land rather than along a sharp town edge.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>nothing printed; TR holds one row per area variable.</p></div></li></ol></article></details><details class="p1-stage"><summary>Save</summary><article class="blk teach" id="practical-3-b06" data-step="practical-3-b06" data-pos="6" data-total="8"><header class="blk-head"><h4>Block 06. Map changes and save the official results</h4><label class="done"><input type="checkbox" data-done="practical-3-b06"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>Where did the WUI grow? Single years are noisy, so two <b>periods</b> are compared: 2017–2019 and 2023–2025. A cell counts as WUI in a period when it is WUI in <b>at least two of the three years</b> (a majority vote). Each cell is then <b>stable</b>, <b>new</b> or <b>lost</b> WUI. The block then saves the official Practical 03 outputs.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>maj()</code></dt><dd>adds the three yearly WUI maps and keeps cells with a count of 2 or more.</dd><dt><code>ifelse(early &amp; late, 1, ...)</code></dt><dd>labels each cell stable (1), new (2) or lost (3).</dd><dt><code>lapply(units, ...)</code></dt><dd>sums new and lost area per gewog (<code>by_unit</code>).</dd><dt><code>save_fig()</code></dt><dd>saves a figure as PNG, JPG and PDF, with its data workbook and caption.</dd><dt><code>write_process()</code></dt><dd>saves a table as an Excel workbook in <code>process_data/</code>.</dd><dt><code>build_report()</code></dt><dd>assembles the figures and captions into <code>report.pdf</code>.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 06: Map changes and save the official results ----
 # What this does: maps stable, new and lost WUI between 2017-2019 and 2023-2025 and saves the official Practical 03 outputs.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- early vs late&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- early vs late&quot;
 # What you should see: messages for each saved figure and the report; files appear in outputs/03-growth/.
 # How to read it: A cell must be WUI in at least two of three years in a period to count for that period.
 # ---- early vs late change (majority of 3 years) ---------------------------------------------------------------------------
@@ -370,7 +369,7 @@ p1 &lt;- ggplot(kap, aes(100 * built_share_threshold, kappa)) + geom_line(linewi
 save_fig(run, p1, 1, &quot;built_threshold_calibration&quot;, kap, c(
   &quot;Calibration of the Dynamic World settlement proxy for Thimphu against 2023 building footprints.&quot;,
   sprintf(&quot;Cells are settled when the Dynamic World built share within %d m exceeds B; agreement with footprint density &gt; %.2f buildings/km2 (Open Buildings V3) measured by Cohen&#x27;s kappa over all cells in the dzongkhag.&quot;, SELP$R, SELP$D),
-  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so Dynamic World can track WUI change in years without footprints.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
+  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so the Dynamic World proxy is used as a provisional indicator of WUI change in years without footprints; agreement in one year does not validate the year-to-year changes.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
   size = c(4.5, 3.6))
 
 AL &lt;- rbind(data.frame(year = AN$year, partial = AN$partial, panel = &quot;Built-up area (km2)&quot;, series = &quot;Built-up&quot;, km2 = AN$built_km2),
@@ -388,17 +387,19 @@ save_fig(run, p2, 2, &quot;wui_time_series&quot;, AN, c(
           tb_$sen_slope_km2_per_year, format_p(tb_$p_value), tw_$sen_slope_km2_per_year, format_p(tw_$p_value),
           AN$mean_valid_obs[AN$year == 2017], AN$mean_valid_obs[AN$year == 2025]),
   sprintf(&quot;WUI area changed by %+.0f%% between 2017 and 2025 (%.0f to %.0f km2)%s.&quot;, tw_$change_pct, tw_$first, tw_$last,
-          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend that adds new edge to protect each year&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
+          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend in the proxy series that is provisional: observation density also rose, and the observation-support audit (Block 07, review_temporal_trends.csv) gives a smaller slope on better-observed common areas&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
   size = c(6, 5))
 
-cd &lt;- as.data.frame(mask(chg_r, vect(dz)), xy = TRUE, na.rm = TRUE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
-p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;), name = NULL) +
+# every cell of the dzongkhag grid is kept (no WUI in either period = NA, drawn transparent), so geom_raster sees a regular grid
+cd &lt;- as.data.frame(mask(crop(chg_r, vect(dz)), vect(dz)), xy = TRUE, na.rm = FALSE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
+p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;),
+  breaks = CHG_LAB, name = NULL, na.value = &quot;transparent&quot;) +
   geom_sf(data = gw, fill = NA, colour = &quot;#888888&quot;, linewidth = 0.25) + geom_sf(data = dz, fill = NA, colour = &quot;black&quot;, linewidth = 0.5) +
   ggspatial::annotation_scale(location = &quot;bl&quot;, text_family = SCI$font, height = unit(0.15, &quot;cm&quot;)) + theme_sci_map() + theme(legend.position = &quot;right&quot;)
 save_fig(run, p3, 3, &quot;wui_change_map&quot;, data.frame(change = CHG_LAB, km2 = c(sum(chg %in% 1), sum(chg %in% 2), sum(chg %in% 3)) * km2), c(
   &quot;Change in wildland-urban interface in Thimphu between 2017-2019 and 2023-2025 (Dynamic World, calibrated rule).&quot;,
   &quot;A cell counts as WUI in a period when it is WUI in at least two of the three years; Okabe-Ito colours for change classes.&quot;,
-  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI, so WUI growth adds exposed settlement faster than it removes it.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
+  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI. These are proxy class changes that include classification noise, not measured construction, so new-WUI cells are places to check on the ground rather than confirmed new settlement.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
   size = c(6.5, 6))
 
 bu &lt;- by_unit[order(-by_unit$new_km2), ]
@@ -409,7 +410,7 @@ p4 &lt;- ggplot(bl, aes(km2, unit, fill = period)) + geom_col(position = positio
 save_fig(run, p4, 4, &quot;wui_change_by_gewog&quot;, by_unit, c(
   &quot;WUI area by gewog in Thimphu, 2017-2019 versus 2023-2025 (Dynamic World, majority of three years).&quot;,
   &quot;Gewogs ordered by newly added WUI area; the city of Thimphu lies within the Chang, Kawang and Mewang gewog polygons.&quot;,
-  sprintf(&quot;%s gains the most new WUI (%.1f km2), so growth-related fire planning should start there.&quot;, bu$unit[1], bu$new_km2[1])),
+  sprintf(&quot;%s gains the most new proxy WUI (%.1f km2), so it is the first gewog to check on the ground for growth-related change.&quot;, bu$unit[1], bu$new_km2[1])),
   size = c(5.5, 4))
 
 write_process(run, kap, &quot;built_threshold_calibration&quot;)
@@ -421,11 +422,12 @@ write_json_pretty(list(built_share_threshold = BSTAR, kappa = max(kap$kappa), va
                        buildings_in_new_wui = new_bld, by_unit = by_unit), tw(&quot;data/derived/results_growth.json&quot;))
 build_report(run, intro = c(
   sprintf(&quot;Annual wildland-urban interface of Thimphu 2016-2026 from Dynamic World, using the calibrated rule and a settlement proxy matched to 2023 footprints (kappa %.2f).&quot;, max(kap$kappa)),
-  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2)))
+  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2),
+  &quot;These are provisional satellite-proxy changes, not counted construction: cloud-free observations per pixel rose over the period, and the observation-support audit (Block 07) gives a smaller slope on better-observed common areas.&quot;))
 print(AN); print(TR)
-">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (96 lines)</summary><pre class="code"><code># Block 06: Map changes and save the official results ----
+">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (99 lines)</summary><pre class="code"><code># Block 06: Map changes and save the official results ----
 # What this does: maps stable, new and lost WUI between 2017-2019 and 2023-2025 and saves the official Practical 03 outputs.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- early vs late&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- early vs late&quot;
 # What you should see: messages for each saved figure and the report; files appear in outputs/03-growth/.
 # How to read it: A cell must be WUI in at least two of three years in a period to count for that period.
 # ---- early vs late change (majority of 3 years) ---------------------------------------------------------------------------
@@ -465,7 +467,7 @@ p1 &lt;- ggplot(kap, aes(100 * built_share_threshold, kappa)) + geom_line(linewi
 save_fig(run, p1, 1, &quot;built_threshold_calibration&quot;, kap, c(
   &quot;Calibration of the Dynamic World settlement proxy for Thimphu against 2023 building footprints.&quot;,
   sprintf(&quot;Cells are settled when the Dynamic World built share within %d m exceeds B; agreement with footprint density &gt; %.2f buildings/km2 (Open Buildings V3) measured by Cohen&#x27;s kappa over all cells in the dzongkhag.&quot;, SELP$R, SELP$D),
-  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so Dynamic World can track WUI change in years without footprints.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
+  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so the Dynamic World proxy is used as a provisional indicator of WUI change in years without footprints; agreement in one year does not validate the year-to-year changes.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
   size = c(4.5, 3.6))
 
 AL &lt;- rbind(data.frame(year = AN$year, partial = AN$partial, panel = &quot;Built-up area (km2)&quot;, series = &quot;Built-up&quot;, km2 = AN$built_km2),
@@ -483,17 +485,19 @@ save_fig(run, p2, 2, &quot;wui_time_series&quot;, AN, c(
           tb_$sen_slope_km2_per_year, format_p(tb_$p_value), tw_$sen_slope_km2_per_year, format_p(tw_$p_value),
           AN$mean_valid_obs[AN$year == 2017], AN$mean_valid_obs[AN$year == 2025]),
   sprintf(&quot;WUI area changed by %+.0f%% between 2017 and 2025 (%.0f to %.0f km2)%s.&quot;, tw_$change_pct, tw_$first, tw_$last,
-          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend that adds new edge to protect each year&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
+          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend in the proxy series that is provisional: observation density also rose, and the observation-support audit (Block 07, review_temporal_trends.csv) gives a smaller slope on better-observed common areas&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
   size = c(6, 5))
 
-cd &lt;- as.data.frame(mask(chg_r, vect(dz)), xy = TRUE, na.rm = TRUE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
-p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;), name = NULL) +
+# every cell of the dzongkhag grid is kept (no WUI in either period = NA, drawn transparent), so geom_raster sees a regular grid
+cd &lt;- as.data.frame(mask(crop(chg_r, vect(dz)), vect(dz)), xy = TRUE, na.rm = FALSE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
+p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;),
+  breaks = CHG_LAB, name = NULL, na.value = &quot;transparent&quot;) +
   geom_sf(data = gw, fill = NA, colour = &quot;#888888&quot;, linewidth = 0.25) + geom_sf(data = dz, fill = NA, colour = &quot;black&quot;, linewidth = 0.5) +
   ggspatial::annotation_scale(location = &quot;bl&quot;, text_family = SCI$font, height = unit(0.15, &quot;cm&quot;)) + theme_sci_map() + theme(legend.position = &quot;right&quot;)
 save_fig(run, p3, 3, &quot;wui_change_map&quot;, data.frame(change = CHG_LAB, km2 = c(sum(chg %in% 1), sum(chg %in% 2), sum(chg %in% 3)) * km2), c(
   &quot;Change in wildland-urban interface in Thimphu between 2017-2019 and 2023-2025 (Dynamic World, calibrated rule).&quot;,
   &quot;A cell counts as WUI in a period when it is WUI in at least two of the three years; Okabe-Ito colours for change classes.&quot;,
-  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI, so WUI growth adds exposed settlement faster than it removes it.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
+  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI. These are proxy class changes that include classification noise, not measured construction, so new-WUI cells are places to check on the ground rather than confirmed new settlement.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
   size = c(6.5, 6))
 
 bu &lt;- by_unit[order(-by_unit$new_km2), ]
@@ -504,7 +508,7 @@ p4 &lt;- ggplot(bl, aes(km2, unit, fill = period)) + geom_col(position = positio
 save_fig(run, p4, 4, &quot;wui_change_by_gewog&quot;, by_unit, c(
   &quot;WUI area by gewog in Thimphu, 2017-2019 versus 2023-2025 (Dynamic World, majority of three years).&quot;,
   &quot;Gewogs ordered by newly added WUI area; the city of Thimphu lies within the Chang, Kawang and Mewang gewog polygons.&quot;,
-  sprintf(&quot;%s gains the most new WUI (%.1f km2), so growth-related fire planning should start there.&quot;, bu$unit[1], bu$new_km2[1])),
+  sprintf(&quot;%s gains the most new proxy WUI (%.1f km2), so it is the first gewog to check on the ground for growth-related change.&quot;, bu$unit[1], bu$new_km2[1])),
   size = c(5.5, 4))
 
 write_process(run, kap, &quot;built_threshold_calibration&quot;)
@@ -516,7 +520,8 @@ write_json_pretty(list(built_share_threshold = BSTAR, kappa = max(kap$kappa), va
                        buildings_in_new_wui = new_bld, by_unit = by_unit), tw(&quot;data/derived/results_growth.json&quot;))
 build_report(run, intro = c(
   sprintf(&quot;Annual wildland-urban interface of Thimphu 2016-2026 from Dynamic World, using the calibrated rule and a settlement proxy matched to 2023 footprints (kappa %.2f).&quot;, max(kap$kappa)),
-  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2)))
+  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2),
+  &quot;These are provisional satellite-proxy changes, not counted construction: cloud-free observations per pixel rose over the period, and the observation-support audit (Block 07) gives a smaller slope on better-observed common areas.&quot;))
 print(AN); print(TR)
 </code></pre></details></div></li><li class="st st-4"><p class="st-h"><span class="st-n">D</span>Console</p><div><p class="p1-evidence-label">Console output from a verified run</p><pre class="console p1-console" style="overflow-x:auto">2023 2023   FALSE  31.73545 165.8725     160.9625        4.9100       9.628312
 2024 2024   FALSE  31.88845 166.2900     161.2275        5.0625       6.646766
@@ -570,7 +575,7 @@ table(factor(chg, 1:3, CHG_LAB)) * km2   # km2 of stable, new and lost WUI
 Stable WUI    New WUI   Lost WUI 
   134.6250    26.8075     3.0650 </pre></div><p class="result-label">Official result in <code>outputs/</code></p><div class="run-figs"><figure class="blk-fig"><a href="assets/img/03-growth-fig_03_wui_change_map.jpg" target="_blank" rel="noopener"><img src="assets/img/03-growth-fig_03_wui_change_map.jpg" alt="Official Figure 3. Stable, new and lost WUI, 2017–2019 to 2023–2025." loading="lazy"></a><figcaption>Official Figure 3. Stable, new and lost WUI, 2017–2019 to 2023–2025.</figcaption></figure><figure class="blk-fig"><a href="assets/img/03-growth-fig_04_wui_change_by_gewog.jpg" target="_blank" rel="noopener"><img src="assets/img/03-growth-fig_04_wui_change_by_gewog.jpg" alt="Official Figure 4. WUI area by gewog in both periods." loading="lazy"></a><figcaption>Official Figure 4. WUI area by gewog in both periods.</figcaption></figure></div><div class="tb-wrap"><table class="tb"><caption>Change by gewog</caption><thead><tr><th scope="col">Gewog</th><th scope="col">WUI 2017–19 (km²)</th><th scope="col">WUI 2023–25 (km²)</th><th scope="col">New (km²)</th><th scope="col">Lost (km²)</th></tr></thead><tbody><tr><td>Mewang</td><td>43.0</td><td>52.3</td><td>9.5</td><td>0.2</td></tr><tr><td>Kawang</td><td>32.7</td><td>36.9</td><td>4.7</td><td>0.5</td></tr><tr><td>Chang</td><td>44.5</td><td>47.9</td><td>4.3</td><td>0.9</td></tr><tr><td>Genye</td><td>12.0</td><td>15.3</td><td>3.6</td><td>0.2</td></tr><tr><td>Lingzhi</td><td>1.6</td><td>3.2</td><td>2.7</td><td>1.2</td></tr><tr><td>Dagala</td><td>3.9</td><td>5.8</td><td>2.0</td><td>0.1</td></tr></tbody></table></div><p class="tb-src">Official table: <a href="assets/downloads/p03/official/04_change_by_gewog.xlsx"><code>04_change_by_gewog.xlsx</code></a></p><ul><li><a href="assets/downloads/p03/official/report.pdf"><code>report.pdf</code></a></li><li><a href="assets/downloads/p03/official/01_built_threshold_calibration.xlsx"><code>01_built_threshold_calibration.xlsx</code></a></li><li><a href="assets/downloads/p03/official/02_annual_totals.xlsx"><code>02_annual_totals.xlsx</code></a></li><li><a href="assets/downloads/p03/official/03_trend_tests.xlsx"><code>03_trend_tests.xlsx</code></a></li><li><a href="assets/downloads/p03/official/04_change_by_gewog.xlsx"><code>04_change_by_gewog.xlsx</code></a></li></ul></div></li><li class="st st-6"><p class="st-h"><span class="st-n" style="background:#5a4a8a;color:#fff">F</span>What it means</p><div><div class="meaning"><p>About <b>26.8 km²</b> became WUI and only <b>3.1 km²</b> stopped being WUI. <b>Mewang</b> gained the most new WUI (9.5 km²), followed by Kawang and Chang.</p><p><b>In simple terms:</b> growth-related fire planning should start in Mewang, where new houses are spreading fastest into vegetation.</p></div></div></li><li class="st st-7"><p class="st-h"><span class="st-n" style="background:#6b5a2f;color:#fff">G</span>Check</p><div><p>messages for each saved figure and the report; files appear in outputs/03-growth/.</p></div></li></ol></article></details><details class="p1-stage"><summary>Verify</summary><article class="blk teach" id="practical-3-b07" data-step="practical-3-b07" data-pos="7" data-total="8"><header class="blk-head"><h4>Block 07. Check sensitivity to thresholds and observation support</h4><label class="done"><input type="checkbox" data-done="practical-3-b07"> I ran this block</label></header><ol class="stages"><li class="st st-1"><p class="st-h"><span class="st-n">A</span>Concept</p><div><p>The trend rests on two choices: the threshold B and the quality of the images. This audit recomputes the annual WUI area at <b>every</b> tested threshold, and again keeping only cells with at least 3 or 5 cloud-free observations every year. If the trend keeps its direction in every case, it does not depend on those choices.</p></div></li><li class="st st-2"><p class="st-h"><span class="st-n">B</span>Functions used</p><div><dl class="fn"><dt><code>pmin()</code></dt><dd>the lowest number of valid observations of each cell over all years.</dd><dt><code>focal(bad, w, fun = &quot;sum&quot;)</code></dt><dd>drops cells whose neighbourhood includes a poorly observed cell.</dd><dt><code>for (b in built_share_grid)</code></dt><dd>repeats the classification for each threshold.</dd><dt><code>sen()</code></dt><dd>the Theil–Sen slope for each threshold and support level (<code>tr</code>).</dd><dt><code>write.csv()</code></dt><dd>saves <code>review_temporal_*.csv</code> and the 2023 proxy agreement tables.</dd></dl></div></li><li class="st st-3"><p class="st-h"><span class="st-n">C</span>Run the code</p><div><div class="code-head"><button class="copy-mini" type="button" data-copy-text="# Block 07: Check sensitivity to thresholds and observation support ----
 # What this does: runs the temporal part of the scientific audit: annual areas at every tested threshold and observation support by year.
-# Code: scripts/08_scientific_revision.R, from &quot;# Recompute annual&quot;
+# Code: scripts/08_scientific_revision.R (source project only; not in the ZIP), from &quot;# Recompute annual&quot;
 # What you should see: nothing printed; review_*.csv files appear in outputs/03-growth/data/.
 # How to read it: If the trend keeps its direction at every threshold, it does not depend on the chosen threshold.
 # Review audit using packaged data only. No folders created and no legacy GIS layers overwritten.
@@ -639,7 +644,7 @@ acc&lt;-data.frame(class=CLASSES,reference_cells=rowSums(cm),proxy_cells=colSums
 out(acc,&quot;review_proxy_2023_class_agreement.csv&quot;)
 ">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (70 lines)</summary><pre class="code"><code># Block 07: Check sensitivity to thresholds and observation support ----
 # What this does: runs the temporal part of the scientific audit: annual areas at every tested threshold and observation support by year.
-# Code: scripts/08_scientific_revision.R, from &quot;# Recompute annual&quot;
+# Code: scripts/08_scientific_revision.R (source project only; not in the ZIP), from &quot;# Recompute annual&quot;
 # What you should see: nothing printed; review_*.csv files appear in outputs/03-growth/data/.
 # How to read it: If the trend keeps its direction at every threshold, it does not depend on the chosen threshold.
 # Review audit using packaged data only. No folders created and no legacy GIS layers overwritten.
@@ -800,7 +805,7 @@ All reviewed benchmarks and 23 official files PASS.</pre></div></li><li class="s
 <h2 class="step-h" id="practical-3-script">Complete R script</h2>
 <div class="script-bar"><div><p>The header and all 8 blocks of <code>r_studio_run/practical-03-growth.R</code>, exactly as packaged in the ZIP. Open that file in RStudio; use this copy only if the file is missing or was changed.</p></div>
 <div class="script-actions"><button class="btn btn-ghost" type="button" data-copy="full-practical-3">Copy complete script</button><span class="copy-status" aria-live="polite"></span></div></div>
-<details class="full"><summary>Show the complete script (278 lines)</summary>
+<details class="full"><summary>Show the complete script (280 lines)</summary>
 <pre class="code"><code id="full-practical-3"># Practical 03 | Settlement-proxy change | one run, official results in outputs/03-growth/
 # Open Thimphu_WUI.Rproj and run r_studio_run/00_workshop_setup.R first.
 # Run the blocks in order in ONE RStudio session: select a block and press Ctrl+Enter.
@@ -817,7 +822,7 @@ workshop_use(workshop_run)
 
 # Block 02: Read the annual grids and selected rule ----
 # What this does: reads the annual Dynamic World shares, the grid and gewogs, and the rule selected in Practical 02.
-# Code: scripts/04_wui_growth.R, from the start
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from the start
 # What you should see: nothing printed.
 # How to read it: The calibrated rule is applied unchanged to every year.
 # 04  WUI growth in Thimphu 2016-2026 from Dynamic World annual land cover
@@ -827,7 +832,6 @@ workshop_use(workshop_run)
 # (density &gt; D) in 2023 (Cohen&#x27;s kappa). The calibrated rule from script 03 (V, P, R, A, vegetation definition
 # mapped to DW classes) is then applied to every year. 2016 (from October) and 2026 (to download date) are partial
 # years: shown, but excluded from trends. Trend = Theil-Sen slope with Kendall&#x27;s tau test over 2017-2025.
-# Run: Rscript thimphu_WUI/scripts/04_wui_growth.R   (after 03)
 source(tw(&quot;R/sci_figure.R&quot;)); suppressPackageStartupMessages({ library(patchwork) })
 terraOptions(memfrac = 0.5, progress = 0)
 # ============================================================
@@ -852,7 +856,7 @@ dw &lt;- function(y) rast(file.path(DWDIR, sprintf(&quot;dw_%d_shares_50m.tif&qu
 
 # Block 03: Calibrate the settlement proxy threshold ----
 # What this does: chooses the built-share threshold that best matches 2023 footprint-based settlement (Cohen&#x27;s kappa).
-# Code: scripts/04_wui_growth.R, from &quot;# ---- calibrate&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- calibrate&quot;
 # What you should see: nothing printed; kap and BSTAR appear in the Environment.
 # How to read it: The threshold with the highest kappa becomes the settlement proxy for all years.
 # ---- calibrate the DW built-share threshold against 2023 footprints ------------------------------------------------
@@ -866,7 +870,7 @@ BSTAR &lt;- kap$built_share_threshold[which.max(kap$kappa)]
 
 # Block 04: Classify WUI year by year ----
 # What this does: classifies WUI for every year from 2016 to 2026 and compares the 2023 proxy map with the calibrated map.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- annual classification&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- annual classification&quot;
 # What you should see: &#x27;year 2016&#x27; to &#x27;year 2026&#x27;; this step takes several minutes.
 # How to read it: 2016 and 2026 are partial years: they are shown but not used for trends.
 # ---- annual classification ---------------------------------------------------------------------------------------------
@@ -896,7 +900,7 @@ val &lt;- c(md_kappa(cal[ok], cl23[ok], 1:5), wui_agreement = mean((cal[ok] %in%
 
 # Block 05: Estimate trends in complete observation years ----
 # What this does: estimates the Theil-Sen slope and Kendall&#x27;s tau over the complete years 2017-2025.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- trends&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- trends&quot;
 # What you should see: nothing printed; TR holds one row per area variable.
 # How to read it: The Sen slope is the median of the year-pair slopes, so one unusual year moves it little.
 # ---- trends -------------------------------------------------------------------------------------------------------------
@@ -909,7 +913,7 @@ TR &lt;- do.call(rbind, lapply(c(&quot;built_km2&quot;, &quot;wui_km2&quot;, &qu
 
 # Block 06: Map changes and save the official results ----
 # What this does: maps stable, new and lost WUI between 2017-2019 and 2023-2025 and saves the official Practical 03 outputs.
-# Code: scripts/04_wui_growth.R, from &quot;# ---- early vs late&quot;
+# Code: scripts/04_wui_growth.R (source project only; not in the ZIP), from &quot;# ---- early vs late&quot;
 # What you should see: messages for each saved figure and the report; files appear in outputs/03-growth/.
 # How to read it: A cell must be WUI in at least two of three years in a period to count for that period.
 # ---- early vs late change (majority of 3 years) ---------------------------------------------------------------------------
@@ -949,7 +953,7 @@ p1 &lt;- ggplot(kap, aes(100 * built_share_threshold, kappa)) + geom_line(linewi
 save_fig(run, p1, 1, &quot;built_threshold_calibration&quot;, kap, c(
   &quot;Calibration of the Dynamic World settlement proxy for Thimphu against 2023 building footprints.&quot;,
   sprintf(&quot;Cells are settled when the Dynamic World built share within %d m exceeds B; agreement with footprint density &gt; %.2f buildings/km2 (Open Buildings V3) measured by Cohen&#x27;s kappa over all cells in the dzongkhag.&quot;, SELP$R, SELP$D),
-  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so Dynamic World can track WUI change in years without footprints.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
+  sprintf(&quot;Kappa peaks at B = %.1f%% (kappa %.2f), and the resulting 2023 DW-based WUI agrees with the footprint-based WUI on %.0f%% of cells, so the Dynamic World proxy is used as a provisional indicator of WUI change in years without footprints; agreement in one year does not validate the year-to-year changes.&quot;, 100 * BSTAR, max(kap$kappa), 100 * val[[&quot;wui_agreement&quot;]])),
   size = c(4.5, 3.6))
 
 AL &lt;- rbind(data.frame(year = AN$year, partial = AN$partial, panel = &quot;Built-up area (km2)&quot;, series = &quot;Built-up&quot;, km2 = AN$built_km2),
@@ -967,17 +971,19 @@ save_fig(run, p2, 2, &quot;wui_time_series&quot;, AN, c(
           tb_$sen_slope_km2_per_year, format_p(tb_$p_value), tw_$sen_slope_km2_per_year, format_p(tw_$p_value),
           AN$mean_valid_obs[AN$year == 2017], AN$mean_valid_obs[AN$year == 2025]),
   sprintf(&quot;WUI area changed by %+.0f%% between 2017 and 2025 (%.0f to %.0f km2)%s.&quot;, tw_$change_pct, tw_$first, tw_$last,
-          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend that adds new edge to protect each year&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
+          ifelse(tw_$p_value &lt; 0.05, &quot;, a significant trend in the proxy series that is provisional: observation density also rose, and the observation-support audit (Block 07, review_temporal_trends.csv) gives a smaller slope on better-observed common areas&quot;, &quot;, but year-to-year classification noise is as large as the trend, so growth is not yet statistically established&quot;))),
   size = c(6, 5))
 
-cd &lt;- as.data.frame(mask(chg_r, vect(dz)), xy = TRUE, na.rm = TRUE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
-p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;), name = NULL) +
+# every cell of the dzongkhag grid is kept (no WUI in either period = NA, drawn transparent), so geom_raster sees a regular grid
+cd &lt;- as.data.frame(mask(crop(chg_r, vect(dz)), vect(dz)), xy = TRUE, na.rm = FALSE); names(cd)[3] &lt;- &quot;change&quot;; cd$change &lt;- factor(cd$change, CHG_LAB)
+p3 &lt;- ggplot() + geom_raster(data = cd, aes(x, y, fill = change)) + scale_fill_manual(values = c(`Stable WUI` = &quot;#bbbbbb&quot;, `New WUI` = &quot;#D55E00&quot;, `Lost WUI` = &quot;#0072B2&quot;),
+  breaks = CHG_LAB, name = NULL, na.value = &quot;transparent&quot;) +
   geom_sf(data = gw, fill = NA, colour = &quot;#888888&quot;, linewidth = 0.25) + geom_sf(data = dz, fill = NA, colour = &quot;black&quot;, linewidth = 0.5) +
   ggspatial::annotation_scale(location = &quot;bl&quot;, text_family = SCI$font, height = unit(0.15, &quot;cm&quot;)) + theme_sci_map() + theme(legend.position = &quot;right&quot;)
 save_fig(run, p3, 3, &quot;wui_change_map&quot;, data.frame(change = CHG_LAB, km2 = c(sum(chg %in% 1), sum(chg %in% 2), sum(chg %in% 3)) * km2), c(
   &quot;Change in wildland-urban interface in Thimphu between 2017-2019 and 2023-2025 (Dynamic World, calibrated rule).&quot;,
   &quot;A cell counts as WUI in a period when it is WUI in at least two of the three years; Okabe-Ito colours for change classes.&quot;,
-  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI, so WUI growth adds exposed settlement faster than it removes it.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
+  sprintf(&quot;%.1f km2 became WUI and %.1f km2 left it; %s of today&#x27;s buildings stand in new WUI. These are proxy class changes that include classification noise, not measured construction, so new-WUI cells are places to check on the ground rather than confirmed new settlement.&quot;, sum(chg %in% 2) * km2, sum(chg %in% 3) * km2, format(new_bld, big.mark = &quot;,&quot;))),
   size = c(6.5, 6))
 
 bu &lt;- by_unit[order(-by_unit$new_km2), ]
@@ -988,7 +994,7 @@ p4 &lt;- ggplot(bl, aes(km2, unit, fill = period)) + geom_col(position = positio
 save_fig(run, p4, 4, &quot;wui_change_by_gewog&quot;, by_unit, c(
   &quot;WUI area by gewog in Thimphu, 2017-2019 versus 2023-2025 (Dynamic World, majority of three years).&quot;,
   &quot;Gewogs ordered by newly added WUI area; the city of Thimphu lies within the Chang, Kawang and Mewang gewog polygons.&quot;,
-  sprintf(&quot;%s gains the most new WUI (%.1f km2), so growth-related fire planning should start there.&quot;, bu$unit[1], bu$new_km2[1])),
+  sprintf(&quot;%s gains the most new proxy WUI (%.1f km2), so it is the first gewog to check on the ground for growth-related change.&quot;, bu$unit[1], bu$new_km2[1])),
   size = c(5.5, 4))
 
 write_process(run, kap, &quot;built_threshold_calibration&quot;)
@@ -1000,12 +1006,13 @@ write_json_pretty(list(built_share_threshold = BSTAR, kappa = max(kap$kappa), va
                        buildings_in_new_wui = new_bld, by_unit = by_unit), tw(&quot;data/derived/results_growth.json&quot;))
 build_report(run, intro = c(
   sprintf(&quot;Annual wildland-urban interface of Thimphu 2016-2026 from Dynamic World, using the calibrated rule and a settlement proxy matched to 2023 footprints (kappa %.2f).&quot;, max(kap$kappa)),
-  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2)))
+  sprintf(&quot;WUI area changed from %.0f km2 (2017) to %.0f km2 (2025); %.1f km2 of new WUI between 2017-2019 and 2023-2025.&quot;, tw_$first, tw_$last, sum(chg %in% 2) * km2),
+  &quot;These are provisional satellite-proxy changes, not counted construction: cloud-free observations per pixel rose over the period, and the observation-support audit (Block 07) gives a smaller slope on better-observed common areas.&quot;))
 print(AN); print(TR)
 
 # Block 07: Check sensitivity to thresholds and observation support ----
 # What this does: runs the temporal part of the scientific audit: annual areas at every tested threshold and observation support by year.
-# Code: scripts/08_scientific_revision.R, from &quot;# Recompute annual&quot;
+# Code: scripts/08_scientific_revision.R (source project only; not in the ZIP), from &quot;# Recompute annual&quot;
 # What you should see: nothing printed; review_*.csv files appear in outputs/03-growth/data/.
 # How to read it: If the trend keeps its direction at every threshold, it does not depend on the chosen threshold.
 # Review audit using packaged data only. No folders created and no legacy GIS layers overwritten.
@@ -1091,7 +1098,7 @@ workshop_verify(workshop_run)
 <script type="application/json" id="glossary-data">[{"id": "g-wui", "term": "WUI", "def": "Wildland–urban interface: where buildings meet or mix with wildland vegetation.", "match": ["wildland–urban interface", "WUI"]}, {"id": "g-intermix", "term": "Intermix", "def": "Enough buildings and at least V% wildland vegetation in the same neighbourhood.", "match": ["intermix"]}, {"id": "g-interface", "term": "Interface", "def": "Enough buildings, less vegetation, but within P m of a large vegetation patch.", "match": ["interface"]}, {"id": "g-youden", "term": "Youden's J", "def": "Sensitivity + specificity − 1. 0 is no better than chance; 1 is perfect separation.", "match": ["Youden's J", "Youden J"]}, {"id": "g-sen", "term": "Sen slope", "def": "The median of the slopes between every pair of years; robust to one unusual year.", "match": ["Sen slope", "median pairwise slope"]}, {"id": "g-gewog", "term": "Gewog", "def": "A local administrative unit (block) within a dzongkhag.", "match": ["gewogs", "gewog"]}, {"id": "g-funnel", "term": "Exclusion funnel", "def": "The remaining length or area after each rule is added in turn.", "match": ["exclusion funnel", "funnel"]}]</script>
 <dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="lb-close" type="submit">Close</button></form><img alt=""></dialog>
 <script src="assets/theme.js"></script>
-<script src="assets/participant.js"></script>
+<script src="assets/participant.js?v=5a7f472a"></script>
 <script src="assets/wui.js?v=2b1195d2"></script>
 <script src="assets/growth.js?v=c310c983"></script>
 </body>

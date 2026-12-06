@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/participant.css">
 <link rel="stylesheet" href="assets/wui.css?v=dd5141cb">
+<link rel="stylesheet" href="assets/glass-geo.css?v=1">
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
@@ -37,10 +38,10 @@
 <p class="aside" id="get-zip"><b>Before you start, get the workshop ZIP.</b> Ask the organizer for <code>thimphu_WUI_workshop.zip</code> (about 67 MB), or sign in to GitHub with an account that has access to the private repository to <a href="https://github.com/wangdiues/thimphu-WUI-source/releases/download/workshop-v2.0/thimphu_WUI_workshop.zip">download the workshop ZIP</a>. If GitHub shows “Page not found,” check that you’re signed in with the right account or ask the organizer for a copy.</p>
 <p>Do these steps once on each laptop. Installing packages needs internet; everything after that works offline.</p>
 <ol class="getting setup-steps" role="list"><li class="setup-step"><div><h3>Install R and RStudio</h3>
-<ul><li>Install <a href="https://cran.r-project.org/bin/windows/base/">R for Windows</a> first. The workshop results were verified with <b>R 4.4.0</b>; any R 4.4 or later release works.</li>
+<ul><li>Install <a href="https://cran.r-project.org/bin/windows/base/">R for Windows</a> (or <a href="https://cran.r-project.org/bin/macosx/">R for macOS</a> on a Mac) first. The workshop results were verified with <b>R 4.4.0</b>; any R 4.4 or later release works.</li>
 <li>Then install <a href="https://docs.posit.co/ide/user/download.html">RStudio Desktop</a>: click <b>Download installer</b>, run the file and accept the default options.</li></ul>
-<p class="aside">Use a Windows computer with at least 8 GB of memory and at least 5 GB free on both C: and the drive you extract to. The growth and fire-management practicals each took more than 10 minutes in the Windows test. See their Run sections for what to expect during long blocks.</p></div><figure class="fig"><a href="assets/img/setup_rstudio_download.png" class="zoom"><img src="assets/img/setup_rstudio_download.png" alt="RStudio download page with the Download installer button highlighted" loading="lazy"></a><figcaption>The RStudio download page. Click <b>Download installer</b> (highlighted), then run the downloaded file. Install R before RStudio.</figcaption></figure></li><li class="setup-step"><div><h3>Extract the WUI ZIP</h3>
-<p>Right-click the ZIP and choose <b>Extract All…</b>. Use a short destination such as <code>D:\WUI</code>, and keep <b>Show extracted files when complete</b> ticked. <a href="#get-zip">See how to get the ZIP</a> if you need a copy.</p>
+<p class="aside">Use a Windows or macOS laptop with at least 8 GB of memory and at least 5 GB free disk space (for R temporary files and outputs). The growth and fire-management practicals each took more than 10 minutes in the Windows test. See their Run sections for what to expect during long blocks.</p></div><figure class="fig"><a href="assets/img/setup_rstudio_download.png" class="zoom"><img src="assets/img/setup_rstudio_download.png" alt="RStudio download page with the Download installer button highlighted" loading="lazy"></a><figcaption>The RStudio download page. Click <b>Download installer</b> (highlighted), then run the downloaded file. Install R before RStudio.</figcaption></figure></li><li class="setup-step"><div><h3>Extract the WUI ZIP</h3>
+<p>On Windows, right-click the ZIP and choose <b>Extract All…</b> (use a short destination such as <code>D:\WUI</code>, and keep <b>Show extracted files when complete</b> ticked). On macOS, double-click the ZIP in Finder to extract the <code>thimphu_WUI</code> folder. <a href="#get-zip">See how to get the ZIP</a> if you need a copy.</p>
 <div class="dialog" role="img" aria-label="Windows Extract All dialog with the destination D:\WUI"><p class="dialog-title">Extract Compressed (Zipped) Folders</p><p>Select a Destination and Extract Files</p><p>Files will be extracted to this folder:</p><p class="dialog-field">D:\WUI</p><p class="dialog-check">☑ Show extracted files when complete</p></div>
 <p class="aside">The extracted folder looks like this. The ZIP has one top folder, <code>thimphu_WUI</code>, so the folder you need is <code>D:\WUI\thimphu_WUI</code>. If Windows adds another wrapper folder, open folders until you see <code>Thimphu_WUI.Rproj</code>.</p>
 <pre class="tree" aria-label="Folder tree of the extracted ZIP">D:\WUI\
@@ -59,7 +60,7 @@
 [1] "D:/WUI/thimphu_WUI"</pre>
 <p class="aside">Your drive and folder may differ; the path must end in <code>thimphu_WUI</code>. Open the project the same way each time you start the workshop.</p></div></li><li class="setup-step"><div><h3>Install the workshop packages</h3>
 <ul><li>In the Files pane, open <code>r_studio_run/00_workshop_setup.R</code>.</li>
-<li>Select all lines of <b>Block 01</b> in the Source pane and press <b>Ctrl+Enter</b>. This needs internet the first time.</li>
+<li>Select all lines of <b>Block 01</b> in the Source pane and press <b>Ctrl+Enter</b> (<b>Cmd+Return</b> on macOS). This needs internet the first time.</li>
 <li>Read the Console. The table lists each package, the version installed and the version the workshop was verified with:</li></ul>
 <pre class="tree">     package installed verified_with
        terra    1.8.93        1.8.93
@@ -80,12 +81,12 @@
      stringr     1.5.1         1.5.1
 All 16 workshop packages are installed. Newer versions than 'verified_with' are normally fine.</pre>
 <p class="aside">If a package fails, the Console shows its name in red after <code>Error</code> or in the final message. Check the internet connection and run Block 01 again. Newer versions than <code>verified_with</code> are normally fine.</p></div></li><li class="setup-step"><div><h3>Check readiness</h3>
-<ul><li>In the same script, select <b>Block 02</b> and press <b>Ctrl+Enter</b>. It checks the working folder, loads every package and confirms the prepared data and scripts are present. It needs no internet.</li>
+<ul><li>In the same script, select <b>Block 02</b> and press <b>Ctrl+Enter</b> (<b>Cmd+Return</b> on macOS). It checks the working folder, loads every package and confirms the prepared data and scripts are present. It needs no internet.</li>
 <li>The Console ends like this (actual output, your path will differ):</li></ul>
 <pre class="tree">OK  working folder: D:/WUI/thimphu_WUI
 OK  all 16 packages load
 OK  32 prepared data files
-OK  17 workshop scripts
+OK  8 workshop scripts checked (3 helpers in R/ and 5 practicals)
 Ready for Practical 01</pre>
 <p class="aside">If R is in the wrong folder, the message names the folder to choose. If a file is missing, extract the ZIP again with <b>Extract All</b>.</p>
 <p class="aside">The five practical scripts are already in the extracted project. Start by opening <code>r_studio_run/practical-01-sensitivity.R</code> in RStudio.</p>
@@ -112,7 +113,7 @@ the valleys of the south (Genye and Dagala). Thimphu city lies in Chang, Kawang 
 <script type="application/json" id="glossary-data">[{"id": "g-wui", "term": "WUI", "def": "Wildland–urban interface: where buildings meet or mix with wildland vegetation.", "match": ["wildland–urban interface", "WUI"]}, {"id": "g-intermix", "term": "Intermix", "def": "Enough buildings and at least V% wildland vegetation in the same neighbourhood.", "match": ["intermix"]}, {"id": "g-interface", "term": "Interface", "def": "Enough buildings, less vegetation, but within P m of a large vegetation patch.", "match": ["interface"]}, {"id": "g-youden", "term": "Youden's J", "def": "Sensitivity + specificity − 1. 0 is no better than chance; 1 is perfect separation.", "match": ["Youden's J", "Youden J"]}, {"id": "g-sen", "term": "Sen slope", "def": "The median of the slopes between every pair of years; robust to one unusual year.", "match": ["Sen slope", "median pairwise slope"]}, {"id": "g-gewog", "term": "Gewog", "def": "A local administrative unit (block) within a dzongkhag.", "match": ["gewogs", "gewog"]}, {"id": "g-funnel", "term": "Exclusion funnel", "def": "The remaining length or area after each rule is added in turn.", "match": ["exclusion funnel", "funnel"]}]</script>
 <dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="lb-close" type="submit">Close</button></form><img alt=""></dialog>
 <script src="assets/theme.js"></script>
-<script src="assets/participant.js"></script>
+<script src="assets/participant.js?v=5a7f472a"></script>
 <script src="assets/wui.js?v=bf9fa7e5"></script>
 </body>
 </html>
