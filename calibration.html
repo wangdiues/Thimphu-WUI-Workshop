@@ -460,6 +460,7 @@ p3 &lt;- ggplot(SC, aes(wui_km2, .data[[key]], shape = vegl)) + geom_point(colou
   annotate(&quot;text&quot;, x = BASE_ROW$wui_km2, y = BASE_ROW[[key]], label = &quot;US baseline&quot;, hjust = -0.15, size = 3, family = SCI$font) +
   annotate(&quot;text&quot;, x = SEL$wui_km2, y = SEL[[key]], label = &quot;selected&quot;, hjust = -0.25, size = 3, family = SCI$font) +
   scale_shape_manual(values = c(1, 2, 0), name = NULL) + labs(x = &quot;WUI area in Thimphu (km2)&quot;, y = sprintf(&quot;Youden J (all evidence, %d m)&quot;, DMAIN)) +
+  guides(shape = guide_legend(nrow = 2, byrow = TRUE)) +   # three long labels do not fit on one line
   theme_sci() + theme(legend.position = &quot;bottom&quot;)
 save_fig(run, p3, 3, &quot;skill_vs_area&quot;, SC[, c(&quot;D&quot;, &quot;V&quot;, &quot;P&quot;, &quot;R&quot;, &quot;A&quot;, &quot;veg&quot;, &quot;wui_km2&quot;, &quot;building_share&quot;, key)], c(
   sprintf(&quot;WUI area and skill of all %s candidate rules for Thimphu.&quot;, format(nrow(SC), big.mark = &quot;,&quot;)),
@@ -533,7 +534,7 @@ build_report(run, intro = c(
           100 * BASE_ROW$building_share, format(nrow(SC), big.mark = &quot;,&quot;), SEL$D, SEL$V, VEG_LABEL[[SEL$veg]], SEL$P, SEL$R, SEL$A),
   sprintf(&quot;Youden J rises from %.2f to %.2f (cross-validated %.2f); the calibrated WUI covers %.0f km2 and %.0f%% of buildings.&quot;, BASE_ROW[[key]], SEL[[key]], cv_J, SEL$wui_km2, 100 * SEL$building_share)))
 print(top[1:5, ]); print(rob)
-">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (152 lines)</summary><pre class="code"><code># Block 07: Save the calibrated map, figures and report ----
+">Copy block</button><span class="copy-status" aria-live="polite"></span></div><details class="code-more"><summary>Show the code (153 lines)</summary><pre class="code"><code># Block 07: Save the calibrated map, figures and report ----
 # What this does: classifies Thimphu with the selected rule and saves the calibrated map, figures, workbooks and report.
 # Code: scripts/03_fire_calibration.R, from &quot;# ---- final classification&quot;
 # What you should see: messages for each saved figure and the report; files appear in outputs/02-calibration/.
@@ -611,6 +612,7 @@ p3 &lt;- ggplot(SC, aes(wui_km2, .data[[key]], shape = vegl)) + geom_point(colou
   annotate(&quot;text&quot;, x = BASE_ROW$wui_km2, y = BASE_ROW[[key]], label = &quot;US baseline&quot;, hjust = -0.15, size = 3, family = SCI$font) +
   annotate(&quot;text&quot;, x = SEL$wui_km2, y = SEL[[key]], label = &quot;selected&quot;, hjust = -0.25, size = 3, family = SCI$font) +
   scale_shape_manual(values = c(1, 2, 0), name = NULL) + labs(x = &quot;WUI area in Thimphu (km2)&quot;, y = sprintf(&quot;Youden J (all evidence, %d m)&quot;, DMAIN)) +
+  guides(shape = guide_legend(nrow = 2, byrow = TRUE)) +   # three long labels do not fit on one line
   theme_sci() + theme(legend.position = &quot;bottom&quot;)
 save_fig(run, p3, 3, &quot;skill_vs_area&quot;, SC[, c(&quot;D&quot;, &quot;V&quot;, &quot;P&quot;, &quot;R&quot;, &quot;A&quot;, &quot;veg&quot;, &quot;wui_km2&quot;, &quot;building_share&quot;, key)], c(
   sprintf(&quot;WUI area and skill of all %s candidate rules for Thimphu.&quot;, format(nrow(SC), big.mark = &quot;,&quot;)),
@@ -952,7 +954,7 @@ All reviewed benchmarks and 33 official files PASS.</pre></div></li><li class="s
 <h2 class="step-h" id="practical-2-script">Complete R script</h2>
 <div class="script-bar"><div><p>The header and all 9 blocks of <code>r_studio_run/practical-02-calibration.R</code>, exactly as packaged in the ZIP. Open that file in RStudio; use this copy only if the file is missing or was changed.</p></div>
 <div class="script-actions"><button class="btn btn-ghost" type="button" data-copy="full-practical-2">Copy complete script</button><span class="copy-status" aria-live="polite"></span></div></div>
-<details class="full"><summary>Show the complete script (372 lines)</summary>
+<details class="full"><summary>Show the complete script (373 lines)</summary>
 <pre class="code"><code id="full-practical-2"># Practical 02 | Historical fire calibration | one run, official results in outputs/02-calibration/
 # Open Thimphu_WUI.Rproj and run r_studio_run/00_workshop_setup.R first.
 # Run the blocks in order in ONE RStudio session: select a block and press Ctrl+Enter.
@@ -1164,6 +1166,7 @@ p3 &lt;- ggplot(SC, aes(wui_km2, .data[[key]], shape = vegl)) + geom_point(colou
   annotate(&quot;text&quot;, x = BASE_ROW$wui_km2, y = BASE_ROW[[key]], label = &quot;US baseline&quot;, hjust = -0.15, size = 3, family = SCI$font) +
   annotate(&quot;text&quot;, x = SEL$wui_km2, y = SEL[[key]], label = &quot;selected&quot;, hjust = -0.25, size = 3, family = SCI$font) +
   scale_shape_manual(values = c(1, 2, 0), name = NULL) + labs(x = &quot;WUI area in Thimphu (km2)&quot;, y = sprintf(&quot;Youden J (all evidence, %d m)&quot;, DMAIN)) +
+  guides(shape = guide_legend(nrow = 2, byrow = TRUE)) +   # three long labels do not fit on one line
   theme_sci() + theme(legend.position = &quot;bottom&quot;)
 save_fig(run, p3, 3, &quot;skill_vs_area&quot;, SC[, c(&quot;D&quot;, &quot;V&quot;, &quot;P&quot;, &quot;R&quot;, &quot;A&quot;, &quot;veg&quot;, &quot;wui_km2&quot;, &quot;building_share&quot;, key)], c(
   sprintf(&quot;WUI area and skill of all %s candidate rules for Thimphu.&quot;, format(nrow(SC), big.mark = &quot;,&quot;)),
