@@ -45,16 +45,14 @@
 <p class="aside">The extracted folder looks like this. The ZIP has one top folder, <code>thimphu_WUI</code>, so the folder you need is <code>D:\WUI\thimphu_WUI</code>. If Windows adds another wrapper folder, open folders until you see <code>Thimphu_WUI.Rproj</code>.</p>
 <pre class="tree" aria-label="Folder tree of the extracted ZIP">D:\WUI\
 └─ thimphu_WUI\
-   ├─ <b>START_HERE.R</b>     ← this folder is the working folder
    ├─ R\               helper functions
    ├─ config\          analysis settings
    ├─ data\            prepared inputs and benchmarks
    ├─ r_studio_run\    setup script and the five practicals
-   ├─ scripts\         scientific stage scripts
-   └─ Thimphu_WUI.Rproj
+   └─ <b>Thimphu_WUI.Rproj</b>  ← double-click: this folder is the working folder
 
    r_studio_run\ contains: 00_workshop_setup.R and practical-01 to practical-05</pre>
-<p class="aside">The ZIP holds the RStudio project file, the data, the setup script, the five practical scripts in <code>r_studio_run/</code> and the official stage scripts their blocks come from. Each practical page shows the same blocks, each with a Copy button.</p></div></li><li class="setup-step"><div><h3>Open the workshop project</h3>
+<p class="aside">The ZIP holds the RStudio project file, the data, the setup script, the five practical scripts in <code>r_studio_run/</code>, and the helper functions they use. Each practical page shows the same blocks, each with a Copy button.</p></div></li><li class="setup-step"><div><h3>Open the workshop project</h3>
 <ul><li>In the extracted folder, double-click <code>Thimphu_WUI.Rproj</code>. RStudio opens with the workshop folder as its working folder. In RStudio you can also choose <b>File → Open Project…</b> and pick the same file.</li>
 <li>Type <code>getwd()</code> in the Console and press Enter. It should return that folder:</li></ul>
 <pre class="tree">&gt; getwd()
