@@ -18,7 +18,7 @@
 .p3-pixels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
 .p3-pixels > span { aspect-ratio: 1; border-radius: 2px; }
 .p3-pixel-b { background: #b84f3a; }
-.p3-pixel-v { background: #4b8660; }
+.p3-pixel-v { background: #53864b; }
 .p3-pixel-s { background: #999; }
 .p3-pixel-g { background: #d55e00; }
 .p3-pixel-l { background: #0072b2; }

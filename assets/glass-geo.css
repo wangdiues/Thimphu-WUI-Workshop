@@ -15,56 +15,56 @@
   --gg-inner-edge: color-mix(in srgb, var(--teal) 20%, rgb(255 255 255 / .65));
   --gg-shine: rgb(255 255 255 / .82);
   --gg-facet: rgb(255 255 255 / .38);
-  --gg-geo-line: rgb(23 100 81 / .055);
+  --gg-geo-line: rgb(19 98 7 / .055);
   --gg-geo-accent: rgb(156 70 34 / .045);
-  --gg-shadow: 0 1px 0 var(--gg-shine) inset, 0 18px 42px -26px rgb(16 40 34 / .28), 0 4px 14px -8px rgb(16 40 34 / .12);
-  --gg-shadow-hover: 0 1px 0 var(--gg-shine) inset, 0 24px 50px -24px rgb(16 40 34 / .36), 0 6px 18px -8px rgb(23 100 81 / .18);
+  --gg-shadow: 0 1px 0 var(--gg-shine) inset, 0 18px 42px -26px rgb(19 40 16 / .28), 0 4px 14px -8px rgb(19 40 16 / .12);
+  --gg-shadow-hover: 0 1px 0 var(--gg-shine) inset, 0 24px 50px -24px rgb(19 40 16 / .36), 0 6px 18px -8px rgb(19 98 7 / .18);
   --gg-blur: blur(16px) saturate(145%);
   --gg-blur-strong: blur(22px) saturate(155%);
-  --gg-bar-bg: rgb(16 42 36 / .82);
-  --gg-hero-plate: rgb(16 36 32 / .72);
+  --gg-bar-bg: rgb(19 42 16 / .82);
+  --gg-hero-plate: rgb(19 36 16 / .72);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --gg-glass: rgb(22 34 30 / .66);
-    --gg-glass-strong: rgb(22 34 30 / .84);
-    --gg-glass-soft: rgb(19 29 25 / .54);
-    --gg-inner: color-mix(in srgb, var(--teal) 10%, rgb(15 24 21 / .62));
-    --gg-inner-rust: color-mix(in srgb, var(--rust) 11%, rgb(18 24 22 / .64));
-    --gg-edge: rgb(180 225 208 / .14);
+    --gg-glass: rgb(24 34 22 / .66);
+    --gg-glass-strong: rgb(24 34 22 / .84);
+    --gg-glass-soft: rgb(20 29 19 / .54);
+    --gg-inner: color-mix(in srgb, var(--teal) 10%, rgb(16 24 15 / .62));
+    --gg-inner-rust: color-mix(in srgb, var(--rust) 11%, rgb(19 24 18 / .64));
+    --gg-edge: rgb(186 225 180 / .14);
     --gg-edge-teal: color-mix(in srgb, var(--teal) 38%, rgb(255 255 255 / .12));
     --gg-edge-rust: color-mix(in srgb, var(--rust) 40%, rgb(255 255 255 / .12));
-    --gg-inner-edge: rgb(150 210 188 / .16);
-    --gg-shine: rgb(225 255 244 / .10);
-    --gg-facet: rgb(140 225 195 / .055);
-    --gg-geo-line: rgb(102 194 160 / .055);
+    --gg-inner-edge: rgb(158 210 150 / .16);
+    --gg-shine: rgb(229 255 225 / .10);
+    --gg-facet: rgb(151 225 140 / .055);
+    --gg-geo-line: rgb(124 200 107 / .055);
     --gg-geo-accent: rgb(227 154 110 / .045);
     --gg-shadow: 0 1px 0 var(--gg-shine) inset, 0 22px 48px -26px rgb(0 0 0 / .82), 0 6px 18px -10px rgb(0 0 0 / .55);
-    --gg-shadow-hover: 0 1px 0 rgb(225 255 244 / .16) inset, 0 26px 56px -24px rgb(0 0 0 / .92), 0 6px 20px -8px rgb(102 194 160 / .14);
-    --gg-bar-bg: rgb(10 21 18 / .84);
-    --gg-hero-plate: rgb(12 26 23 / .76);
+    --gg-shadow-hover: 0 1px 0 rgb(229 255 225 / .16) inset, 0 26px 56px -24px rgb(0 0 0 / .92), 0 6px 20px -8px rgb(124 200 107 / .14);
+    --gg-bar-bg: rgb(11 21 10 / .84);
+    --gg-hero-plate: rgb(14 26 12 / .76);
   }
 }
 
 :root[data-theme="dark"] {
-  --gg-glass: rgb(22 34 30 / .66);
-  --gg-glass-strong: rgb(22 34 30 / .84);
-  --gg-glass-soft: rgb(19 29 25 / .54);
-  --gg-inner: color-mix(in srgb, var(--teal) 10%, rgb(15 24 21 / .62));
-  --gg-inner-rust: color-mix(in srgb, var(--rust) 11%, rgb(18 24 22 / .64));
-  --gg-edge: rgb(180 225 208 / .14);
+  --gg-glass: rgb(24 34 22 / .66);
+  --gg-glass-strong: rgb(24 34 22 / .84);
+  --gg-glass-soft: rgb(20 29 19 / .54);
+  --gg-inner: color-mix(in srgb, var(--teal) 10%, rgb(16 24 15 / .62));
+  --gg-inner-rust: color-mix(in srgb, var(--rust) 11%, rgb(19 24 18 / .64));
+  --gg-edge: rgb(186 225 180 / .14);
   --gg-edge-teal: color-mix(in srgb, var(--teal) 38%, rgb(255 255 255 / .12));
   --gg-edge-rust: color-mix(in srgb, var(--rust) 40%, rgb(255 255 255 / .12));
-  --gg-inner-edge: rgb(150 210 188 / .16);
-  --gg-shine: rgb(225 255 244 / .10);
-  --gg-facet: rgb(140 225 195 / .055);
-  --gg-geo-line: rgb(102 194 160 / .055);
+  --gg-inner-edge: rgb(158 210 150 / .16);
+  --gg-shine: rgb(229 255 225 / .10);
+  --gg-facet: rgb(151 225 140 / .055);
+  --gg-geo-line: rgb(124 200 107 / .055);
   --gg-geo-accent: rgb(227 154 110 / .045);
   --gg-shadow: 0 1px 0 var(--gg-shine) inset, 0 22px 48px -26px rgb(0 0 0 / .82), 0 6px 18px -10px rgb(0 0 0 / .55);
-  --gg-shadow-hover: 0 1px 0 rgb(225 255 244 / .16) inset, 0 26px 56px -24px rgb(0 0 0 / .92), 0 6px 20px -8px rgb(102 194 160 / .14);
-  --gg-bar-bg: rgb(10 21 18 / .84);
-  --gg-hero-plate: rgb(12 26 23 / .76);
+  --gg-shadow-hover: 0 1px 0 rgb(229 255 225 / .16) inset, 0 26px 56px -24px rgb(0 0 0 / .92), 0 6px 20px -8px rgb(124 200 107 / .14);
+  --gg-bar-bg: rgb(11 21 10 / .84);
+  --gg-hero-plate: rgb(14 26 12 / .76);
 }
 
 /* ---- Atmospheric Topographic & Geometric Backdrop ---- */
@@ -111,7 +111,7 @@
   .bar {
     background: var(--gg-bar-bg);
     border-bottom: 1px solid rgb(255 255 255 / .14);
-    box-shadow: 0 10px 30px -18px rgb(8 22 18 / .55), inset 0 1px 0 rgb(255 255 255 / .12);
+    box-shadow: 0 10px 30px -18px rgb(10 22 8 / .55), inset 0 1px 0 rgb(255 255 255 / .12);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     @media (prefers-reduced-transparency: no-preference) {
@@ -147,7 +147,7 @@
   }
   .present[aria-pressed="true"] {
     background: rgb(255 255 255 / .92);
-    color: #132e27;
+    color: #172e13;
     border-color: #fff;
   }
 
@@ -181,7 +181,7 @@
   }
   .rail-list > li.is-here > a,
   .rail-list > li > a[aria-current] {
-    background: linear-gradient(135deg, var(--teal), color-mix(in srgb, var(--teal) 78%, #0d2b24));
+    background: linear-gradient(135deg, var(--teal), color-mix(in srgb, var(--teal) 78%, #112b0d));
     color: var(--teal-ink);
     box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--teal) 75%, transparent), inset 0 1px 0 rgb(255 255 255 / .28);
   }
@@ -225,16 +225,16 @@
     border-radius: 22px;
     overflow: hidden;
     background:
-      linear-gradient(0deg, rgb(10 24 20 / .56), transparent 65%),
-      #34453e url("img/wui-bhutan_town_pine_slope.jpg") center 55% / cover no-repeat;
-    box-shadow: 0 28px 60px -32px rgb(10 28 22 / .72);
+      linear-gradient(0deg, rgb(12 24 10 / .56), transparent 65%),
+      #364534 url("img/wui-bhutan_town_pine_slope.jpg") center 55% / cover no-repeat;
+    box-shadow: 0 28px 60px -32px rgb(12 28 10 / .72);
   }
   .setup-hero::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(135deg, rgb(255 255 255 / .14) 0%, transparent 38%, transparent 72%, rgb(102 194 160 / .12) 100%);
+    background: linear-gradient(135deg, rgb(255 255 255 / .14) 0%, transparent 38%, transparent 72%, rgb(124 200 107 / .12) 100%);
   }
   .setup-hero-content {
     position: relative;
@@ -245,7 +245,7 @@
     border: 1px solid rgb(255 255 255 / .32);
     border-radius: 18px;
     background: var(--gg-hero-plate);
-    box-shadow: 0 16px 42px rgb(8 18 16 / .38), inset 0 1px 0 rgb(255 255 255 / .22);
+    box-shadow: 0 16px 42px rgb(9 18 8 / .38), inset 0 1px 0 rgb(255 255 255 / .22);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     @media (prefers-reduced-transparency: no-preference) {
@@ -325,10 +325,10 @@
   .p1-hero {
     position: relative;
     background:
-      linear-gradient(135deg, rgb(21 56 46 / .88) 0%, rgb(14 35 29 / .92) 55%, rgb(18 44 37 / .84) 100%);
+      linear-gradient(135deg, rgb(26 56 21 / .88) 0%, rgb(17 35 14 / .92) 55%, rgb(21 44 18 / .84) 100%);
     border: 1px solid rgb(255 255 255 / .2);
     border-radius: 22px;
-    box-shadow: 0 28px 60px -32px rgb(10 28 22 / .72), inset 0 1px 0 rgb(255 255 255 / .18);
+    box-shadow: 0 28px 60px -32px rgb(12 28 10 / .72), inset 0 1px 0 rgb(255 255 255 / .18);
   }
   .p1-hero::before {
     content: "";
@@ -338,12 +338,12 @@
     z-index: 1;
     background:
       linear-gradient(125deg, rgb(255 255 255 / .12) 0%, transparent 38%),
-      linear-gradient(305deg, rgb(102 194 160 / .12) 0%, transparent 45%);
+      linear-gradient(305deg, rgb(124 200 107 / .12) 0%, transparent 45%);
   }
   .p1-hero > div {
     position: relative;
     z-index: 2;
-    background: rgb(14 34 29 / .58);
+    background: rgb(17 34 14 / .58);
     border-right: 1px solid rgb(255 255 255 / .16);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -362,8 +362,8 @@
     transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
   }
   .p1-hero .p1-actions a:first-child {
-    background: rgb(225 243 232 / .94);
-    color: #132d25;
+    background: rgb(227 243 225 / .94);
+    color: #162d13;
     border-color: rgb(255 255 255 / .8);
   }
   .p1-hero .p1-actions a:hover {

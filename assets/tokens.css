@@ -5,24 +5,24 @@
   color-scheme: light;
   --paper: #f7f6ef;
   --panel: #eceee4;
-  --ink: #172d27;
-  --dim: #4b6158;
-  --teal: #176451;
+  --ink: #1a2d17;
+  --dim: #4e614b;
+  --teal: #136207;
   --teal-ink: #ffffff;
   --rust: #9c4622;
   --line: #cad5c9;
-  --bar: #132e27;
+  --bar: #172e13;
   --bar-ink: #ffffff;
-  --bar-dim: #b9cfc6;
+  --bar-dim: #bccfb9;
   --tint-teal: color-mix(in srgb, var(--teal) 9%, var(--paper));
   --tint-rust: color-mix(in srgb, var(--rust) 9%, var(--paper));
-  --ok: #176451;
+  --ok: #136207;
   --bad: #a3321b;
-  --code-bg: #182f29;
+  --code-bg: #1b2f18;
   --code-ink: #eef2e2;
-  --code-c: #9db8a9;
+  --code-c: #a1b89d;
   --code-s: #f2c98a;
-  --code-k: #8fd3bd;
+  --code-k: #98d38f;
   --code-f: #b9d9ff;
   --code-n: #f5a97f;
   --console-bg: #fbfbf6;
@@ -31,24 +31,24 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --radius: 8px;
-  --shadow: 0 10px 30px -18px rgb(10 30 24 / .45);
+  --shadow: 0 10px 30px -18px rgb(13 30 10 / .45);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #111916; --panel: #18231f; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #66c2a0; --teal-ink: #0c1512;
-    --rust: #e39a6e; --line: #2b3a34; --bar: #0b1411; --bar-dim: #9fb7ad; --ok: #66c2a0; --bad: #f08a6c;
-    --code-bg: #0b1310; --console-bg: #151f1b; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
+    --paper: #121911; --panel: #192318; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #7cc86b; --teal-ink: #0d150c;
+    --rust: #e39a6e; --line: #2d3a2b; --bar: #0c140b; --bar-dim: #a2b79f; --ok: #7cc86b; --bad: #f08a6c;
+    --code-bg: #0c130b; --console-bg: #161f15; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111916; --panel: #18231f; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #66c2a0; --teal-ink: #0c1512;
-  --rust: #e39a6e; --line: #2b3a34; --bar: #0b1411; --bar-dim: #9fb7ad; --ok: #66c2a0; --bad: #f08a6c;
-  --code-bg: #0b1310; --console-bg: #151f1b; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
+  --paper: #121911; --panel: #192318; --ink: #e3ebe4; --dim: #a6b8ad; --teal: #7cc86b; --teal-ink: #0d150c;
+  --rust: #e39a6e; --line: #2d3a2b; --bar: #0c140b; --bar-dim: #a2b79f; --ok: #7cc86b; --bad: #f08a6c;
+  --code-bg: #0c130b; --console-bg: #161f15; --shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
 }
 
 /* The theme switch looks the same in both page bars. */
-.theme-btn { font: 600 .85rem var(--sans); color: var(--bar-ink); background: transparent; border: 1px solid #6f9486; border-radius: 99px; padding: .3rem .75rem; cursor: pointer; white-space: nowrap; }
+.theme-btn { font: 600 .85rem var(--sans); color: var(--bar-ink); background: transparent; border: 1px solid #74946f; border-radius: 99px; padding: .3rem .75rem; cursor: pointer; white-space: nowrap; }
 .theme-btn:hover { border-color: var(--bar-ink); }
 @media print { .theme-btn { display: none !important; } }

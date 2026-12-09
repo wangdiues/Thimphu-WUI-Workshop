@@ -15,6 +15,10 @@ html { scroll-padding-top: 4.5rem; }
 .p2-cell[style*="#3f8f5c"] { --c: #26613c !important; } .p2-cell[style*="#4a7fb0"] { --c: #2d5885 !important; } .p2-cell[style*="#c8493c"] { --c: #962f25 !important; } .p2-cell[style*="#d08b2f"] { --c: #7a4a0c !important; } #p2-o-sens { color: #26613c !important; } #p2-o-spec { color: #2d5885 !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { & .p2-cell[style*="#3f8f5c"] { --c: #7cc795 !important; } & .p2-cell[style*="#4a7fb0"] { --c: #93bde6 !important; } & .p2-cell[style*="#c8493c"] { --c: #ef9187 !important; } & .p2-cell[style*="#d08b2f"] { --c: #e8b465 !important; } & #p2-o-sens { color: #7cc795 !important; } & #p2-o-spec { color: #93bde6 !important; } } }
 :root[data-theme="dark"] { & .p2-cell[style*="#3f8f5c"] { --c: #7cc795 !important; } & .p2-cell[style*="#4a7fb0"] { --c: #93bde6 !important; } & .p2-cell[style*="#c8493c"] { --c: #ef9187 !important; } & .p2-cell[style*="#d08b2f"] { --c: #e8b465 !important; } & #p2-o-sens { color: #7cc795 !important; } & #p2-o-spec { color: #93bde6 !important; } }
+/* Fire management funnel: the red change figures were 4.3:1 (light) and 3.8:1 (dark). */
+.p35-bar small { color: #a3372c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p35-bar small { color: #f0968b; } }
+:root[data-theme="dark"] .p35-bar small { color: #f0968b; }
 /* Phones: comfortable touch targets (about 40 px) for small controls */
 @media (max-width: 40rem) {
   .copy-mini { min-height: 40px; padding-inline: .9rem; }
