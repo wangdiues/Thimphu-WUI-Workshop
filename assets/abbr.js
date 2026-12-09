@@ -30,6 +30,12 @@
     // Satellites, sensors and products
     MSI: ["MultiSpectral Instrument", "The 13-band camera on the Sentinel-2 satellites."],
     OLI: ["Operational Land Imager", "The multispectral camera on Landsat 8 and Landsat 9."],
+    PALSAR: ["Phased Array type L-band Synthetic Aperture Radar", "The radar on the ALOS and ALOS-2 satellites; it sees through cloud and is used for forest and biomass maps."],
+    "PALSAR-2": ["Phased Array type L-band Synthetic Aperture Radar-2", "The radar on the ALOS-2 satellite; it sees through cloud and is used for forest and biomass maps."],
+    "S-NPP": ["Suomi National Polar-orbiting Partnership", "The NASA/NOAA satellite that carries the VIIRS sensor."],
+    SAFE: ["Standard Archive Format for Europe", "The folder format in which Sentinel images are delivered (names end in .SAFE)."],
+    UMD: ["University of Maryland", "Home of the Hansen global forest change maps (tree cover loss)."],
+    README: ["README (read me)", "A short text file that explains what a folder or data set holds."],
     MODIS: ["Moderate Resolution Imaging Spectroradiometer", "A NASA sensor on the Terra and Aqua satellites. It detects active fires at 1 km and maps burned area at 500 m."],
     VIIRS: ["Visible Infrared Imaging Radiometer Suite", "A sensor on the Suomi NPP, NOAA-20 and NOAA-21 satellites. It detects active fires at 375 m."],
     FIRMS: ["Fire Information for Resource Management System", "The NASA service that distributes MODIS and VIIRS active-fire detections."],
@@ -49,7 +55,8 @@
     STAC: ["SpatioTemporal Asset Catalog", "A standard way to list and search satellite images and other map files."],
     // The WUI
     WUI: ["Wildland–urban interface", "Where buildings meet or mix with wildland vegetation: intermix (houses among the vegetation) and interface (houses next to it)."],
-    US: ["United States", "On these pages: field plots from the US, or the US definition of the WUI used as the baseline."],
+    US: ["United States", "Here: field plots measured in the United States."],
+    "US@rule": ["United States (the US WUI rule)", "The Radeloff et al. (2005) United States definition of the WUI: at least 6.17 buildings per km² with 50% or more wildland vegetation, or within 2,400 m of a vegetation patch of at least 5 km² (500 m radius). Practical 01 starts from it and Practical 02 calibrates it for Thimphu."],
     UK: ["United Kingdom", ""],
     // Maps and coordinates
     GIS: ["Geographic Information System", "Software for storing, analysing and mapping geographic data."],
@@ -105,7 +112,8 @@
     MoESD: ["Ministry of Education and Skills Development", "Bhutan's education ministry; source of school locations."],
     MoH: ["Ministry of Health", "Bhutan's health ministry; source of hospital and health-centre locations."],
     BPC: ["Bhutan Power Corporation", "Bhutan's electricity utility; source of power-line locations."],
-    RBP: ["Royal Bhutan Police", "Bhutan's police service, which runs the fire services."],
+    RBP: ["Royal Botanical Park", "The Royal Botanical Park at Lamperi (Dochula). Fire lines and burning plans there are flagged, not excluded."],
+    "RBP@police": ["Royal Bhutan Police", "Bhutan's police service, which runs the fire services."],
     JDWNP: ["Jigme Dorji Wangchuck National Park", "Bhutan's national park that covers the north of Thimphu Dzongkhag."],
     NASA: ["National Aeronautics and Space Administration", "The US space agency; source of MODIS, VIIRS, FIRMS and Landsat data (with USGS)."],
     ESA: ["European Space Agency", "Runs the Sentinel satellites with the EU Copernicus programme; source of WorldCover."],
@@ -119,8 +127,8 @@
     GEE: ["Google Earth Engine", "Google's cloud platform for analysing satellite images."],
     AWS: ["Amazon Web Services", "The cloud service that hosts public satellite archives such as Sentinel-2."],
   };
-  const keys = Object.keys(A).sort((a, b) => b.length - a.length);
-  const RE = new RegExp(`(?<![\\w./:-])(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(s?)(?![\\w-])`, "g");
+  const keys = Object.keys(A).filter((k) => !k.includes("@")).sort((a, b) => b.length - a.length);
+  const RE = new RegExp(`(?<![\\w.:-])(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(s?)(?![\\w-]|\/\\w)`, "g");
   const SKIP = "pre, code, kbd, samp, a, button, label, summary, select, option, textarea, script, style, svg, .gl, .gl-tip, abbr, .ab-tip, .console, header.bar, nav, .xsite-card, [data-no-abbr]";
 
   const css = document.createElement("style");
@@ -164,7 +172,10 @@ abbr.ab:focus-visible { outline: 2px solid var(--focus, #c47a1f); outline-offset
   let openFor = null;
   const close = () => { if (!openFor) return; openFor.setAttribute("aria-expanded", "false"); openFor.removeAttribute("aria-controls"); tip.hidden = true; openFor = null; };
   const open = (ab) => {
-    const [full, mean] = A[ab.dataset.ab];
+    const near = (ab.closest("p, li, td, th, dd, figcaption, h2, h3, h4") || ab.parentElement).textContent;
+    const key = ab.dataset.ab === "RBP" && /fire service/i.test(near) ? "RBP@police"
+      : ab.dataset.ab === "US" && /\b(rules?|baseline|Radeloff|definition|value|WUI)\b/i.test(near) ? "US@rule" : ab.dataset.ab;
+    const [full, mean] = A[key];
     tip.textContent = "";
     const b = document.createElement("b"); b.textContent = ab.dataset.ab;
     const f = document.createElement("span"); f.className = "ab-full"; f.textContent = full;
