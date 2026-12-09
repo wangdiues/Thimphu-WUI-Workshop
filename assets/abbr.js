@@ -136,7 +136,7 @@
 abbr.ab { text-decoration: underline dotted color-mix(in srgb, var(--teal, #136207) 70%, transparent); text-underline-offset: .18em; text-decoration-thickness: 1.5px; cursor: help; border-radius: 3px; }
 abbr.ab:hover, abbr.ab[aria-expanded="true"] { background: color-mix(in srgb, var(--teal, #136207) 14%, transparent); }
 abbr.ab:focus-visible { outline: 2px solid var(--focus, #c47a1f); outline-offset: 1px; }
-.ab-tip { position: absolute; z-index: 1000; max-width: 340px; padding: .7rem .85rem .75rem; border: 1px solid var(--line, #cad5c9); border-left: 3px solid var(--teal, #136207); border-radius: 10px; background: var(--paper, #fff); color: var(--ink, #172d27); box-shadow: 0 14px 34px -14px rgb(0 0 0 / .45); font: 400 .9rem/1.45 var(--sans, system-ui, sans-serif); }
+.ab-tip { position: absolute; z-index: 1000; max-width: 340px; padding: .7rem .85rem .75rem; border: 1px solid var(--line, #cad5c9); border-radius: 10px; background: var(--paper, #fff); color: var(--ink, #172d27); box-shadow: 0 14px 34px -14px rgb(0 0 0 / .45); font: 400 .9rem/1.45 var(--sans, system-ui, sans-serif); }
 .ab-tip b { display: block; color: var(--teal, #136207); font-size: .95rem; }
 .ab-tip .ab-full { display: block; font-weight: 600; margin: .05rem 0 .25rem; }
 .ab-tip .ab-mean { display: block; color: var(--dim, #4b6158); }
