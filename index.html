@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Thimphu WUI workshop, Setup: hands-on R practicals that map the wildland-urban interface of Thimphu, Bhutan.">
 <title>Setup · Thimphu WUI workshop</title>
 <script>try{var t=localStorage.getItem("wui-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/tokens.css?v=520b1d45">
 <link rel="stylesheet" href="assets/participant.css?v=0ab5c327">
 <link rel="stylesheet" href="assets/wui.css?v=77006c5f">
 <link rel="stylesheet" href="assets/glass-geo.css?v=0a34d0d0">
-<link rel="stylesheet" href="assets/polish.css?v=6c6ba3d9">
+<link rel="stylesheet" href="assets/polish.css?v=49d925c6">
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
@@ -28,7 +29,7 @@
 </details>
 </nav>
 <main id="main" class="doc">
-<p class="aside">Offline guide. Open the workshop folder in RStudio as described on the Setup page; the ZIP and this guide can be in different places.</p>
+<p class="aside">Work in RStudio with the workshop folder open, as described on the <a href="index.html">Setup page</a>.</p>
 <header class="intro"><div class="setup-hero"><div class="setup-hero-content">
 <p class="p-kicker">Page 1 of 7 · Thimphu dzongkhag · Bhutan</p>
 <h1>Wildland–urban interface in RStudio</h1></div></div>
@@ -104,7 +105,7 @@ the valleys of the south (Genye and Dagala). Thimphu city lies in Chang, Kawang 
 <li>a <b>5 km buffer</b> around the boundary, so neighbourhoods near the edge are complete; results are reported only inside Thimphu</li>
 <li>fire evidence from <b>2012–2025</b>: incident reports, satellite fire detections and mapped burned areas</li></ul>
 <p class="see">Where each dataset comes from: <a href="data.html">Data manifest</a>.</p></div>
-<figure class="fig"><a href="assets/img/wui-thimphu_gewogs_map.jpg" class="zoom"><img width="487" height="775" src="assets/img/wui-thimphu_gewogs_map.jpg" alt="Map of Thimphu dzongkhag divided into eight gewogs: Lingzhi, Soe, Naro, Kawang, Chang, Mewang, Genye and Dagala, with gewog offices marked." loading="lazy"></a><figcaption>The eight gewogs of Thimphu dzongkhag, from Lingzhi and Soe in the north to Genye and Dagala in the south. Thimphu city lies in Chang, Kawang and Mewang. The analysis uses gewog outlines dissolved from the forest-type map, which are close to but not exactly these boundaries. <span class="src">Illustrative photograph</span></figcaption></figure></div>
+<figure class="fig"><a href="assets/img/wui-thimphu_gewogs_map.jpg" class="zoom"><img width="487" height="775" src="assets/img/wui-thimphu_gewogs_map.jpg" alt="Map of Thimphu dzongkhag divided into eight gewogs: Lingzhi, Soe, Naro, Kawang, Chang, Mewang, Genye and Dagala, with gewog offices marked." loading="lazy"></a><figcaption>The eight gewogs of Thimphu dzongkhag, from Lingzhi and Soe in the north to Genye and Dagala in the south. Thimphu city lies in Chang, Kawang and Mewang. The analysis uses gewog outlines dissolved from the forest-type map, which are close to but not exactly these boundaries. <span class="src">Illustrative map</span></figcaption></figure></div>
 <p>Start a fresh R session for each practical (<b>Session → Restart R</b>). With the project open, R stays in the workshop folder; <code>getwd()</code> should still end in <code>thimphu_WUI</code>. Then open its script in <code>r_studio_run/</code> and run its blocks in order.</p>
 </section>
 <nav class="pager" aria-label="Previous and next page"><span></span><a class="pg-next" href="sensitivity.html"><span>Next</span>2. Sensitivity</a></nav>
