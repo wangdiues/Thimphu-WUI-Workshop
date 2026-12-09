@@ -26,4 +26,5 @@ html { scroll-padding-top: 4.5rem; }
   .code-more > summary, .console > summary, .ans > summary, .full > summary, .p1-disclosure > summary, .p3-details > summary, main details:not([class]) > summary { padding-block: .55rem; }
   main input[type="radio"], main input[type="checkbox"] { width: 20px; height: 20px; }
   .run-progress button { min-height: 40px; }
+  .p35-bar small { font-size: .8rem; }
 }
