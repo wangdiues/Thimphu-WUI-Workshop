@@ -4,7 +4,8 @@
    - a strip of small bars under "Run the practical" in the sidebar, one per block;
    - "N of M run" beside each stage (Setup, Analyse, Save, Verify);
    - a progress bar above the blocks, with a button that clears this page's ticks;
-   - a "Ran" mark on every block that is ticked.
+   - a "Ran" mark on every block that is ticked;
+   - a second tick box and a "Next" link at the foot of every block.
    Loaded after participant.js, so the boxes already show the saved state. */
 (() => {
   const boxes = [...document.querySelectorAll("input[data-done]")];
@@ -26,7 +27,12 @@
 @media (prefers-reduced-motion:reduce){.run-progress .rp-fill{transition:none}}
 .run-progress .rp-text{font-variant-numeric:tabular-nums;font-weight:650}
 .run-progress button{font:inherit;font-size:.85rem;padding:.25rem .7rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
-@media print{.run-progress,.ticks{display:none!important}}`;
+.run-progress button.armed{border-color:currentColor;font-weight:650}
+.run-progress .rp-hint{flex-basis:100%;margin:0;font-size:.85rem;color:var(--dim)}
+.blk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.blk-next{font-weight:650;text-decoration:none;color:var(--teal)}
+.blk-next:hover{text-decoration:underline}
+@media print{.run-progress,.ticks,.blk-foot{display:none!important}}`;
   const style = document.createElement("style");
   style.textContent = css;
   document.head.append(style);
@@ -66,7 +72,7 @@
   const firstStage = document.querySelector("details.p1-stage") || boxes[0].closest(".blk");
   const bar = document.createElement("div");
   bar.className = "run-progress";
-  bar.innerHTML = '<span class="rp-text" aria-live="polite"></span><span class="rp-bar" role="progressbar" aria-label="Blocks run on this page" aria-valuemin="0"><span class="rp-fill"></span></span><button type="button">Clear my ticks on this page</button>';
+  bar.innerHTML = '<span class="rp-text" aria-live="polite"></span><span class="rp-bar" role="progressbar" aria-label="Blocks run on this page" aria-valuemin="0"><span class="rp-fill"></span></span><button type="button">Clear my ticks on this page</button><p class="rp-hint">Tick “I ran this block” once a block finishes with no <code>Error</code> in the Console. Ticks stay in this browser.</p>';
   firstStage?.before(bar);
   const text = bar.querySelector(".rp-text"), fill = bar.querySelector(".rp-fill"), meter = bar.querySelector(".rp-bar");
   meter.setAttribute("aria-valuemax", String(boxes.length));
@@ -87,11 +93,61 @@
     }
   };
 
+  // A second tick box and a "Next" link at the foot of every block, so nobody has to scroll back up.
+  // The foot box has no data-done: it only drives the header box, which participant.js saves.
+  const feet = [];
+  boxes.forEach((box, i) => {
+    const blk = box.closest(".blk");
+    if (!blk) return;
+    const foot = document.createElement("footer");
+    foot.className = "blk-foot";
+    const label = document.createElement("label");
+    label.className = "done";
+    const twin = document.createElement("input");
+    twin.type = "checkbox";
+    label.append(twin, " I ran this block");
+    foot.append(label);
+    const next = boxes[i + 1]?.closest(".blk");
+    const after = document.querySelector('section[id$="-generate"]');
+    const target = next || after;
+    if (target) {
+      const a = document.createElement("a");
+      a.className = "blk-next";
+      a.href = "#" + target.id;
+      a.textContent = next ? `Next: Block ${next.dataset.pos ? String(next.dataset.pos).padStart(2, "0") : i + 2} →` : "Next: find the outputs →";
+      a.addEventListener("click", () => {
+        for (let d = target.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+      });
+      foot.append(a);
+    }
+    blk.append(foot);
+    twin.addEventListener("change", () => {
+      box.checked = twin.checked;
+      box.dispatchEvent(new Event("change"));
+    });
+    feet.push([box, twin]);
+  });
+
   // participant.js saves each change; firing "change" keeps its saved list in step.
-  bar.querySelector("button").addEventListener("click", () => {
+  // Clearing takes two clicks, so one stray click cannot wipe a morning's ticks.
+  const clear = bar.querySelector("button");
+  let armed = null;
+  const disarm = () => { clearTimeout(armed); armed = null; clear.textContent = "Clear my ticks on this page"; clear.classList.remove("armed"); };
+  clear.addEventListener("click", () => {
+    if (!armed) {
+      clear.textContent = "Click again to clear all ticks";
+      clear.classList.add("armed");
+      armed = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm();
     for (const box of boxes) if (box.checked) { box.checked = false; box.dispatchEvent(new Event("change")); }
     paint();
   });
+  clear.addEventListener("blur", () => { if (armed) disarm(); });
   for (const box of boxes) box.addEventListener("change", paint);
+  const paintFeet = () => { for (const [box, twin] of feet) twin.checked = box.checked; };
+  for (const box of boxes) box.addEventListener("change", paintFeet);
   paint();
+  paintFeet();
 })();
