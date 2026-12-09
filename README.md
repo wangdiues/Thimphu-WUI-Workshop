@@ -4,5 +4,5 @@ Learn to map Thimphu’s wildland–urban interface in RStudio. The guide covers
 
 - [Open the live workshop guide](https://wangdiues.github.io/Thimphu-WUI-Workshop/)
 - [Read the setup and ZIP instructions](https://wangdiues.github.io/Thimphu-WUI-Workshop/#get-zip)
-- [Get the v2.0 workshop ZIP from the private GitHub release](https://github.com/wangdiues/thimphu-WUI-source/releases/tag/workshop-v2.0) if you have access. Ask the organizer for a copy otherwise.
+- [Download the v2.0 workshop ZIP](https://github.com/wangdiues/Thimphu-WUI-Workshop/releases/tag/workshop-v2.0) (public release, no sign-in needed).
 - [Browse the private analysis source repository](https://github.com/wangdiues/thimphu-WUI-source) if you have access.
