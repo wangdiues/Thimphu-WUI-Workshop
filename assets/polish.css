@@ -1,0 +1,4 @@
+/* Link and image fixes (scripts/wui_site_polish.py) */
+img { max-width: 100%; height: auto; }
+/* Link targets stop just below the sticky bar: the top bar on wide screens (61 px), the contents bar on phones (57 px). */
+html { scroll-padding-top: 4.5rem; }

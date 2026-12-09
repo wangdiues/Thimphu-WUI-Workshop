@@ -137,7 +137,7 @@
     if (!armed) {
       clear.textContent = "Click again to clear all ticks";
       clear.classList.add("armed");
-      armed = setTimeout(disarm, 4000);
+      armed = setTimeout(disarm, 6000);
       return;
     }
     disarm();
