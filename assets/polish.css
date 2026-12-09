@@ -19,6 +19,15 @@ html { scroll-padding-top: 4.5rem; }
 .p35-bar small { color: #a3372c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p35-bar small { color: #f0968b; } }
 :root[data-theme="dark"] .p35-bar small { color: #f0968b; }
+/* Link to the other workshop: a top-bar link (wide screens) and a card at the foot of the contents menu (all screens). */
+a.xsite { text-decoration: none; display: inline-block; }
+.xsite-card { display: block; margin: .9rem .25rem .3rem; padding: .7rem .85rem; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 10px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--teal) 8%, transparent); }
+.xsite-card:hover, .xsite-card:focus-visible { border-color: var(--teal); }
+.xsite-card .xsite-k { display: block; font: 600 .72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.xsite-card b { display: block; color: var(--teal); margin: .15rem 0 .2rem; }
+.xsite-card small { display: block; color: var(--dim); font-size: .82rem; line-height: 1.4; }
+@media (max-width: 40rem) { a.xsite { display: none; } }
+@media print { a.xsite, .xsite-card { display: none; } }
 /* Phones: comfortable touch targets (about 40 px) for small controls */
 @media (max-width: 40rem) {
   .copy-mini { min-height: 40px; padding-inline: .9rem; }

@@ -1,8 +1,12 @@
 /* Live night sky behind the page: a fixed canvas under all content.
-   Dark theme: twinkling stars that drift and move a little with scrolling, a few bright stars with a soft glow,
+   Dark theme: twinkling stars, a few bright stars with a soft glow,
    a faint Milky Way, six constellations seen from Bhutan (Big Dipper, Cassiopeia, Orion, Cygnus, Scorpius, Leo)
-   whose lines and names fade slowly in and out, and an occasional shooting star.
-   Light theme: faint royal-green specks and constellation lines only.
+   whose lines and names fade slowly in and out, stars that now and then flare with a four-point sparkle,
+   meteors every few seconds (some strike: they end in a flash and a spray of sparks) and, about every
+   40 seconds, a short meteor shower from one point of the sky.
+   The whole sky turns slowly around the middle of the screen, as the night sky turns round the pole star
+   (one turn in about 25 minutes); meteors cross it on their own paths.
+   Light theme: the same sky in faint royal green, without the Milky Way and the glows.
    Reduced motion: a still sky with the constellations shown. Paused while the tab is hidden. Not printed.
    Nothing is drawn over a sidebar that has no panel behind it, so the sky never sits between its small text. */
 (() => {
@@ -43,8 +47,10 @@
       e: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 6], [6, 5], [5, 7], [7, 1]] },
   ];
 
-  let W = 0, H = 0, dpr = 1, stars = [], bright = [], shapes = [], milky = null, shoot = null;
-  let raf = 0, last = 0, holes = [], holesAt = -1e9;
+  let W = 0, H = 0, dpr = 1, stars = [], bright = [], shapes = [], milky = null;
+  let meteors = [], sparks = [], flashes = [], flares = [], queue = [];
+  let raf = 0, last = 0, holes = [], holesAt = -1e9, R = 0, cx = 0, cy = 0;
+  const TURN = TAU / 1500;   // radians per second: one full turn in 25 minutes
 
   const alpha = (col) => { const m = col.match(/[\d.]+/g); return !m ? 0 : m.length > 3 ? +m[3] : 1; };
   const bare = (el) => {
@@ -53,9 +59,11 @@
   };
   const findHoles = () => {
     holes = [];
+    const taken = [];   // one hole per sidebar: overlapping holes would cancel out in the even-odd clip
     for (const el of document.querySelectorAll("nav.rail, .rail-box")) {
+      if (taken.some((t) => t.contains(el))) continue;
       const r = el.getBoundingClientRect();
-      if (r.width && r.height && bare(el)) holes.push([r.left - 6, r.top - 6, r.right - r.left + 12, r.bottom - r.top + 12]);
+      if (r.width && r.height && bare(el)) { holes.push([r.left - 6, r.top - 6, r.right - r.left + 12, r.bottom - r.top + 12]); taken.push(el); }
     }
   };
   const isDark = () => {
@@ -65,30 +73,31 @@
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 
   const seed = () => {
-    const n = Math.round(Math.min(240, (W * H) / 6500));
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.05 + 0.3,
-      p: Math.random() * TAU, s: 0.5 + Math.random() * 1.5, v: (Math.random() - 0.5) * 0.04,
-    }));
-    bright = Array.from({ length: Math.max(3, Math.round(n / 45)) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: 1.3 + Math.random() * 0.6, p: Math.random() * TAU, s: 0.3 + Math.random() * 0.5,
-    }));
+    // The sky fills a disc a little larger than the screen's diagonal, so turning never shows an empty corner.
+    R = Math.hypot(W, H) / 2 + 20; cx = W / 2; cy = H / 2;
+    const inDisc = () => { const r = R * Math.sqrt(Math.random()), a = Math.random() * TAU; return [r * Math.cos(a), r * Math.sin(a)]; };
+    const n = Math.round(Math.min(380, (Math.PI * R * R) / 6500));
+    stars = Array.from({ length: n }, () => { const [x, y] = inDisc(); return {
+      x, y, r: Math.random() * 1.05 + 0.3, p: Math.random() * TAU, s: 0.5 + Math.random() * 1.5 }; });
+    bright = Array.from({ length: Math.max(4, Math.round(n / 45)) }, () => { const [x, y] = inDisc(); return {
+      x, y, r: 1.3 + Math.random() * 0.6, p: Math.random() * TAU, s: 0.3 + Math.random() * 0.5 }; });
     const big = Math.max(W, H);
     const small = W < 640;
     shapes = SKY.filter((k, i) => !small || i % 2 === 0).map((k) => {
       const size = k.at[2] * big * (small ? 1.5 : 1);
       const ox = k.at[0] * W, oy = k.at[1] * H;
-      return { name: k.name, phase: k.phase, e: k.e, pts: k.s.map(([x, y]) => [ox + x * size, oy + y * size * 0.8, 1.2 + Math.random() * 0.7]) };
+      return { name: k.name, phase: k.phase, e: k.e, pts: k.s.map(([x, y]) => [ox + x * size - cx, oy + y * size * 0.8 - cy, 1.2 + Math.random() * 0.7]) };
     });
     milky = makeMilky();
   };
   /* The Milky Way: drawn once per size on its own canvas, then copied each frame. */
   const makeMilky = () => {
     const m = document.createElement("canvas");
-    m.width = Math.round(W * dpr); m.height = Math.round(H * dpr);
+    const D = 2 * R;
+    m.width = Math.round(D * dpr); m.height = Math.round(D * dpr);
     const g = m.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const x0 = -0.1 * W, y0 = 1.05 * H, x1 = 1.1 * W, y1 = -0.05 * H;
+    const x0 = 0, y0 = D * 0.85, x1 = D, y1 = D * 0.15;
     const len = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / len, uy = (y1 - y0) / len, nx = -uy, ny = ux;
     const width = Math.min(W, H) * 0.22;
     for (let i = 0; i < 14; i++) {   // haze
@@ -129,20 +138,20 @@
       ctx.clip("evenodd");
     }
     const ink = dark ? "#ffffff" : "#136207", k = dark ? 0.85 : 0.3;
-    const drift = still ? 0 : (scrollY * 0.03) % H;
+    const turn = still ? 0 : sec * TURN;
+    ctx.translate(cx, cy); ctx.rotate(turn);   // from here on: sky coordinates, centred on the screen
 
-    if (dark && milky) { ctx.globalAlpha = 0.9; ctx.drawImage(milky, 0, 0, W, H); }
+    if (dark && milky) { ctx.globalAlpha = 0.9; ctx.drawImage(milky, -R, -R, 2 * R, 2 * R); }
 
     ctx.fillStyle = ink;
     for (const s of stars) {
       const tw = still ? 0.7 : 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(sec * s.s + s.p));
       ctx.globalAlpha = tw * k;
-      dot(s.x, (s.y - drift + H) % H, s.r);
-      if (!still) { s.x += s.v; if (s.x < -2) s.x = W + 2; else if (s.x > W + 2) s.x = -2; }
+      dot(s.x, s.y, s.r);
     }
     for (const b of bright) {
       const tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(sec * b.s + b.p);
-      const y = (b.y - drift * 0.6 + H) % H;
+      const y = b.y;
       if (dark) {
         const rg = ctx.createRadialGradient(b.x, y, 0, b.x, y, b.r * 6);
         rg.addColorStop(0, `rgba(255,248,230,${0.35 * tw})`); rg.addColorStop(1, "rgba(255,248,230,0)");
@@ -168,27 +177,93 @@
       if (dark && show > 0.05) {
         const xs = sh.pts.map((p) => p[0]), ys = sh.pts.map((p) => p[1]);
         ctx.globalAlpha = 0.32 * show; ctx.fillStyle = "#dfe8dc";
-        ctx.fillText(sh.name, Math.min(...xs), Math.max(...ys) + 16);
+        ctx.save(); ctx.translate(Math.min(...xs), Math.max(...ys) + 16); ctx.rotate(-turn);   // names stay upright
+        ctx.fillText(sh.name, 0, 0); ctx.restore();
         ctx.fillStyle = ink;
       }
     }
 
-    if (dark && !still) {
-      if (!shoot && Math.random() < 0.0015) shoot = { x: Math.random() * W * 0.7, y: Math.random() * H * 0.35, d: 0 };
-      if (shoot) {
-        shoot.d += 11;
-        const x = shoot.x + shoot.d, y = shoot.y + shoot.d * 0.42, len = 90;
-        const g = ctx.createLinearGradient(x, y, x - len, y - len * 0.42);
-        g.addColorStop(0, "rgba(255,255,255,.85)"); g.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len, y - len * 0.42); ctx.stroke();
-        if (x - len > W || y - len > H) shoot = null;
-      }
-    }
+    if (!still) { spawn(); drawFlares(dark); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);   // back to the screen (the sidebar clip stays) for meteors
+    if (!still) drawMeteors(dark);
     ctx.restore();
     ctx.globalAlpha = 1;
   };
 
+
+  /* Moving things: meteors (some strike), meteor showers, sparks, flashes and star flares. */
+  const meteor = (x, y, ang, delay = 0) => {
+    const speed = 9 + Math.random() * 8;
+    queue.push({ at: delay, m: { x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, tail: 70 + Math.random() * 80,
+      life: 0, max: 26 + Math.random() * 30, strike: Math.random() < 0.4 } });
+  };
+  const spawn = () => {
+    if (Math.random() < 0.006) meteor(Math.random() * W * 0.8, Math.random() * H * 0.45, 0.35 + Math.random() * 0.5);
+    if (Math.random() < 0.0008) {   // a shower: several meteors from one radiant
+      const rx = W * (0.2 + Math.random() * 0.6), ry = H * (0.05 + Math.random() * 0.2), n = 4 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) meteor(rx + gauss() * 30, ry + gauss() * 20, 0.25 + Math.random() * 1.0, i * (3 + Math.random() * 6));
+    }
+    if (Math.random() < 0.035 && stars.length) {   // a star flares
+      const st = stars[Math.floor(Math.random() * stars.length)];
+      flares.push({ s: st, life: 0, max: 30 + Math.random() * 20 });
+    }
+    queue = queue.filter((q) => (q.at-- <= 0 ? (meteors.push(q.m), false) : true));
+  };
+  const drawFlares = (dark) => {
+    const head = dark ? "255,250,235" : "19,98,7", k = dark ? 1 : 0.45;
+    for (const f of flares) {   // star flares: glow and a four-point sparkle
+      f.life++;
+      const a = Math.sin((Math.PI * f.life) / f.max), x = f.s.x, y = f.s.y, r = 2 + 9 * a;
+      if (dark) {
+        const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, `rgba(${head},${0.7 * a})`); rg.addColorStop(1, `rgba(${head},0)`);
+        ctx.globalAlpha = 1; ctx.fillStyle = rg; dot(x, y, r);
+      }
+      ctx.globalAlpha = 0.8 * a * k; ctx.strokeStyle = `rgb(${head})`; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(x - r * 1.4, y); ctx.lineTo(x + r * 1.4, y); ctx.moveTo(x, y - r * 1.4); ctx.lineTo(x, y + r * 1.4); ctx.stroke();
+    }
+    flares = flares.filter((f) => f.life < f.max);
+  };
+  const drawMeteors = (dark) => {
+    const head = dark ? "255,250,235" : "19,98,7", k = dark ? 1 : 0.45;
+    for (const m of meteors) {   // meteors: tail, glowing head
+      m.life++; m.x += m.vx; m.y += m.vy;
+      const sp = Math.hypot(m.vx, m.vy), tx = m.x - (m.vx / sp) * m.tail, ty = m.y - (m.vy / sp) * m.tail;
+      const fade = Math.min(1, (m.max - m.life) / 8, m.life / 4);
+      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, `rgba(${head},${0.9 * fade})`); g.addColorStop(1, `rgba(${head},0)`);
+      ctx.globalAlpha = k; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      if (dark) {
+        const rg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 7);
+        rg.addColorStop(0, `rgba(${head},${0.8 * fade})`); rg.addColorStop(1, `rgba(${head},0)`);
+        ctx.globalAlpha = 1; ctx.fillStyle = rg; dot(m.x, m.y, 7);
+      }
+      if (m.life >= m.max && m.strike) {   // the strike: a flash and a spray of sparks
+        flashes.push({ x: m.x, y: m.y, life: 0 });
+        for (let i = 0, n = 7 + Math.floor(Math.random() * 6); i < n; i++) {
+          const a = Math.random() * TAU, v = 0.8 + Math.random() * 2.6;
+          sparks.push({ x: m.x, y: m.y, vx: Math.cos(a) * v + m.vx * 0.15, vy: Math.sin(a) * v + m.vy * 0.15, life: 0, max: 18 + Math.random() * 18 });
+        }
+      }
+    }
+    meteors = meteors.filter((m) => m.life < m.max && m.x < W + 200 && m.y < H + 200);
+    for (const f of flashes) {
+      f.life++;
+      const a = 1 - f.life / 16, r = 4 + f.life * 1.6;
+      const rg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+      rg.addColorStop(0, `rgba(${dark ? "255,236,200" : head},${0.85 * a * k})`); rg.addColorStop(1, `rgba(${head},0)`);
+      ctx.globalAlpha = 1; ctx.fillStyle = rg; dot(f.x, f.y, r);
+    }
+    flashes = flashes.filter((f) => f.life < 16);
+    ctx.fillStyle = dark ? "#ffd9a0" : `rgb(${head})`;
+    for (const p of sparks) {
+      p.life++; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.vx *= 0.97;
+      ctx.globalAlpha = (1 - p.life / p.max) * k; dot(p.x, p.y, 0.9);
+    }
+    sparks = sparks.filter((p) => p.life < p.max);
+    ctx.fillStyle = dark ? "#ffffff" : "#136207";
+  };
   const loop = (t) => { raf = requestAnimationFrame(loop); if (t - last < 33) return; last = t; draw(t); };
   const start = () => {
     cancelAnimationFrame(raf);
