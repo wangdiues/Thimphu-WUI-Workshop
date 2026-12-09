@@ -7,6 +7,14 @@ html { scroll-padding-top: 4.5rem; }
 .blk-fig figcaption .src { display: block; margin-top: .3rem; font: .76rem var(--mono); color: var(--dim); overflow-wrap: anywhere; }
 /* Desktop sidebar: the "where you are" title wraps rather than being cut off */
 @media (min-width: 68.01rem) { .rail-box .rail-now { white-space: normal; overflow: visible; } }
+/* Dark theme: teal and rust turn light, so letters and numbers on them turn dark (white on them was 2.2-2.3:1);
+   the Calibration simulator's fixed colours get lighter versions (they were below 3:1 on the dark glass). */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.st-3 .st-n, .st-4 .st-n, .stage-5 .stage-no, .stage-6 .stage-no, .stage-5 .stage-head .stage-no, .stage-6 .stage-head .stage-no) { color: var(--teal-ink); } }
+:root[data-theme="dark"] :is(.st-3 .st-n, .st-4 .st-n, .stage-5 .stage-no, .stage-6 .stage-no, .stage-5 .stage-head .stage-no, .stage-6 .stage-head .stage-no) { color: var(--teal-ink); }
+/* Light theme: darker shades of the simulator colours, so its numbers read at 4.5:1 or better. */
+.p2-cell[style*="#3f8f5c"] { --c: #26613c !important; } .p2-cell[style*="#4a7fb0"] { --c: #2d5885 !important; } .p2-cell[style*="#c8493c"] { --c: #962f25 !important; } .p2-cell[style*="#d08b2f"] { --c: #7a4a0c !important; } #p2-o-sens { color: #26613c !important; } #p2-o-spec { color: #2d5885 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { & .p2-cell[style*="#3f8f5c"] { --c: #7cc795 !important; } & .p2-cell[style*="#4a7fb0"] { --c: #93bde6 !important; } & .p2-cell[style*="#c8493c"] { --c: #ef9187 !important; } & .p2-cell[style*="#d08b2f"] { --c: #e8b465 !important; } & #p2-o-sens { color: #7cc795 !important; } & #p2-o-spec { color: #93bde6 !important; } } }
+:root[data-theme="dark"] { & .p2-cell[style*="#3f8f5c"] { --c: #7cc795 !important; } & .p2-cell[style*="#4a7fb0"] { --c: #93bde6 !important; } & .p2-cell[style*="#c8493c"] { --c: #ef9187 !important; } & .p2-cell[style*="#d08b2f"] { --c: #e8b465 !important; } & #p2-o-sens { color: #7cc795 !important; } & #p2-o-spec { color: #93bde6 !important; } }
 /* Phones: comfortable touch targets (about 40 px) for small controls */
 @media (max-width: 40rem) {
   .copy-mini { min-height: 40px; padding-inline: .9rem; }
