@@ -1,0 +1,29 @@
+.wr{border:1px solid var(--line);border-inline-start:4px solid var(--teal);border-radius:12px;margin:1.35rem 0;padding:clamp(1rem,3vw,1.65rem);background:var(--tint-teal);color:var(--ink);scroll-margin-top:6rem;min-width:0;overflow-wrap:anywhere}
+.wr.wr-alert{background:var(--tint-rust);border-inline-start-color:var(--rust)}
+.wr .wr-date{color:var(--teal);font-weight:750;letter-spacing:.075em;font-size:.77rem;text-transform:uppercase;margin:0 0 .4rem}
+.wr-alert .wr-date{color:var(--rust)}
+.wr h2{font-size:clamp(1.25rem,2.6vw,1.64rem);letter-spacing:-.02em;line-height:1.22;margin:0 0 .6rem;max-width:46ch}
+.wr p{max-width:76ch;margin:.7rem 0;line-height:1.55}
+.wr .wr-more{box-shadow:none;background:none;border:0;border-top:1px solid var(--line);margin:1rem 0 0;padding:0}
+.wr .wr-more>summary{padding:.75rem 0 0;color:var(--teal);font-weight:700;cursor:pointer;min-height:2.6rem}
+.wr .wr-more[open]>summary{padding-bottom:.55rem}
+.wr a{color:var(--teal);text-decoration:underline;text-underline-offset:.17em}
+.wr .wr-grid,.wr .wr-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem}
+.wr .wr-files{list-style:none;padding:0;margin:1.2rem 0}
+.wr label{display:block;font-weight:600;min-width:0}
+.wr select,.wr button{background:var(--paper);color:var(--ink);border:1px solid var(--dim);border-radius:.5rem;min-height:44px;font:inherit;cursor:pointer;padding:.42rem .65rem}
+.wr select{width:100%;max-width:20rem;display:block;margin-top:.25rem}
+.wr output{font-weight:700;display:block;margin:1.1rem 0 .7rem;font-variant-numeric:tabular-nums}
+.wr .wr-track{height:.65rem;background:var(--line);border-radius:.5rem;overflow:hidden;margin-bottom:1rem}
+.wr .wr-track span{display:block;height:100%;background:var(--teal)}
+.wr :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wr .wr-scroll{overflow:auto;max-width:100%;margin-block:1rem}
+.wr table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:.94rem}
+.wr td,.wr th{padding:.6rem .45rem;text-align:right;border-bottom:1px solid var(--line);color:var(--ink);background:transparent}
+.wr th:first-child{text-align:left}
+.wr figure{max-width:42rem;margin:1.3rem 0 .4rem}
+.wr figure img{width:100%;height:auto;border-radius:.5rem;display:block}
+.wr figcaption{margin-top:.5rem}
+.wr li{margin:.4rem 0}
+.wr [hidden]{display:none!important}
+@media(max-width:520px){.wr table{font-size:.81rem}.wr td,.wr th{padding:.5rem .22rem}}

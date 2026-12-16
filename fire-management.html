@@ -26,6 +26,7 @@
 .ideas section>h4{margin-top:1.3rem}
 @media(max-width:600px){.ideas .tbl :is(th,td){padding:.55rem .4rem;font-size:.88rem}}
 </style>
+<!-- wr-start --><link rel="stylesheet" href="assets/research/update.css"><script defer src="assets/research/update.js"></script><!-- wr-end -->
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
@@ -61,6 +62,14 @@
 <p class="path">Open <code>r_studio_run/practical-05-fire-mgmt.R</code> · Official outputs in <code>outputs/05-fire-mgmt/</code></p>
 <nav aria-label="On this page"><ol class="p1-guide-nav"><li><a href="#practical-5-understand"><span>01</span><strong>Criteria</strong><small>Firelines, prescribed burning and scoring weights.</small></a></li><li><a href="#practical-5-learn"><span>02</span><strong>Check the inputs</strong><small>Candidate layers, criteria and weights.</small></a></li><li><a href="#practical-5-execute"><span>03</span><strong>Run the practical</strong><small>Run the R blocks in order.</small></a></li><li><a href="#practical-5-interpret"><span>04</span><strong>Read the results</strong><small>Key values, limits and exercises.</small></a></li></ol></nav>
 </header>
+<!-- wr-start --><aside id="research" class="wr wr-alert" aria-labelledby="wr-title">
+<p class="wr-date">Research update · 16 December 2026</p>
+<h2 id="wr-title">Archived burn sites fail the spacing check</h2>
+<p><strong>RX-01 and RX-02 are 400 m apart at their closest edges.</strong> The minimum is 500 m. Treat the original seven-site selection as a teaching example only. All candidates require field assessment and competent-authority approval.</p>
+<details class="wr-more"><summary>Review the revised screening scenarios</summary><div class="wr-body"><p>The original calculation measured distances between centres. The revised comparison checks every candidate’s cell edges. Eleven contacts with mapped exclusions also need inspection. Some contacts may be boundary touches.</p>
+<div class="wr-scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Sites</th><th scope="col">Area (ha)</th><th scope="col">Minimum gap</th></tr></thead><tbody><tr><th scope="row">Original selection</th><td>7</td><td>25</td><td>400 m</td></tr><tr><th scope="row">Edge check, original scores</th><td>7</td><td>25</td><td>1,650 m</td></tr><tr><th scope="row">Linked events</th><td>7</td><td>25</td><td>1,650 m</td></tr><tr><th scope="row">Equal weights, linked events</th><td>7</td><td>25</td><td>1,650 m</td></tr><tr><th scope="row">Largest size excluded</th><td>No solution</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>The three feasible alternatives passed the count, area and spacing checks. Other exclusions still need review. Replacing mixed fire counts with distinct linked events changed the rank of 589 of 602 line pieces. The median absolute change was 14 places. Fuel proxies still require field measurements.</p><a href="assets/research/portfolio.csv" download>Download archived constraint checks (CSV) ↓</a><figure><img loading="lazy" width="1950" height="1290" src="assets/research/figure4.png" alt="Event-based rankings diverge from the original rankings for most line pieces."><figcaption><a href="assets/research/figure4.pdf" download>Download figure 4 (PDF)</a></figcaption></figure></div></details>
+</aside><!-- wr-end -->
 <section id="practical-5-understand" class="stage stage-1 ideas" data-section="practical-5-understand">
 <div class="stage-head" id="dofps-criteria"><p class="stage-no" aria-hidden="true">01</p><div><h2><span class="sr">01. </span>DoFPS spatial criteria for Thimphu</h2>
 <p>Apply mandatory exclusions before scoring eligible locations and selecting sites.</p></div></div>
