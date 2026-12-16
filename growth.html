@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Thimphu WUI workshop, Practical 03: Settlement-proxy change: hands-on R practicals that map the wildland-urban interface of Thimphu, Bhutan.">
-<title>Practical 03: Settlement-proxy change · Thimphu WUI workshop</title>
+<meta name="description" content="Bhutan WUI Workshop, Practical 03: Settlement-proxy change: hands-on R practicals that map the wildland-urban interface across Bhutan.">
+<title>Practical 03: Settlement-proxy change · Bhutan WUI Workshop</title>
 <script>try{var t=localStorage.getItem("wui-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/tokens.css?v=ac8352e3">
 <link rel="stylesheet" href="assets/participant.css?v=90ef7cda">
@@ -14,11 +14,13 @@
 <link rel="stylesheet" href="assets/glass-geo.css?v=f82e9c0a">
 <link rel="stylesheet" href="assets/polish.css?v=4d55dc9d">
 <!-- wr-start --><link rel="stylesheet" href="assets/research/update.css"><script defer src="assets/research/update.js"></script><!-- wr-end -->
+<link rel="stylesheet" href="assets/national/district.css">
+<script src="assets/national/districts.js"></script><script src="assets/national/district.js"></script>
 </head>
 <body class="pg"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Workshop pages">
-<span class="brand">Thimphu WUI workshop</span>
-<span class="bar-sub">Wildland–urban interface, Thimphu</span>
+<span class="brand">Bhutan WUI Workshop</span>
+<span class="bar-sub">Wildland–urban interface, Bhutan</span>
 <span class="bar-tools"><a class="theme-btn xsite" href="https://wangdiues.github.io/Thimphu_Paro_Burn/">Burn severity workshop <span aria-hidden="true">→</span></a><button class="theme-btn" type="button" data-theme-toggle>Theme: auto</button><button class="present" type="button" data-present aria-pressed="false">Presenter view</button></span>
 </nav></header>
 <div class="shell">
@@ -32,6 +34,7 @@
 </details>
 </nav>
 <main id="main" class="doc">
+<div id="district-panel"></div>
 <p class="aside">Work in RStudio with the workshop folder open, as described on the <a href="index.html">Setup page</a>.</p>
 <header class="intro" id="practical-3" data-section="practical-3">
 <div class="p1-hero">
@@ -1109,11 +1112,11 @@ workshop_verify(workshop_run)
 </nav>
 </main>
 </div>
-<footer class="foot"><p>Thimphu WUI workshop · Thimphu dzongkhag · RStudio practicals v2.0</p></footer>
+<footer class="foot"><p>Bhutan WUI Workshop · Thimphu dzongkhag · RStudio practicals v2.0</p></footer>
 <script type="application/json" id="glossary-data">[{"id": "g-wui", "term": "WUI", "def": "Wildland–urban interface: where buildings meet or mix with wildland vegetation.", "match": ["wildland–urban interface", "WUI"]}, {"id": "g-intermix", "term": "Intermix", "def": "Enough buildings and at least V% wildland vegetation in the same neighbourhood.", "match": ["intermix"]}, {"id": "g-interface", "term": "Interface", "def": "Enough buildings, less vegetation, but within P m of a large vegetation patch.", "match": ["interface"]}, {"id": "g-youden", "term": "Youden's J", "def": "Sensitivity + specificity − 1. 0 is no better than chance; 1 is perfect separation.", "match": ["Youden's J", "Youden J"]}, {"id": "g-sen", "term": "Sen slope", "def": "The median of the slopes between every pair of years; robust to one unusual year.", "match": ["Sen slope", "median pairwise slope"]}, {"id": "g-gewog", "term": "Gewog", "def": "A local administrative unit (block) within a dzongkhag.", "match": ["gewogs", "gewog"]}, {"id": "g-funnel", "term": "Exclusion funnel", "def": "The remaining length or area after each rule is added in turn.", "match": ["exclusion funnel", "funnel"]}]</script>
 <dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="lb-close" type="submit">Close</button></form><img alt=""></dialog>
 <script src="assets/theme.js?v=a04e81d3"></script>
-<script src="assets/participant.js?v=5a7f472a"></script><script src="assets/links.js?v=8b6a97a5"></script><script src="assets/progress.js?v=03daa3c6"></script>
+<script src="assets/participant.js?v=bhutan30"></script><script src="assets/links.js?v=8b6a97a5"></script><script src="assets/progress.js?v=03daa3c6"></script>
 <script src="assets/wui.js?v=24bf95f2"></script>
 <script src="assets/growth.js?v=6cf470e8"></script>
 <script src="assets/stars.js?v=a0b2b320" defer></script>

@@ -19,7 +19,7 @@
   });
 
   // "I ran this block" ticks.
-  const KEY = "wui-participant-done-v1";
+  const KEY = "wui-participant-done-v1" + (window.wuiSuffix || "");
   const done = new Set(store.get(KEY, []));
   const boxes = [...document.querySelectorAll("[data-done]")];
   const count = document.querySelector("[data-count]");
@@ -162,7 +162,7 @@
   }
 
   // Quick checks: pick an answer, see right or wrong and why. The first answer to each question is what counts.
-  const QKEY = "wui-quiz-v1";
+  const QKEY = "wui-quiz-v1" + (window.wuiSuffix || "");
   const answers = store.get(QKEY, {});
   const quizzes = [...document.querySelectorAll("[data-quiz]")];
   const scoreLine = document.querySelector("[data-quiz-score]");
@@ -235,7 +235,7 @@
   }
   const form = document.querySelector("[data-feedback]");
   if (form) {
-    const FKEY = "fire-feedback-draft-v1";
+    const FKEY = "fire-feedback-draft-v1" + (window.wuiSuffix || "");
     const draft = store.get(FKEY, {});
     for (const el of form.elements) {
       if (!el.name || !(el.name in draft)) continue;

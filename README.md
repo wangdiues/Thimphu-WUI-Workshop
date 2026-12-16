@@ -1,4 +1,8 @@
-# Thimphu WUI workshop
+# Bhutan WUI Workshop
+
+[Choose any of 20 dzongkhags](https://wangdiues.github.io/Thimphu-WUI-Workshop/) or [download the national RStudio toolkit](https://github.com/wangdiues/Thimphu-WUI-Workshop/releases/download/bhutan-v3.0/Bhutan_WUI.zip). Thimphu and Paro have checked structural results. Other districts have setup profiles. Bring your own authorised district inputs.
+
+## Original Thimphu worked example
 
 Learn to map Thimphu’s wildland–urban interface in RStudio. The guide covers setup and five practicals on mapping sensitivity, historical fire association, settlement change, exposure, and fire-management screening.
 
